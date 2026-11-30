@@ -29,7 +29,7 @@ export function docLines(d, o = {}) {
   return rows.flatMap(r => {
     const base = {
       sku: r.it?.sku ?? r.snap?.sku ?? '', he: L3(r.it, r.snap, 'he'), en: L3(r.it, r.snap, 'en'), tr: L3(r.it, r.snap, 'tr'), cat: catName(r.it, r.snap),
-      unit: unitName(r.it, r.snap), qty: r.qty, img: imgOf(r.it), note: d.notes?.[r.id] || ''
+      unit: unitName(r.it, r.snap), qty: r.qty, img: imgOf(r.it) || d.snap?.[r.id]?.img || '', note: d.notes?.[r.id] || ''
     };
     const us = d.units?.[r.id] || []; if (!us.length) return [base];
     // power tools: one line per physical tool with ITS photo and ITS MSD number
@@ -104,11 +104,11 @@ export async function catalogPdf(items, o = {}) {
   printHtml(t('catalog'), [[t('items'), String(items.length)]], head, body, { fileName: o.fileName });
 }
 // ---------- JSON / clipboard ----------
-export const docJsonBlob = d => new Blob([JSON.stringify(docEnvelope(d), null, 1)], { type: 'application/json' });
+export const docJsonBlob = async d => new Blob([JSON.stringify(await docEnvelope(d))], { type: 'application/json' });
 export const docJsonName = d => fileBase(d) + '.json';
 export async function shareDocJson(d, { share = true } = {}) {
   d.exportedAt = new Date().toISOString();
-  const blob = docJsonBlob(d), name = docJsonName(d);
+  const blob = await docJsonBlob(d), name = docJsonName(d);
   if (share) return shareOrDownload(blob, name, docTitle(d)); download(blob, name); return 'downloaded';
 }
 export const docXlsxName = d => fileBase(d) + '.xlsx';

@@ -54,7 +54,8 @@ export function render(root, { id }) {
   const hidPill = () => [['hidden', `${S.cfg.lang === 'he' ? 'מוסתרים' : 'Hidden'} (${hidN()})`]];
   // items of this document that are not in this device's catalog (e.g. new items a worker created on his phone, kept in the document snapshot) are shown too
   const catIdByName = n => (S.cats.find(c => c.he === n) || {}).id || '__x';
-  const snapItems = () => Object.keys(doc.lines).filter(id => !S.byId.has(id) && doc.snap?.[id]).map((id, i) => { const s = doc.snap[id]; return { id, sku: s.sku || '', he: s.he || '', en: s.en || '', tr: s.tr || '', cat: catIdByName(s.cat), unit: '', unitObj: { he: s.unit || '', en: s.unitEn || '', tr: s.unitTr || '' }, syn: [], snapOnly: true, order: 1e9 + i }; });
+  const snapItems = () => Object.keys(doc.lines).filter(id => !S.byId.has(id) && doc.snap?.[id]).map((id, i) => { const s = doc.snap[id]; return { id, sku: s.sku || '', he: s.he || '', en: s.en || '', tr: s.tr || '', cat: catIdByName(s.cat), unit: '', imgUrl: s.img || '', unitObj: { he: s.unit || '', en: s.unitEn || '', tr: s.unitTr || '' }, syn: [], snapOnly: true, order: 1e9 + i }; });
+  const imgFor = it => imgOf(it) || doc.snap?.[it.id]?.img || '';   // photo of the item, or the one that travelled with the received file
   const poolAll = () => [...S.items, ...snapItems()];
   const getIt = id => S.byId.get(id) || snapItems().find(x => x.id === id);
   const inCartF = it => { const v = doc.lines[it.id]; return !doc.hidden?.[it.id] && (isCount ? v != null : v > 0); };
@@ -83,13 +84,13 @@ export function render(root, { id }) {
     if (cat && it.cat !== cat) return false; const v = doc.lines[it.id];
     if (flt === 'hidden') return !!doc.hidden?.[it.id]; if (doc.hidden?.[it.id]) return false;
     if (inCart && !inCartF(it)) return false;
-    if (flt === 'img' && !imgOf(it)) return false; if (flt === 'sku' && !it.sku) return false;
+    if (flt === 'img' && !imgFor(it)) return false; if (flt === 'sku' && !it.sku) return false;
     if (flt === 'uncounted') return v == null; if (flt === 'counted') return v != null; if (flt === 'ordered') return v > 0;
     return true;
   };
   const noteRow = v => `<div class="rnote"><input data-note-in value="${esc(v)}" placeholder="${he_ ? 'הערה לפריט…' : 'Item note…'}" autocomplete="off"></div>`;
   function rowHtml(it) {
-    const v = doc.lines[it.id], u = imgOf(it), pc = prev?.lines[it.id];
+    const v = doc.lines[it.id], u = imgFor(it), pc = prev?.lines[it.id];
     const note = doc.notes?.[it.id] || '';
     return `<div class="row ${v == null ? '' : v === 0 ? 'zero' : 'has'}" data-id="${it.id}">
       <button class="thumb" data-zoom="${it.id}">${u ? `<img loading="lazy" src="${u}" alt="">` : ic('image', 24)}</button>
@@ -171,16 +172,16 @@ export function render(root, { id }) {
     const row = e.target.closest('.row'); if (!row) return; const id = row.dataset.id, cur = doc.lines[id];
     if (e.target.closest('[data-inc],[data-dec],[data-clr]')) push({ id, v: cur });
     if (e.target.closest('[data-hide]')) push({ id, h: false }); if (e.target.closest('[data-unhide]')) push({ id, h: true });
-    if (e.target.closest('[data-zoom]')) { const it = getIt(id); if (imgOf(it)) zoomImg(imgOf(it), nm(it)); }
+    if (e.target.closest('[data-zoom]')) { const it = getIt(id); if (imgFor(it)) zoomImg(imgFor(it), nm(it)); }
     else if (e.target.closest('[data-edit]')) {
       const cur = S.byId.get(id), done = () => { filters(); draw(); progress(); };
       if (cur) { editItem(cur, { onDone: done }); }
       else {   // item that exists only in this document: edit it here (kept in the document); adding it to the catalog is optional
         const sn = getIt(id); if (!sn) return;
         const u0 = S.units.find(u => (sn.unitObj.he && u.he === sn.unitObj.he) || (sn.unitObj.en && u.en === sn.unitObj.en));
-        const tmp = { ...newItem(), id: sn.id, sku: sn.sku, he: sn.he, en: sn.en, tr: sn.tr, cat: sn.cat === '__x' ? (S.cats[S.cats.length - 1]?.id || '') : sn.cat, unit: u0?.id || S.units[0]?.id || '' };
+        const tmp = { ...newItem(), id: sn.id, imgUrl: sn.imgUrl || '', sku: sn.sku, he: sn.he, en: sn.en, tr: sn.tr, cat: sn.cat === '__x' ? (S.cats[S.cats.length - 1]?.id || '') : sn.cat, unit: u0?.id || S.units[0]?.id || '' };
         editItem(tmp, { local: {
-          save: async o => { const c = S.cats.find(x => x.id === o.cat), u = S.units.find(x => x.id === o.unit); doc.snap[id] = { ...doc.snap[id], sku: o.sku, he: o.he, en: o.en, tr: o.tr, cat: c?.he || doc.snap[id]?.cat || '', catEn: c?.en || '', catTr: c?.tr || '', unit: u?.he || doc.snap[id]?.unit || '', unitEn: u?.en || '', unitTr: u?.tr || '' }; await persist(); },
+          save: async (o, img) => { const c = S.cats.find(x => x.id === o.cat), u = S.units.find(x => x.id === o.unit); doc.snap[id] = { ...doc.snap[id], sku: o.sku, he: o.he, en: o.en, tr: o.tr, cat: c?.he || doc.snap[id]?.cat || '', catEn: c?.en || '', catTr: c?.tr || '', unit: u?.he || doc.snap[id]?.unit || '', unitEn: u?.en || '', unitTr: u?.tr || '', img: img || '' }; await persist(); },
           remove: async () => { delete doc.lines[id]; delete doc.snap[id]; if (doc.units) delete doc.units[id]; if (doc.notes) delete doc.notes[id]; await persist(); },
         }, onDone: done });
       }

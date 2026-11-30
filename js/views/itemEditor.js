@@ -1,4 +1,5 @@
 import { S, nm, saveItem, deleteItem, setImage, removeImage, imgOf } from '../store.js';
+import { blobToDataURL, dataURLToBlob } from '../util.js';
 import { openModal, confirmDlg, zoomImg } from '../modal.js';
 import { t, msdW } from '../i18n.js';
 import { esc, resizeImage, toast } from '../util.js';
@@ -50,14 +51,13 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
   m.$('[data-rmimg]').onclick = () => { pending = null; pendUrl = ''; removeImg = true; refreshImg(); };
   m.$('[data-zoom]').onclick = () => zoomImg(refreshImg(), he.value);
   m.$('[data-no]').onclick = () => m.close();
-  if (local) m.$('.ie-img')?.setAttribute('hidden', '');   // photos are only for catalog items
   if (!isNew) m.$('[data-del]').onclick = local ? async () => { if (await confirmDlg(S.cfg.lang === 'he' ? `להסיר את "${item.he}" מהמסמך הזה?` : `Remove "${item.he}" from this document?`, { danger: true, ok: S.cfg.lang === 'he' ? 'הסר' : 'Remove' })) { await local.remove(); m.close(); onDone && onDone(); } } : async () => { if (await confirmDlg(t('confirm_delete_item', { n: item.he }), { danger: true, ok: t('delete') })) { await deleteItem(item.id); m.close(); toast(t('deleted')); onDone && onDone(); } };
   m.$('[data-save]').onclick = async () => {
     addSyn();
     const o = { ...d, he: he.value.trim(), en: en.value.trim(), tr: tr.value.trim(), sku: F('sku').value.trim(), cat: F('cat').value, unit: F('unit').value, note: F('note').value.trim() };
     if (!o.he && !o.en) { he.focus(); he.classList.add('err'); return; }
     if (o.sku) { const dup = S.items.find(i => i.sku === o.sku && i.id !== o.id); if (dup && !(await confirmDlg(t('dup_sku', { n: dup.he })))) return; }
-    if (local) { await local.save(o); m.close(); toast(t('saved')); onDone && onDone(o); return; }
+    if (local) { await local.save(o, pending ? await blobToDataURL(pending) : removeImg ? '' : (d.imgUrl || '')); m.close(); toast(t('saved')); onDone && onDone(o); return; }
     if (pending) await setImage(o, pending); else if (removeImg) await removeImage(o);
     const msd = withMsd && o.cat === 'c_etools' ? (m.$('[data-msd]')?.value || '').trim() : '';
     await saveItem(o); m.close(); toast(t('saved')); onDone && onDone(o, { msd });
@@ -65,7 +65,9 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
   if (local) m.$('[data-addcat]').onclick = async () => {
     addSyn(); const o = { ...d, he: he.value.trim(), en: en.value.trim(), tr: tr.value.trim(), sku: F('sku').value.trim(), cat: F('cat').value, unit: F('unit').value, note: F('note').value.trim() };
     if (!o.he && !o.en) { he.focus(); he.classList.add('err'); return; }
-    await local.save(o); await saveItem(o); m.close(); toast(S.cfg.lang === 'he' ? 'הפריט נוסף גם לקטלוג' : 'Item also added to the catalog'); onDone && onDone(o);
+    const imgData = pending ? await blobToDataURL(pending) : removeImg ? '' : (d.imgUrl || ''); await local.save(o, imgData);
+    o.imgUrl = ''; if (imgData) await setImage(o, pending || await dataURLToBlob(imgData));
+    await saveItem(o); m.close(); toast(S.cfg.lang === 'he' ? 'הפריט נוסף גם לקטלוג' : 'Item also added to the catalog'); onDone && onDone(o);
   };
   if (isNew && d.he) he.oninput();
   if (isNew) setTimeout(() => he.focus(), 80);   // no auto-keyboard when just opening an existing item: one Back press closes it

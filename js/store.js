@@ -224,13 +224,21 @@ export function lastCount(siteId, excludeId) {
 export async function importDocEnvelope(env, { onConflict } = {}) {
   if (!env || env.app !== APP_ID || env.kind !== 'doc' || !env.doc) throw new Error('not-doc');
   const d = env.doc; d.snap = { ...(d.snap || {}), ...(env.snap || {}) };
+  for (const [id, url] of Object.entries(env.images || {})) if (typeof url === 'string' && url.startsWith('data:')) d.snap[id] = { ...(d.snap[id] || {}), img: url };   // photos travel with the file; kept inside this document
   const ex = S.docs.find(x => x.id === d.id);
   if (ex) { const act = onConflict ? await onConflict(ex, d) : 'replace'; if (act === 'skip') return null; if (act === 'copy') { d.id = uid('d'); } }
   d.imported = { by: env.exportedBy || d.worker || '', at: new Date().toISOString() };
   if (!d.folder || !S.folders.find(f => f.id === d.folder)) d.folder = defaultFolder(d.type);
   await saveDoc(d); await log('import', `${d.type} ${d.worker} ${d.date}`, d.id); return d;
 }
-export const docEnvelope = d => ({ app: APP_ID, kind: 'doc', schema: 1, appVersion: APP_VERSION, exportedAt: new Date().toISOString(), exportedBy: S.cfg.worker || d.worker || '', doc: d, snap: d.snap });
+// the file also carries the MAIN PHOTOS of the counted items (previously only names + MSD photos travelled, so the receiver saw no item photo)
+export async function docEnvelope(d) {
+  const snap = {}, images = {};
+  for (const [k, v] of Object.entries(d.snap || {})) { const { img, ...r } = v; snap[k] = r; if (img) images[k] = img; }
+  const want = Object.keys(d.lines || {}).filter(id => { const it = S.byId.get(id); return it && it.imgId && !images[id]; });
+  if (want.length) { const set = new Set(want.map(id => S.byId.get(id).imgId)), byImg = {}; for (const id of want) byImg[S.byId.get(id).imgId] = id; for (const r of await db.getAll('images')) if (set.has(r.id)) images[byImg[r.id]] = await blobToDataURL(r.blob); }
+  return { app: APP_ID, kind: 'doc', schema: 1, appVersion: APP_VERSION, exportedAt: new Date().toISOString(), exportedBy: S.cfg.worker || d.worker || '', doc: { ...d, snap }, snap, images };
+}
 
 // ---------- catalog only: send to others / restore factory default ----------
 export async function exportCatalogBlob() {
