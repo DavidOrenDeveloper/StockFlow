@@ -57,6 +57,7 @@ export async function init() {
   await applyUpdate170();
   await applyCats171();
   await applyUpdate172();
+  await applyUpdate176();
   await applyRemovals();
 }
 // One-time: cables/wires/conduits etc. were all 'unit'; set them to meters (only where the user did not change the unit).
@@ -90,7 +91,7 @@ async function applyShapirImport() {
 }
 // One-time per device: additions made by the owner after a release (new items + their photos, corrected names/SKUs/categories, photos, English/Latin names, synonym groups).
 // Never overwrites anything the user changed on this device: a field is replaced only if it still has the old default value.
-// Used for data/extra.json (flag extra163) and data/update170.json (flag upd170).
+// Used for data/extra.json (flag extra163), update170/172/176.json (flags upd170/upd172/upd176). Optional keys: synAdd {id:[words]} appends synonyms.
 async function applyPack(flag, file) {
   if (S.cfg[flag]) return;
   try {
@@ -103,6 +104,7 @@ async function applyPack(flag, file) {
     let order = S.items.reduce((m, i) => Math.max(m, i.order || 0), 0);
     for (const it of j.items || []) if (!S.byId.has(it.id) && !(it.sku && S.items.some(x => String(x.sku || '').trim() === it.sku))) { const n = { ...it, order: ++order, imgId: null, createdAt: now, updatedAt: now }; ch.push(n); S.items.push(n); }
     for (const [id, p] of Object.entries(j.patches || {})) { const it = S.byId.get(id); if (!it) continue; let hit = false; for (const [k, [from, to]] of Object.entries(p)) if ((it[k] || '') === from) { it[k] = to; hit = true; } if (hit) { it.updatedAt = now; ch.push(it); } }
+    for (const [id, add] of Object.entries(j.synAdd || {})) { const it = S.byId.get(id); if (!it) continue; const cur = it.syn || [], nw = add.filter(x => !cur.includes(x)); if (nw.length) { it.syn = [...cur, ...nw]; it.updatedAt = now; ch.push(it); } }
     for (const [id, [en, tr]] of Object.entries(j.fill || {})) { const it = S.byId.get(id); if (!it) continue; let hit = false; if (en && !it.en) { it.en = en; hit = true; } if (tr && !it.tr) { it.tr = tr; hit = true; } if (hit) { it.updatedAt = now; ch.push(it); } }
     for (const [id, url] of Object.entries(j.imgs || {})) { const it = S.byId.get(id); if (it && !it.imgId && !it.imgUrl) { it.imgUrl = url; it.updatedAt = now; ch.push(it); } }
     if (ch.length) { await db.putMany('items', [...new Set(ch)]); reindex(); await log('catalog', `${flag} ${ch.length}`); }
@@ -129,6 +131,7 @@ async function applyCats171() {
 }
 const applyExtra = () => applyPack('extra163', 'data/extra.json');
 const applyUpdate170 = () => applyPack('upd170', 'data/update170.json');
+const applyUpdate176 = () => applyPack('upd176', 'data/update176.json');   // v1.7.6: new Shapir items (Dec 2026 SKU file), clearer photos, worker edits
 const applyUpdate172 = () => applyPack('upd172', 'data/update172.json');   // SKUs moved onto the clear-photo wire items (their Shapir duplicates are removed by remove.json v2)
 // Removes catalog items listed in data/remove.json (moving quantities already entered in documents to the replacement item).
 async function applyRemovals() {
@@ -252,7 +255,7 @@ async function replaceCatalog({ items, images, cats, units, groups, sites, reimp
   const uni = (cur, base) => [...base, ...cur.filter(x => !base.some(b => b.id === x.id))];
   await db.kvSet('cats', uni(S.cats, cats)); await db.kvSet('units', uni(S.units, units)); await db.kvSet('groups', uni(S.groups, groups));
   await db.kvSet('sites', [...S.sites, ...sites.filter(x => !S.sites.some(c => c.id === x.id))]);
-  S.cfg.unitFix140 = true; S.cfg.extra163 = !reimportShapir; S.cfg.upd170 = !reimportShapir; S.cfg.cats171 = !reimportShapir; S.cfg.upd172 = !reimportShapir; if (reimportShapir) S.cfg.removeV = 0; S.cfg.shapirAll150 = !reimportShapir; S.cfg.imgPre150 = false; await db.kvSet('cfg', S.cfg);
+  S.cfg.unitFix140 = true; S.cfg.extra163 = !reimportShapir; S.cfg.upd170 = !reimportShapir; S.cfg.cats171 = !reimportShapir; S.cfg.upd172 = !reimportShapir; S.cfg.upd176 = !reimportShapir; if (reimportShapir) S.cfg.removeV = 0; S.cfg.shapirAll150 = !reimportShapir; S.cfg.imgPre150 = false; await db.kvSet('cfg', S.cfg);
   await init(); emit();
 }
 export async function importCatalog(b) {

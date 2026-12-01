@@ -7,13 +7,26 @@ import { editItem } from './itemEditor.js';
 import { exportDialog } from './exportDialog.js';
 
 export function render(root) {
-  let q = '', cat = '', sel = new Set(), selMode = false;
+  let q = '', cat = '', sel = new Set(), selMode = false, fOpen = false;
+  const flt = { sku: '', img: '', src: '', unit: '', en: '' };   // catalog filters (combine with the category chips and the search box)
+  const L = (he, en) => (S.cfg.lang === 'he' ? he : en);
+  const fCount = () => Object.values(flt).filter(Boolean).length;
+  const passF = it => {
+    if (flt.sku && (flt.sku === 'with') !== !!String(it.sku || '').trim()) return false;
+    if (flt.img && (flt.img === 'with') !== !!imgOf(it)) return false;
+    if (flt.src && (flt.src === 'shapir') !== (it.src === 'shapir')) return false;
+    if (flt.unit && it.unit !== flt.unit) return false;
+    if (flt.en && (flt.en === 'with') !== !!String(it.en || '').trim()) return false;
+    return true;
+  };
   const worker = () => false;   // old "worker mode" removed
   root.innerHTML = `<div class="page">
     <div class="bar sticky"><div class="searchbox">${ic('search', 18)}<input id="q" type="search" placeholder="${esc(t('search_ph'))}" autocomplete="off" enterkeyhint="search"><button class="icon-btn" id="qx" hidden>${ic('x', 16)}</button></div>
+      <button class="btn" id="fltBtn">${ic('sliders', 18)} <span></span></button>
       <button class="btn" id="selBtn">${ic('check', 18)} <span>${esc(t('select'))}</span></button>
       ${worker() ? '' : `<button class="btn primary" id="addBtn">${ic('plus', 18)} <span>${esc(t('add_item'))}</span></button>`}</div>
     <div class="chips-row" id="cats"></div>
+    <div class="card" id="fpanel" hidden style="padding:8px 10px;margin:6px 0"></div>
     <div class="meta-line" id="count"></div>
     <div id="list"></div>
     <div class="selbar" id="selbar" hidden></div></div>`;
@@ -29,7 +42,7 @@ export function render(root) {
   }
   const badgeFor = r => r.by === 'sku' ? `<span class="tag b-sku">${esc(t('sku'))}</span>` : r.viaSyn || r.by === 'syn' ? `<span class="tag b-syn">${esc(t('synonym'))}</span>` : '';
   function draw() {
-    const inCat = it => !cat || it.cat === cat;
+    const inCat = it => (!cat || it.cat === cat) && passF(it);
     let html = '', total = 0;
     if (q.trim()) {
       const r = runSearch(q), ex = r.exact.filter(x => inCat(x.it)), ap = r.approx.filter(x => inCat(x.it)); total = ex.length + ap.length;
@@ -43,13 +56,24 @@ export function render(root) {
       }
       const orphan = S.items.filter(i => !S.cats.find(c => c.id === i.cat) && inCat(i)); total += orphan.length;
       if (orphan.length) html += `<h3 class="grp">?</h3><div class="grid">${orphan.map(i => card(i)).join('')}</div>`;
-      if (!total) html = `<div class="empty">${ic('box', 36)}<p>${esc(t('empty_catalog'))}</p></div>`;
+      if (!total) html = `<div class="empty">${ic('box', 36)}<p>${esc(t(cat || fCount() ? 'no_results' : 'empty_catalog'))}</p></div>`;
     }
     $('#list').innerHTML = html; $('#count').textContent = t('n_items', { n: total }) + (S.cfg.synOn ? '' : ' · ' + t('syn_off'));
     drawSel();
   }
   function drawCats() {
     $('#cats').innerHTML = `<button class="pill ${!cat ? 'on' : ''}" data-c="">${esc(t('all'))}</button>` + orderedCats().map(c => `<button class="pill ${cat === c.id ? 'on' : ''}" data-c="${c.id}">${esc(nm(c))}</button>`).join('');
+  }
+  function drawFilter() {
+    const n = fCount(), b = $('#fltBtn'); b.classList.toggle('primary', n > 0); b.querySelector('span').textContent = L('סינון', 'Filter') + (n ? ` (${n})` : '');
+    const P = $('#fpanel'); P.hidden = !fOpen; if (!fOpen) return;
+    const row = (k, label, opts) => `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0"><b style="min-width:74px">${esc(label)}</b>${opts.map(([v, l]) => `<button class="pill ${flt[k] === v ? 'on' : ''}" data-fk="${k}" data-fv="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+    P.innerHTML = row('sku', L('מק״ט', 'SKU'), [['', L('הכל', 'All')], ['with', L('עם מק״ט', 'With SKU')], ['without', L('ללא מק״ט', 'No SKU')]])
+      + row('img', L('תמונה', 'Photo'), [['', L('הכל', 'All')], ['with', L('עם תמונה', 'With photo')], ['without', L('ללא תמונה', 'No photo')]])
+      + row('src', L('מקור', 'Source'), [['', L('הכל', 'All')], ['shapir', L('קטלוג שפיר', 'Shapir catalog')], ['mine', L('פריטים שלי', 'My items')]])
+      + row('en', L('שם באנגלית', 'English name'), [['', L('הכל', 'All')], ['with', L('קיים', 'Has')], ['without', L('חסר', 'Missing')]])
+      + row('unit', L('יחידה', 'Unit'), [['', L('הכל', 'All')], ...S.units.map(u => [u.id, nm(u)])])
+      + `<div style="margin-top:6px"><button class="btn sm" data-fclear ${n ? '' : 'disabled'}>${ic('x', 14)} ${esc(L('נקה סינון', 'Clear filters'))}</button></div>`;
   }
   function drawSel() {
     const bar = $('#selbar'); bar.hidden = !selMode; root.classList.toggle('selecting', selMode);
@@ -65,6 +89,12 @@ export function render(root) {
   $('#qx').onclick = () => { $('#q').value = ''; q = ''; $('#qx').hidden = true; draw(); $('#q').focus(); };
   $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; drawCats(); draw(); };
   $('#selBtn').onclick = () => setMode(!selMode);
+  $('#fltBtn').onclick = () => { fOpen = !fOpen; drawFilter(); };
+  $('#fpanel').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fk) flt[b.dataset.fk] = b.dataset.fv; else if (b.dataset.fclear !== undefined) Object.keys(flt).forEach(k => { flt[k] = ''; }); else return;
+    drawFilter(); draw();
+  };
   const addBtn = $('#addBtn'); if (addBtn) addBtn.onclick = () => editItem(newItem(), { isNew: true, onDone: () => { drawCats(); draw(); } });
   $('#list').onclick = async e => {
     const sk = !selMode && e.target.closest('[data-sku]'); if (sk) { const ok = await copyText(sk.dataset.sku); toast(ok ? (S.cfg.lang === 'he' ? `המק״ט ${sk.dataset.sku} הועתק` : `SKU ${sk.dataset.sku} copied`) : sk.dataset.sku); return; }
@@ -83,5 +113,5 @@ export function render(root) {
     else if (a === 'unit') menu(b, S.units.map(u => ({ label: nm(u), onClick: async () => { await bulkItems(ids, { unit: u.id }); toast(t('saved')); draw(); } })));
     else if (a === 'del' && await confirmDlg(t('confirm_delete_n', { n: ids.length }), { danger: true, ok: t('delete') })) { for (const id of ids) await deleteItem(id); sel.clear(); toast(t('deleted')); draw(); }
   };
-  drawCats(); draw();
+  drawCats(); drawFilter(); draw();
 }

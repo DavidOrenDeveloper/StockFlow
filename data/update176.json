@@ -1,0 +1,2046 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "sh_504122403",
+   "sku": "504122403",
+   "he": "אקדח לתרמיל סיליקון",
+   "en": "AKADECH LATREMIL silicone",
+   "tr": "AKADECH LATREMIL SILIKON",
+   "cat": "c_tools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s254.webp",
+   "src": "shapir",
+   "srcKey": "504122403|אקדח לתרמיל סיליקון"
+  },
+  {
+   "id": "sh_51917545",
+   "sku": "51917545",
+   "he": "בורג עיגון 7.5X45",
+   "en": "Screw anchoring 7.5X45",
+   "tr": "BORG AIGON 7.5X45",
+   "cat": "c_screw",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s146.webp",
+   "src": "shapir",
+   "srcKey": "51917545|בורג עיגון 7.5X45"
+  },
+  {
+   "id": "sh_505014020",
+   "sku": "505014020",
+   "he": "בסיס לאופיס 12 ניסקו",
+   "en": "Base for office 12 Nisko",
+   "tr": "BASIS LOPIS 12 NISEKO",
+   "cat": "c_board",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s191.webp",
+   "src": "shapir",
+   "srcKey": "505014020|בסיס לאופיס 12 ניסקו"
+  },
+  {
+   "id": "sh_505069041",
+   "sku": "505069041",
+   "he": "דמי 1 מודול ARKE 19041.B",
+   "en": "Blank 1 module ARKE 19041.B",
+   "tr": "DAMI 1 MODOL ARKE 19041.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069041|דמי 1 מודול ARKE 19041.B"
+  },
+  {
+   "id": "sh_505060041",
+   "sku": "505060041",
+   "he": "דמי 1 מודול VIMAR LINEA 30041.B",
+   "en": "Blank 1 module VIMAR LINEA 30041.B",
+   "tr": "DAMI 1 MODOL VIMAR LINEA 30041.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060041|דמי 1 מודול VIMAR LINEA 30041.B"
+  },
+  {
+   "id": "sh_5057020702",
+   "sku": "5057020702",
+   "he": "דמי 2 מודול לאופיס ניסקו",
+   "en": "Blank 2 module for office Nisko",
+   "tr": "DAMI 2 MODOL LOPIS NISEKO",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5057020702|דמי 2 מודול לאופיס ניסקו"
+  },
+  {
+   "id": "sh_505060338",
+   "sku": "505060338",
+   "he": "דמי מחשב 1 מודול VIMAR LINEA 30338.CB",
+   "en": "Blank computer 1 module VIMAR LINEA 30338.CB",
+   "tr": "DAMI MACHSHEB 1 MODOL VIMAR LINEA 30338.CB",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060338|דמי מחשב 1 מודול VIMAR LINEA 30338.CB"
+  },
+  {
+   "id": "sh_505003389",
+   "sku": "505003389",
+   "he": "דמי מחשב פלנה PLANA-14338.C",
+   "en": "Blank computer Plana PLANA-14338.C",
+   "tr": "DAMI MACHSHEB PALENA PLANA-14338.C",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003389|דמי מחשב פלנה PLANA-14338.C"
+  },
+  {
+   "id": "sh_505061941",
+   "sku": "505061941",
+   "he": "דמי שחור ARKE-19041",
+   "en": "Black blank ARKE-19041",
+   "tr": "DAMI SHACHOR ARKE-19041",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505061941|דמי שחור ARKE-19041"
+  },
+  {
+   "id": "sh_5057020703",
+   "sku": "5057020703",
+   "he": "דמי שחור ניסקו סוויץ'",
+   "en": "Black blank Nisko switch",
+   "tr": "DAMI SHACHOR NISEKO SAVITZ",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5057020703|דמי שחור ניסקו סוויץ'"
+  },
+  {
+   "id": "sh_505012010",
+   "sku": "505012010",
+   "he": "ח\"א(מאמ\"ת) 1X20C/10KA",
+   "en": "CH\"A(MAM\"T) 1X20C/10KA",
+   "tr": "CH\"A(MAM\"T) 1X20C/10KA",
+   "cat": "c_board",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s257.webp",
+   "src": "shapir",
+   "srcKey": "505012010|ח\"א(מאמ\"ת) 1X20C/10KA"
+  },
+  {
+   "id": "sh_505042187",
+   "sku": "505042187",
+   "he": "חוט חשמל גמיש 1X16 צהוב ירוק",
+   "en": "Electrical wire Flexible 1X16 Yellow-green",
+   "tr": "CHUT CHASHMEL GAMISH 1X16 TSAHOV YAROK",
+   "cat": "c_wire",
+   "unit": "u_meter",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s205.webp",
+   "src": "shapir",
+   "srcKey": "505042187|חוט חשמל גמיש 1X16 צהוב ירוק"
+  },
+  {
+   "id": "sh_50606000002203",
+   "sku": "50606000002203",
+   "he": "חוט קשירה מגולוון 0.9 מ``מ",
+   "en": "Wire KASHIRA galvanized 0.9 M``M",
+   "tr": "CHUT KASHIRA MEGALVAN 0.9 M``M",
+   "cat": "c_wire",
+   "unit": "u_kg",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "50606000002203|חוט קשירה מגולוון 0.9 מ``מ"
+  },
+  {
+   "id": "sh_505060052",
+   "sku": "505060052",
+   "he": "חילוף רחב שחור ARKE-19005.2",
+   "en": "Black spare wide ARKE-19005.2",
+   "tr": "CHILOF RACHEB SHACHOR ARKE-19005.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060052|חילוף רחב שחור ARKE-19005.2"
+  },
+  {
+   "id": "sh_505061905",
+   "sku": "505061905",
+   "he": "חילוף שחור ARKE-19005",
+   "en": "Black spare ARKE-19005",
+   "tr": "CHILOF SHACHOR ARKE-19005",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505061905|חילוף שחור ARKE-19005"
+  },
+  {
+   "id": "sh_50606000005707",
+   "sku": "50606000005707",
+   "he": "ידית אחיזה לניילון נצמד 10 ס\"מ",
+   "en": "Handle ACHIZA LANIILON NATZMED 10 cm",
+   "tr": "YADIT ACHIZA LANIILON NATZMED 10 S\"M",
+   "cat": "c_tools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s258.webp",
+   "src": "shapir",
+   "srcKey": "50606000005707|ידית אחיזה לניילון נצמד 10 ס\"מ"
+  },
+  {
+   "id": "sh_50402000056113",
+   "sku": "50402000056113",
+   "he": "ידית רצ'ט הניע \"1/2",
+   "en": "Handle RATCHET HANI \"1/2",
+   "tr": "YADIT RATCHET HANI \"1/2",
+   "cat": "c_tools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s259.webp",
+   "src": "shapir",
+   "srcKey": "50402000056113|ידית רצ'ט הניע \"1/2"
+  },
+  {
+   "id": "sh_505060012",
+   "sku": "505060012",
+   "he": "יחיד רחב שחור ARKE-19001.2",
+   "en": "Black single wide ARKE-19001.2",
+   "tr": "YACHID RACHEB SHACHOR ARKE-19001.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060012|יחיד רחב שחור ARKE-19001.2"
+  },
+  {
+   "id": "sh_505069011",
+   "sku": "505069011",
+   "he": "יחיד שחור ARKE-19001",
+   "en": "Black single ARKE-19001",
+   "tr": "YACHID SHACHOR ARKE-19001",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069011|יחיד שחור ARKE-19001"
+  },
+  {
+   "id": "sh_50504000000203",
+   "sku": "50504000000203",
+   "he": "כבל חשמל 4X2X6005",
+   "en": "Electrical cable 4X2X6005",
+   "tr": "KEVEL CHASHMEL 4X2X6005",
+   "cat": "c_wire",
+   "unit": "u_meter",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s260.webp",
+   "src": "shapir",
+   "srcKey": "50504000000203|כבל חשמל 4X2X6005"
+  },
+  {
+   "id": "sh_505060008",
+   "sku": "505060008",
+   "he": "לחצן 1 מודול מנענע VIMAR LINEA 30008.B",
+   "en": "Push button 1 module shaker VIMAR LINEA 30008.B",
+   "tr": "LACHTZAN 1 MODOL MANN VIMAR LINEA 30008.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060008|לחצן 1 מודול מנענע VIMAR LINEA 30008.B"
+  },
+  {
+   "id": "sh_5051491166",
+   "sku": "5051491166",
+   "he": "לחצן מואר לחדר מדרגות ARKE לבן",
+   "en": "White push button illuminated for room stairs ARKE",
+   "tr": "LACHTZAN MOR LACHDER MADREGOT ARKE LAVAN",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051491166|לחצן מואר לחדר מדרגות ARKE לבן"
+  },
+  {
+   "id": "sh_5051494469",
+   "sku": "5051494469",
+   "he": "לחצן פעמון שחור מט ניסקו סוויץ'",
+   "en": "Black push button bell MAT Nisko switch",
+   "tr": "LACHTZAN PMON SHACHOR MAT NISEKO SAVITZ",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494469|לחצן פעמון שחור מט ניסקו סוויץ'"
+  },
+  {
+   "id": "sh_505060082",
+   "sku": "505060082",
+   "he": "לחצן רחב שחור ARKE- 19008.2",
+   "en": "Black push button wide ARKE- 19008.2",
+   "tr": "LACHTZAN RACHEB SHACHOR ARKE- 19008.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060082|לחצן רחב שחור ARKE- 19008.2"
+  },
+  {
+   "id": "sh_505060062",
+   "sku": "505060062",
+   "he": "לחצן תריס 1 מודול VIMAR LINEA 30062.B",
+   "en": "Push button shutter 1 module VIMAR LINEA 30062.B",
+   "tr": "LACHTZAN TARIS 1 MODOL VIMAR LINEA 30062.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060062|לחצן תריס 1 מודול VIMAR LINEA 30062.B"
+  },
+  {
+   "id": "sh_505069162",
+   "sku": "505069162",
+   "he": "לחצן תריס לבן ARKE-19062",
+   "en": "White push button shutter ARKE-19062",
+   "tr": "LACHTZAN TARIS LAVAN ARKE-19062",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069162|לחצן תריס לבן ARKE-19062"
+  },
+  {
+   "id": "sh_505069062",
+   "sku": "505069062",
+   "he": "לחצן תריס שחור ARKE- 19062",
+   "en": "Black push button shutter ARKE- 19062",
+   "tr": "LACHTZAN TARIS SHACHOR ARKE- 19062",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069062|לחצן תריס שחור ARKE- 19062"
+  },
+  {
+   "id": "sh_505041120",
+   "sku": "505041120",
+   "he": "מגען מודולרי NK1-20 230VAC ניסקו",
+   "en": "MAGN MODOLRI NK1-20 230VAC Nisko",
+   "tr": "MAGN MODOLRI NK1-20 230VAC NISEKO",
+   "cat": "c_board",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505041120|מגען מודולרי NK1-20 230VAC ניסקו"
+  },
+  {
+   "id": "sh_505041220",
+   "sku": "505041220",
+   "he": "מגען מודולרי תלת פאזי NK2-20 3NO 230VAC",
+   "en": "MAGN MODOLRI three phase NK2-20 3NO 230VAC",
+   "tr": "MAGN MODOLRI TALET PZI NK2-20 3NO 230VAC",
+   "cat": "c_board",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505041220|מגען מודולרי תלת פאזי NK2-20 3NO 230VAC"
+  },
+  {
+   "id": "sh_5051494460",
+   "sku": "5051494460",
+   "he": "מוגן מים 3 מקום ARKE שחור",
+   "en": "Protected water 3-gang ARKE Black",
+   "tr": "MOGEN MIM 3 MAKOM ARKE SHACHOR",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494460|מוגן מים 3 מקום ARKE שחור"
+  },
+  {
+   "id": "sh_5051494461",
+   "sku": "5051494461",
+   "he": "מוגן מים 4 מקום ARKE שחור",
+   "en": "Protected water 4-gang ARKE Black",
+   "tr": "MOGEN MIM 4 MAKOM ARKE SHACHOR",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494461|מוגן מים 4 מקום ARKE שחור"
+  },
+  {
+   "id": "sh_72001171",
+   "sku": "72001171",
+   "he": "מודם אלחוטי למחשב נייד",
+   "en": "MODEM ALACHOTI for computer portable",
+   "tr": "MODEM ALACHOTI LAMCHESHB NIID",
+   "cat": "c_misc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s266.webp",
+   "src": "shapir",
+   "srcKey": "72001171|מודם אלחוטי למחשב נייד"
+  },
+  {
+   "id": "sh_501066080",
+   "sku": "501066080",
+   "he": "מחבר לסולם גובה 100 מ\"מ",
+   "en": "Connector for ladder height 100 mm",
+   "tr": "MECHABER LASOLM GOBA 100 MM",
+   "cat": "c_trunk",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "501066080|מחבר לסולם גובה 100 מ\"מ"
+  },
+  {
+   "id": "sh_505003370",
+   "sku": "505003370",
+   "he": "מכסה רחב למפסק יחיד VIMAR-ARKE",
+   "en": "Cover wide for Switch single VIMAR-ARKE",
+   "tr": "MAKESA RACHEB LAMPESK YACHID VIMAR-ARKE",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003370|מכסה רחב למפסק יחיד VIMAR-ARKE"
+  },
+  {
+   "id": "sh_505003371",
+   "sku": "505003371",
+   "he": "מסגרת 1 מודול לקופסא 55 ניסקו",
+   "en": "Frame 1 module for box 55 Nisko",
+   "tr": "MISGERET 1 MODOL LAKOPS 55 NISEKO",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003371|מסגרת 1 מודול לקופסא 55 ניסקו"
+  },
+  {
+   "id": "sh_5051494462",
+   "sku": "5051494462",
+   "he": "מסגרת 3 מקום ARKE שחור",
+   "en": "Frame 3-gang ARKE Black",
+   "tr": "MISGERET 3 MAKOM ARKE SHACHOR",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494462|מסגרת 3 מקום ARKE שחור"
+  },
+  {
+   "id": "sh_5050830656",
+   "sku": "5050830656",
+   "he": "מסגרת 3 מקום לבן קלאסיה",
+   "en": "Frame 3-gang White KALSIA",
+   "tr": "MISGERET 3 MAKOM LAVAN KALSIA",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050830656|מסגרת 3 מקום לבן קלאסיה"
+  },
+  {
+   "id": "sh_5050830655",
+   "sku": "5050830655",
+   "he": "מסגרת 4 מקום לבן קלאסיה",
+   "en": "Frame 4-gang White KALSIA",
+   "tr": "MISGERET 4 MAKOM LAVAN KALSIA",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050830655|מסגרת 4 מקום לבן קלאסיה"
+  },
+  {
+   "id": "sh_505065101",
+   "sku": "505065101",
+   "he": "מסגרת ל-1 פלנה PLANA-14651.01",
+   "en": "Frame L-1 Plana PLANA-14651.01",
+   "tr": "MISGERET L-1 PALENA PLANA-14651.01",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505065101|מסגרת ל-1 פלנה PLANA-14651.01"
+  },
+  {
+   "id": "sh_505065271",
+   "sku": "505065271",
+   "he": "מסגרת ל-2 שחור ARKE-19652.71",
+   "en": "Frame L-2 Black ARKE-19652.71",
+   "tr": "MISGERET L-2 SHACHOR ARKE-19652.71",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505065271|מסגרת ל-2 שחור ARKE-19652.71"
+  },
+  {
+   "id": "sh_505065371",
+   "sku": "505065371",
+   "he": "מסגרת ל-3 שחור ARKE-19653.71",
+   "en": "Frame L-3 Black ARKE-19653.71",
+   "tr": "MISGERET L-3 SHACHOR ARKE-19653.71",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505065371|מסגרת ל-3 שחור ARKE-19653.71"
+  },
+  {
+   "id": "sh_505065471",
+   "sku": "505065471",
+   "he": "מסגרת ל-4 שחור ARKE-19654.71",
+   "en": "Frame L-4 Black ARKE-19654.71",
+   "tr": "MISGERET L-4 SHACHOR ARKE-19654.71",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505065471|מסגרת ל-4 שחור ARKE-19654.71"
+  },
+  {
+   "id": "sh_505003372",
+   "sku": "505003372",
+   "he": "מסגרת לבנה 1 מקום לקופסא 55 ניסקו",
+   "en": "Frame white 1-gang for box 55 Nisko",
+   "tr": "MISGERET LABENA 1 MAKOM LAKOPS 55 NISEKO",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003372|מסגרת לבנה 1 מקום לקופסא 55 ניסקו"
+  },
+  {
+   "id": "sh_505083065300",
+   "sku": "505083065300",
+   "he": "מסגרת מלבנית 3 מקום VIMAR LINEA 30653.00",
+   "en": "Frame rectangular 3-gang VIMAR LINEA 30653.00",
+   "tr": "MISGERET MALBENIT 3 MAKOM VIMAR LINEA 30653.00",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505083065300|מסגרת מלבנית 3 מקום VIMAR LINEA 30653.00"
+  },
+  {
+   "id": "sh_5050965274",
+   "sku": "5050965274",
+   "he": "מסגרת מלבנית לבנה 2 מודול Vimar ARKE 19652.74",
+   "en": "Frame rectangular white 2 module Vimar ARKE 19652.74",
+   "tr": "MISGERET MALBENIT LABENA 2 MODOL Vimar ARKE 19652.74",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050965274|מסגרת מלבנית לבנה 2 מודול Vimar ARKE 19652.74"
+  },
+  {
+   "id": "sh_5050965374",
+   "sku": "5050965374",
+   "he": "מסגרת מלבנית לבנה 3 מודול Vimar ARKE 19653.74",
+   "en": "Frame rectangular white 3 module Vimar ARKE 19653.74",
+   "tr": "MISGERET MALBENIT LABENA 3 MODOL Vimar ARKE 19653.74",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s267.webp",
+   "src": "shapir",
+   "srcKey": "5050965374|מסגרת מלבנית לבנה 3 מודול Vimar ARKE 19653.74"
+  },
+  {
+   "id": "sh_5050965474",
+   "sku": "5050965474",
+   "he": "מסגרת מלבנית לבנה 4 מודול Vimar ARKE 19654.74",
+   "en": "Frame rectangular white 4 module Vimar ARKE 19654.74",
+   "tr": "MISGERET MALBENIT LABENA 4 MODOL Vimar ARKE 19654.74",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s268.webp",
+   "src": "shapir",
+   "srcKey": "5050965474|מסגרת מלבנית לבנה 4 מודול Vimar ARKE 19654.74"
+  },
+  {
+   "id": "sh_505069015",
+   "sku": "505069015",
+   "he": "מפסק דו קוטב מואר 1 מודול ARKE- 19015.B",
+   "en": "Switch double pole illuminated 1 module ARKE- 19015.B",
+   "tr": "MEFSAK DO KOTEB MOR 1 MODOL ARKE- 19015.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069015|מפסק דו קוטב מואר 1 מודול ARKE- 19015.B"
+  },
+  {
+   "id": "sh_5051494464",
+   "sku": "5051494464",
+   "he": "מפסק דו קוטבי 2 מודול ARKE",
+   "en": "Switch double pole 2 module ARKE",
+   "tr": "MEFSAK DO KOTEBI 2 MODOL ARKE",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494464|מפסק דו קוטבי 2 מודול ARKE"
+  },
+  {
+   "id": "sh_5050830016",
+   "sku": "5050830016",
+   "he": "מפסק דו קוטבי 2 מודול VIMAR LINEA 30016.B",
+   "en": "Switch double pole 2 module VIMAR LINEA 30016.B",
+   "tr": "MEFSAK DO KOTEBI 2 MODOL VIMAR LINEA 30016.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050830016|מפסק דו קוטבי 2 מודול VIMAR LINEA 30016.B"
+  },
+  {
+   "id": "sh_505060152",
+   "sku": "505060152",
+   "he": "מפסק דוד רחב שחור ARKE-19015.2",
+   "en": "Black switch boiler wide ARKE-19015.2",
+   "tr": "MEFSAK DOD RACHEB SHACHOR ARKE-19015.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060152|מפסק דוד רחב שחור ARKE-19015.2"
+  },
+  {
+   "id": "sh_505069115",
+   "sku": "505069115",
+   "he": "מפסק דוד שחור ARKE-19015",
+   "en": "Black switch boiler ARKE-19015",
+   "tr": "MEFSAK DOD SHACHOR ARKE-19015",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069115|מפסק דוד שחור ARKE-19015"
+  },
+  {
+   "id": "sh_505003373",
+   "sku": "505003373",
+   "he": "מפסק חילוף לבן רחב ARKE",
+   "en": "White switch spare wide ARKE",
+   "tr": "MEFSAK CHILOF LAVAN RACHEB ARKE",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003373|מפסק חילוף לבן רחב ARKE"
+  },
+  {
+   "id": "sh_505040401",
+   "sku": "505040401",
+   "he": "מפסק יחיד 1 מודול לבן מט ניסקו",
+   "en": "Single switch 1 module White MAT Nisko",
+   "tr": "MEFSAK YACHID 1 MODOL LAVAN MAT NISEKO",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505040401|מפסק יחיד 1 מודול לבן מט ניסקו"
+  },
+  {
+   "id": "sh_505003374",
+   "sku": "505003374",
+   "he": "מפסק יחיד לבן רחב ARKE",
+   "en": "White single switch wide ARKE",
+   "tr": "MEFSAK YACHID LAVAN RACHEB ARKE",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003374|מפסק יחיד לבן רחב ARKE"
+  },
+  {
+   "id": "sh_5050993000",
+   "sku": "5050993000",
+   "he": "מפסק יחיד מכני VIMAR LINEA 30000.B",
+   "en": "Single switch mechanical VIMAR LINEA 30000.B",
+   "tr": "MEFSAK YACHID MAKENI VIMAR LINEA 30000.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050993000|מפסק יחיד מכני VIMAR LINEA 30000.B"
+  },
+  {
+   "id": "sh_5050990002",
+   "sku": "5050990002",
+   "he": "מפסק יחיד רחב פלנה PLANA-14000.2",
+   "en": "Single switch wide Plana PLANA-14000.2",
+   "tr": "MEFSAK YACHID RACHEB PALENA PLANA-14000.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050990002|מפסק יחיד רחב פלנה PLANA-14000.2"
+  },
+  {
+   "id": "sh_5050831004",
+   "sku": "5050831004",
+   "he": "מפסק מחליף אוקסיאלי מנענע VIMAR LINEA 30004.B",
+   "en": "Two-way switch coaxial shaker VIMAR LINEA 30004.B",
+   "tr": "MEFSAK MACHLIF AOKASILI MANN VIMAR LINEA 30004.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050831004|מפסק מחליף אוקסיאלי מנענע VIMAR LINEA 30004.B"
+  },
+  {
+   "id": "sh_505003375",
+   "sku": "505003375",
+   "he": "מפסק צלב לבן רחב ARKE",
+   "en": "White switch cross wide ARKE",
+   "tr": "MEFSAK TZALEB LAVAN RACHEB ARKE",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003375|מפסק צלב לבן רחב ARKE"
+  },
+  {
+   "id": "sh_5051494465",
+   "sku": "5051494465",
+   "he": "מפסק צלב מואר 1 מודול ARKE לבן",
+   "en": "Switch cross illuminated 1 module ARKE White",
+   "tr": "MEFSAK TZALEB MOR 1 MODOL ARKE LAVAN",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494465|מפסק צלב מואר 1 מודול ARKE לבן"
+  },
+  {
+   "id": "sh_5050991460",
+   "sku": "5050991460",
+   "he": "מפסק תריס פלנה PLANA-14060",
+   "en": "Switch shutter Plana PLANA-14060",
+   "tr": "MEFSAK TARIS PALENA PLANA-14060",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050991460|מפסק תריס פלנה PLANA-14060"
+  },
+  {
+   "id": "sh_506069060",
+   "sku": "506069060",
+   "he": "מפסק תריס שחור ARKE-19060",
+   "en": "Black switch shutter ARKE-19060",
+   "tr": "MEFSAK TARIS SHACHOR ARKE-19060",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "506069060|מפסק תריס שחור ARKE-19060"
+  },
+  {
+   "id": "sh_5200401580",
+   "sku": "5200401580",
+   "he": "מצלמה טרמית",
+   "en": "MATZLEMA TARMIT",
+   "tr": "MATZLEMA TARMIT",
+   "cat": "c_etools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s275.webp",
+   "src": "shapir",
+   "srcKey": "5200401580|מצלמה טרמית"
+  },
+  {
+   "id": "sh_50509930613",
+   "sku": "50509930613",
+   "he": "מתאם 3 מקום VIMAR LINEA 30613",
+   "en": "Adapter 3-gang VIMAR LINEA 30613",
+   "tr": "MATEM 3 MAKOM VIMAR LINEA 30613",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "50509930613|מתאם 3 מקום VIMAR LINEA 30613"
+  },
+  {
+   "id": "sh_50509930614",
+   "sku": "50509930614",
+   "he": "מתאם 4 מקום VIMAR LINEA 30614",
+   "en": "Adapter 4-gang VIMAR LINEA 30614",
+   "tr": "MATEM 4 MAKOM VIMAR LINEA 30614",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "50509930614|מתאם 4 מקום VIMAR LINEA 30614"
+  },
+  {
+   "id": "sh_501010241",
+   "sku": "501010241",
+   "he": "מתקן לנשיאה ופריסת כבל חשמל",
+   "en": "MATKEN LANESHIA VAPRIST Electrical cable",
+   "tr": "MATKEN LANESHIA VAPRIST KEVEL CHASHMEL",
+   "cat": "c_tools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "501010241|מתקן לנשיאה ופריסת כבל חשמל"
+  },
+  {
+   "id": "sh_5050830944",
+   "sku": "5050830944",
+   "he": "נורה קטנה למפסק לחצן 250V",
+   "en": "Bulb KATENA for Switch Push button 250V",
+   "tr": "NORA KATENA LAMPESK LACHTZAN 250V",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050830944|נורה קטנה למפסק לחצן 250V"
+  },
+  {
+   "id": "sh_505069373",
+   "sku": "505069373",
+   "he": "פעמון נסתר 1 מודול VIMAR ARKE SR.B 19373",
+   "en": "Bell NASTER 1 module VIMAR ARKE SR.B 19373",
+   "tr": "PMON NASTER 1 MODOL VIMAR ARKE SR.B 19373",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069373|פעמון נסתר 1 מודול VIMAR ARKE SR.B 19373"
+  },
+  {
+   "id": "sh_504079011",
+   "sku": "504079011",
+   "he": "צבת זרם 400A AC/DC+רב מודד+תדר",
+   "en": "TZABET current 400A AC/DC+RAB MODD+TDER",
+   "tr": "TZABET ZAREM 400A AC/DC+RAB MODD+TDER",
+   "cat": "c_tools",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s279.webp",
+   "src": "shapir",
+   "srcKey": "504079011|צבת זרם 400A AC/DC+רב מודד+תדר"
+  },
+  {
+   "id": "sh_505060132",
+   "sku": "505060132",
+   "he": "צלב רחב שחור ARKE-19013.2",
+   "en": "Black cross wide ARKE-19013.2",
+   "tr": "TZALEB RACHEB SHACHOR ARKE-19013.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505060132|צלב רחב שחור ARKE-19013.2"
+  },
+  {
+   "id": "sh_505069013",
+   "sku": "505069013",
+   "he": "צלב שחור ARKE-19013",
+   "en": "Black cross ARKE-19013",
+   "tr": "TZALEB SHACHOR ARKE-19013",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069013|צלב שחור ARKE-19013"
+  },
+  {
+   "id": "sh_505090519",
+   "sku": "505090519",
+   "he": "שלה אומגה כבדה \"3/4",
+   "en": "Pipe clip omega heavy \"3/4",
+   "tr": "SHELA AOMAGA KABEDA \"3/4",
+   "cat": "c_misc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s281.webp",
+   "src": "shapir",
+   "srcKey": "505090519|שלה אומגה כבדה \"3/4"
+  },
+  {
+   "id": "sh_50509000046116",
+   "sku": "50509000046116",
+   "he": "שלה חסינת אש 8 מ\"מ בודדת",
+   "en": "Pipe clip CHASINT fire 8 mm BODDET",
+   "tr": "SHELA CHASINT ASH 8 MM BODDET",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "50509000046116|שלה חסינת אש 8 מ\"מ בודדת"
+  },
+  {
+   "id": "sh_50509000001334",
+   "sku": "50509000001334",
+   "he": "שלות מרחק \"3/4 לחשמל",
+   "en": "SHALOT Spacer \"3/4 for electrical",
+   "tr": "SHALOT MERCHAK \"3/4 LACHSHEML",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s282.webp",
+   "src": "shapir",
+   "srcKey": "50509000001334|שלות מרחק \"3/4 לחשמל"
+  },
+  {
+   "id": "sh_505050502",
+   "sku": "505050502",
+   "he": "שלטי יציאה (יח')-גולדין בלבד",
+   "en": "SHALETI outlet (ICH)-GOLDIN BALBED",
+   "tr": "SHALETI YATZIA (ICH)-GOLDIN BALBED",
+   "cat": "c_misc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050502|שלטי יציאה (יח')-גולדין בלבד"
+  },
+  {
+   "id": "sh_505000109",
+   "sku": "505000109",
+   "he": "שקע N2 ניסקו לבן מט",
+   "en": "Socket N2 Nisko White MAT",
+   "tr": "SHEKA N2 NISEKO LAVAN MAT",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505000109|שקע N2 ניסקו לבן מט"
+  },
+  {
+   "id": "sh_505019318",
+   "sku": "505019318",
+   "he": "שקע TV שחור ARKE-19318",
+   "en": "Black socket TV ARKE-19318",
+   "tr": "SHEKA TV SHACHOR ARKE-19318",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505019318|שקע TV שחור ARKE-19318"
+  },
+  {
+   "id": "sh_5051494467",
+   "sku": "5051494467",
+   "he": "שקע ARKE USB לבן",
+   "en": "White socket ARKE USB",
+   "tr": "SHEKA ARKE USB LAVAN",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494467|שקע ARKE USB לבן"
+  },
+  {
+   "id": "sh_5050994292",
+   "sku": "5050994292",
+   "he": "שקע USB פלנה PLANA-14292.AC",
+   "en": "Socket USB Plana PLANA-14292.AC",
+   "tr": "SHEKA USB PALENA PLANA-14292.AC",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050994292|שקע USB פלנה PLANA-14292.AC"
+  },
+  {
+   "id": "sh_5050990318",
+   "sku": "5050990318",
+   "he": "שקע טלפון 1 מודול VIMAR LINEA 30318.B",
+   "en": "Socket telephone 1 module VIMAR LINEA 30318.B",
+   "tr": "SHEKA TALPON 1 MODOL VIMAR LINEA 30318.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050990318|שקע טלפון 1 מודול VIMAR LINEA 30318.B"
+  },
+  {
+   "id": "sh_505061324",
+   "sku": "505061324",
+   "he": "שקע טלפון ARKE-19320.B לבן",
+   "en": "Socket telephone ARKE-19320.B White",
+   "tr": "SHEKA TALPON ARKE-19320.B LAVAN",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505061324|שקע טלפון ARKE-19320.B לבן"
+  },
+  {
+   "id": "sh_5050990324",
+   "sku": "5050990324",
+   "he": "שקע טלפון ישראלי VIMAR LINEA 30324.B",
+   "en": "Socket telephone Israeli VIMAR LINEA 30324.B",
+   "tr": "SHEKA TALPON YASHRLI VIMAR LINEA 30324.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050990324|שקע טלפון ישראלי VIMAR LINEA 30324.B"
+  },
+  {
+   "id": "sh_5050010002",
+   "sku": "5050010002",
+   "he": "שקע טלפון פלנה PLANA-14000.2",
+   "en": "Socket telephone Plana PLANA-14000.2",
+   "tr": "SHEKA TALPON PALENA PLANA-14000.2",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050010002|שקע טלפון פלנה PLANA-14000.2"
+  },
+  {
+   "id": "sh_5050990240",
+   "sku": "5050990240",
+   "he": "שקע ישראלי 2 מודול VIMAR LINEA 30240.B",
+   "en": "Socket Israeli 2 module VIMAR LINEA 30240.B",
+   "tr": "SHEKA YASHRLI 2 MODOL VIMAR LINEA 30240.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5050990240|שקע ישראלי 2 מודול VIMAR LINEA 30240.B"
+  },
+  {
+   "id": "sh_505069318",
+   "sku": "505069318",
+   "he": "שקע כבלים ARKE F-TYPE 19318.B",
+   "en": "Socket cables ARKE F-TYPE 19318.B",
+   "tr": "SHEKA KABELYM ARKE F-TYPE 19318.B",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505069318|שקע כבלים ARKE F-TYPE 19318.B"
+  },
+  {
+   "id": "sh_5051494468",
+   "sku": "5051494468",
+   "he": "שקע כבלים ARKE לבן כהנא",
+   "en": "White socket cables ARKE KAHEN",
+   "tr": "SHEKA KABELYM ARKE LAVAN KAHEN",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "5051494468|שקע כבלים ARKE לבן כהנא"
+  },
+  {
+   "id": "sh_505063913",
+   "sku": "505063913",
+   "he": "שקע מחשב שחור ARKE-19339.13",
+   "en": "Black socket computer ARKE-19339.13",
+   "tr": "SHEKA MACHSHEB SHACHOR ARKE-19339.13",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505063913|שקע מחשב שחור ARKE-19339.13"
+  },
+  {
+   "id": "sh_505090147",
+   "sku": "505090147",
+   "he": "שקע נייד IP67 3-16 מוגן מים",
+   "en": "Socket portable IP67 3-16 protected water",
+   "tr": "SHEKA NIID IP67 3-16 MOGEN MIM",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s283.webp",
+   "src": "shapir",
+   "srcKey": "505090147|שקע נייד IP67 3-16 מוגן מים"
+  },
+  {
+   "id": "sh_505003376",
+   "sku": "505003376",
+   "he": "שקע שחור מט ARKE19240",
+   "en": "Black socket MAT ARKE19240",
+   "tr": "SHEKA SHACHOR MAT ARKE19240",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505003376|שקע שחור מט ARKE19240"
+  },
+  {
+   "id": "sh_505091025",
+   "sku": "505091025",
+   "he": "שרוול אלומיניום 25 לכבל חשמל",
+   "en": "Sleeve aluminium 25 for cable electrical",
+   "tr": "SHARVEL ALOMINIOM 25 LAKBEL CHASHMEL",
+   "cat": "c_lug",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505091025|שרוול אלומיניום 25 לכבל חשמל"
+  },
+  {
+   "id": "sh_505050506",
+   "sku": "505050506",
+   "he": "תאורת חוץ (יח')-גולדין בלבד",
+   "en": "TORET CHOTZ (ICH)-GOLDIN BALBED",
+   "tr": "TORET CHOTZ (ICH)-GOLDIN BALBED",
+   "cat": "c_light",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050506|תאורת חוץ (יח')-גולדין בלבד"
+  },
+  {
+   "id": "sh_505050501",
+   "sku": "505050501",
+   "he": "תאורת חרום (יח')-גולדין בלבד",
+   "en": "TORET CHAROM (ICH)-GOLDIN BALBED",
+   "tr": "TORET CHAROM (ICH)-GOLDIN BALBED",
+   "cat": "c_light",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050501|תאורת חרום (יח')-גולדין בלבד"
+  },
+  {
+   "id": "sh_505050505",
+   "sku": "505050505",
+   "he": "תאורת פנים דקורטיבית (יח')-גולדין בלבד",
+   "en": "TORET PANYM DAKORTIBIT (ICH)-GOLDIN BALBED",
+   "tr": "TORET PANYM DAKORTIBIT (ICH)-GOLDIN BALBED",
+   "cat": "c_light",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050505|תאורת פנים דקורטיבית (יח')-גולדין בלבד"
+  },
+  {
+   "id": "sh_505050504",
+   "sku": "505050504",
+   "he": "תאורת פנים דקורטיבית לפי מ\"א (מ\"א)-גולדין בלבד",
+   "en": "TORET PANYM DAKORTIBIT per M\"A (M\"A)-GVLDYN BALBED",
+   "tr": "TORET PANYM DAKORTIBIT LAPI M\"A (M\"A)-GVLDYN BALBED",
+   "cat": "c_light",
+   "unit": "u_meter",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050504|תאורת פנים דקורטיבית לפי מ\"א (מ\"א)-גולדין בלבד"
+  },
+  {
+   "id": "sh_505050503",
+   "sku": "505050503",
+   "he": "תאורת פנים טכנית ( מדרגות חניונים וכד' ) (יח')-גולדין בלבד",
+   "en": "TORET PANYM TAKNIT ( stairs CHANIONYM VAKED ) (ICH)-GOLDIN BALBED",
+   "tr": "TORET PANYM TAKNIT ( MADREGOT CHANIONYM VAKED ) (ICH)-GOLDIN BALBED",
+   "cat": "c_light",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "",
+   "src": "shapir",
+   "srcKey": "505050503|תאורת פנים טכנית ( מדרגות חניונים וכד' ) (יח')-גולדין בלבד"
+  },
+  {
+   "id": "sh_505091504",
+   "sku": "505091504",
+   "he": "תקע נייד 5-32 מוגן מים IP65",
+   "en": "Plug portable 5-32 protected water IP65",
+   "tr": "TEKA NIID 5-32 MOGEN MIM IP65",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s286.webp",
+   "src": "shapir",
+   "srcKey": "505091504|תקע נייד 5-32 מוגן מים IP65"
+  },
+  {
+   "id": "sh_505090146",
+   "sku": "505090146",
+   "he": "תקע נייד IP67 3-16 מוגן מים",
+   "en": "Plug portable IP67 3-16 protected water",
+   "tr": "TEKA NIID IP67 3-16 MOGEN MIM",
+   "cat": "c_acc",
+   "unit": "u_unit",
+   "syn": [],
+   "note": "",
+   "imgUrl": "data/img/s286.webp",
+   "src": "shapir",
+   "srcKey": "505090146|תקע נייד IP67 3-16 מוגן מים"
+  }
+ ],
+ "patches": {
+  "sh_505043108": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/i003.webp"
+   ]
+  },
+  "sh_505042185": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/i003.webp"
+   ]
+  },
+  "sh_505040268": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/i003.webp"
+   ]
+  },
+  "sh_505042186": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/i006.webp"
+   ]
+  },
+  "sh_505040006": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/i006.webp"
+   ]
+  },
+  "sh_505045010": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/s205.webp"
+   ]
+  },
+  "sh_505045006": {
+   "imgUrl": [
+    "data/img/s236.webp",
+    "data/img/s205.webp"
+   ]
+  },
+  "sh_505042110": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i003.webp"
+   ]
+  },
+  "sh_505043010": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i004.webp"
+   ]
+  },
+  "sh_50504000000107": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i006.webp"
+   ]
+  },
+  "sh_50504000603253": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i004.webp"
+   ]
+  },
+  "sh_50504000603254": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i005.webp"
+   ]
+  },
+  "sh_505047004": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i004.webp"
+   ]
+  },
+  "sh_505046004": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i005.webp"
+   ]
+  },
+  "sh_505044006": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i003.webp"
+   ]
+  },
+  "sh_505042006": {
+   "imgUrl": [
+    "data/img/s237.webp",
+    "data/img/i006.webp"
+   ]
+  },
+  "sh_50504001324424": {
+   "imgUrl": [
+    "data/img/s178.webp",
+    "data/img/u_sh_50504001324424.webp"
+   ],
+   "he": [
+    "כבל חשמל N2XY 3X4",
+    "כבל חשמל N2XY 3X4 חבילות"
+   ]
+  },
+  "sh_50504000052416": {
+   "imgUrl": [
+    "data/img/s178.webp",
+    "data/img/u_sh_50504001324424.webp"
+   ]
+  },
+  "sh_505042415": {
+   "imgUrl": [
+    "data/img/s253.webp",
+    "data/img/u_sh_505042415.webp"
+   ]
+  },
+  "sh_505042524": {
+   "imgUrl": [
+    "data/img/s253.webp",
+    "data/img/u_sh_505042415.webp"
+   ]
+  },
+  "sh_505652425": {
+   "imgUrl": [
+    "data/img/s253.webp",
+    "data/img/u_sh_505042415.webp"
+   ]
+  },
+  "sh_50507200": {
+   "imgUrl": [
+    "data/img/s143.webp",
+    "data/img/u_sh_50507200.webp"
+   ]
+  },
+  "sh_52107201": {
+   "imgUrl": [
+    "data/img/s143.webp",
+    "data/img/u_sh_52107201.webp"
+   ]
+  },
+  "sh_50507214": {
+   "imgUrl": [
+    "data/img/s143.webp",
+    "data/img/u_sh_52107201.webp"
+   ]
+  },
+  "sh_50414008": {
+   "imgUrl": [
+    "data/img/s073.webp",
+    "data/img/u_sh_50414008.webp"
+   ]
+  },
+  "sh_50509007": {
+   "imgUrl": [
+    "data/img/s060.webp",
+    "data/img/u_sh_50509007.webp"
+   ]
+  },
+  "i003": {
+   "he": [
+    "חום 1.5",
+    "חוט חום 1.5 ממ\"ר"
+   ]
+  },
+  "i004": {
+   "he": [
+    "חום כתום 1.5",
+    "חוט חום כתום 1.5 ממ\"ר"
+   ]
+  },
+  "i005": {
+   "he": [
+    "חום שחור 1.5",
+    "חוט חום שחור 1.5 ממ\"ר"
+   ]
+  },
+  "i006": {
+   "he": [
+    "כחול 1.5",
+    "חוט כחול 1.5 ממ\"ר"
+   ]
+  },
+  "i007": {
+   "he": [
+    "צהוב ירוק 1.5",
+    "חוט צהוב ירוק 1.5 ממ\"ר"
+   ]
+  },
+  "i008": {
+   "he": [
+    "חום 2.5",
+    "חוט חום 2.5 ממ\"ר"
+   ]
+  },
+  "i009": {
+   "he": [
+    "כחול 2.5",
+    "חוט כחול 2.5 ממ\"ר"
+   ]
+  },
+  "i010": {
+   "he": [
+    "צהוב ירוק 2.5",
+    "חוט צהוב ירוק 2.5 ממ\"ר"
+   ]
+  },
+  "sh_5050940207": {
+   "tr": [
+    "MEFSAK LADOD CHITZONI MOGEN MIM SHACHOR",
+    "MaFSAK LADOD CHITZONI MOGEN MIM SHACHOR"
+   ]
+  }
+ },
+ "synAdd": {
+  "i003": [
+   "גיד"
+  ],
+  "i004": [
+   "גיד"
+  ],
+  "i005": [
+   "גיד"
+  ],
+  "i006": [
+   "גיד"
+  ],
+  "i007": [
+   "גיד"
+  ],
+  "i008": [
+   "גיד"
+  ],
+  "i009": [
+   "גיד"
+  ],
+  "i010": [
+   "גיד",
+   "הארקה"
+  ],
+  "sh_505009647": [
+   "מתאם 2 מוד' VIMAR NEVE -09606"
+  ],
+  "sh_505040052": [
+   "כבל תקשורת CAT6"
+  ],
+  "sh_505010745": [
+   "לוח חשמל תחת הטיח 54 מודול NISKO"
+  ],
+  "sh_5050019614": [
+   "מתאם ל-ARKE-19614 4"
+  ],
+  "sh_505050316": [
+   "מתאם תעשייתי CEE3X16 לתקע ישראלי"
+  ],
+  "sh_505069324": [
+   "שקע טלפון שחור ARKE-19324"
+  ]
+ },
+ "fill": {
+  "sh_504122403": [
+   "AKADECH LATREMIL silicone",
+   "AKADECH LATREMIL SILIKON"
+  ],
+  "sh_51917545": [
+   "Screw anchoring 7.5X45",
+   "BORG AIGON 7.5X45"
+  ],
+  "sh_505014020": [
+   "Base for office 12 Nisko",
+   "BASIS LOPIS 12 NISEKO"
+  ],
+  "sh_505069041": [
+   "Blank 1 module ARKE 19041.B",
+   "DAMI 1 MODOL ARKE 19041.B"
+  ],
+  "sh_505060041": [
+   "Blank 1 module VIMAR LINEA 30041.B",
+   "DAMI 1 MODOL VIMAR LINEA 30041.B"
+  ],
+  "sh_5057020702": [
+   "Blank 2 module for office Nisko",
+   "DAMI 2 MODOL LOPIS NISEKO"
+  ],
+  "sh_505060338": [
+   "Blank computer 1 module VIMAR LINEA 30338.CB",
+   "DAMI MACHSHEB 1 MODOL VIMAR LINEA 30338.CB"
+  ],
+  "sh_505003389": [
+   "Blank computer Plana PLANA-14338.C",
+   "DAMI MACHSHEB PALENA PLANA-14338.C"
+  ],
+  "sh_505061941": [
+   "Black blank ARKE-19041",
+   "DAMI SHACHOR ARKE-19041"
+  ],
+  "sh_5057020703": [
+   "Black blank Nisko switch",
+   "DAMI SHACHOR NISEKO SAVITZ"
+  ],
+  "sh_505012010": [
+   "CH\"A(MAM\"T) 1X20C/10KA",
+   "CH\"A(MAM\"T) 1X20C/10KA"
+  ],
+  "sh_505042187": [
+   "Electrical wire Flexible 1X16 Yellow-green",
+   "CHUT CHASHMEL GAMISH 1X16 TSAHOV YAROK"
+  ],
+  "sh_50606000002203": [
+   "Wire KASHIRA galvanized 0.9 M``M",
+   "CHUT KASHIRA MEGALVAN 0.9 M``M"
+  ],
+  "sh_505060052": [
+   "Black spare wide ARKE-19005.2",
+   "CHILOF RACHEB SHACHOR ARKE-19005.2"
+  ],
+  "sh_505061905": [
+   "Black spare ARKE-19005",
+   "CHILOF SHACHOR ARKE-19005"
+  ],
+  "sh_50606000005707": [
+   "Handle ACHIZA LANIILON NATZMED 10 cm",
+   "YADIT ACHIZA LANIILON NATZMED 10 S\"M"
+  ],
+  "sh_50402000056113": [
+   "Handle RATCHET HANI \"1/2",
+   "YADIT RATCHET HANI \"1/2"
+  ],
+  "sh_505060012": [
+   "Black single wide ARKE-19001.2",
+   "YACHID RACHEB SHACHOR ARKE-19001.2"
+  ],
+  "sh_505069011": [
+   "Black single ARKE-19001",
+   "YACHID SHACHOR ARKE-19001"
+  ],
+  "sh_50504000000203": [
+   "Electrical cable 4X2X6005",
+   "KEVEL CHASHMEL 4X2X6005"
+  ],
+  "sh_505060008": [
+   "Push button 1 module shaker VIMAR LINEA 30008.B",
+   "LACHTZAN 1 MODOL MANN VIMAR LINEA 30008.B"
+  ],
+  "sh_5051491166": [
+   "White push button illuminated for room stairs ARKE",
+   "LACHTZAN MOR LACHDER MADREGOT ARKE LAVAN"
+  ],
+  "sh_5051494469": [
+   "Black push button bell MAT Nisko switch",
+   "LACHTZAN PMON SHACHOR MAT NISEKO SAVITZ"
+  ],
+  "sh_505060082": [
+   "Black push button wide ARKE- 19008.2",
+   "LACHTZAN RACHEB SHACHOR ARKE- 19008.2"
+  ],
+  "sh_505060062": [
+   "Push button shutter 1 module VIMAR LINEA 30062.B",
+   "LACHTZAN TARIS 1 MODOL VIMAR LINEA 30062.B"
+  ],
+  "sh_505069162": [
+   "White push button shutter ARKE-19062",
+   "LACHTZAN TARIS LAVAN ARKE-19062"
+  ],
+  "sh_505069062": [
+   "Black push button shutter ARKE- 19062",
+   "LACHTZAN TARIS SHACHOR ARKE- 19062"
+  ],
+  "sh_505041120": [
+   "MAGN MODOLRI NK1-20 230VAC Nisko",
+   "MAGN MODOLRI NK1-20 230VAC NISEKO"
+  ],
+  "sh_505041220": [
+   "MAGN MODOLRI three phase NK2-20 3NO 230VAC",
+   "MAGN MODOLRI TALET PZI NK2-20 3NO 230VAC"
+  ],
+  "sh_5051494460": [
+   "Protected water 3-gang ARKE Black",
+   "MOGEN MIM 3 MAKOM ARKE SHACHOR"
+  ],
+  "sh_5051494461": [
+   "Protected water 4-gang ARKE Black",
+   "MOGEN MIM 4 MAKOM ARKE SHACHOR"
+  ],
+  "sh_72001171": [
+   "MODEM ALACHOTI for computer portable",
+   "MODEM ALACHOTI LAMCHESHB NIID"
+  ],
+  "sh_501066080": [
+   "Connector for ladder height 100 mm",
+   "MECHABER LASOLM GOBA 100 MM"
+  ],
+  "sh_505003370": [
+   "Cover wide for Switch single VIMAR-ARKE",
+   "MAKESA RACHEB LAMPESK YACHID VIMAR-ARKE"
+  ],
+  "sh_505003371": [
+   "Frame 1 module for box 55 Nisko",
+   "MISGERET 1 MODOL LAKOPS 55 NISEKO"
+  ],
+  "sh_5051494462": [
+   "Frame 3-gang ARKE Black",
+   "MISGERET 3 MAKOM ARKE SHACHOR"
+  ],
+  "sh_5050830656": [
+   "Frame 3-gang White KALSIA",
+   "MISGERET 3 MAKOM LAVAN KALSIA"
+  ],
+  "sh_5050830655": [
+   "Frame 4-gang White KALSIA",
+   "MISGERET 4 MAKOM LAVAN KALSIA"
+  ],
+  "sh_505065101": [
+   "Frame L-1 Plana PLANA-14651.01",
+   "MISGERET L-1 PALENA PLANA-14651.01"
+  ],
+  "sh_505065271": [
+   "Frame L-2 Black ARKE-19652.71",
+   "MISGERET L-2 SHACHOR ARKE-19652.71"
+  ],
+  "sh_505065371": [
+   "Frame L-3 Black ARKE-19653.71",
+   "MISGERET L-3 SHACHOR ARKE-19653.71"
+  ],
+  "sh_505065471": [
+   "Frame L-4 Black ARKE-19654.71",
+   "MISGERET L-4 SHACHOR ARKE-19654.71"
+  ],
+  "sh_505003372": [
+   "Frame white 1-gang for box 55 Nisko",
+   "MISGERET LABENA 1 MAKOM LAKOPS 55 NISEKO"
+  ],
+  "sh_505083065300": [
+   "Frame rectangular 3-gang VIMAR LINEA 30653.00",
+   "MISGERET MALBENIT 3 MAKOM VIMAR LINEA 30653.00"
+  ],
+  "sh_5050965274": [
+   "Frame rectangular white 2 module Vimar ARKE 19652.74",
+   "MISGERET MALBENIT LABENA 2 MODOL Vimar ARKE 19652.74"
+  ],
+  "sh_5050965374": [
+   "Frame rectangular white 3 module Vimar ARKE 19653.74",
+   "MISGERET MALBENIT LABENA 3 MODOL Vimar ARKE 19653.74"
+  ],
+  "sh_5050965474": [
+   "Frame rectangular white 4 module Vimar ARKE 19654.74",
+   "MISGERET MALBENIT LABENA 4 MODOL Vimar ARKE 19654.74"
+  ],
+  "sh_505069015": [
+   "Switch double pole illuminated 1 module ARKE- 19015.B",
+   "MEFSAK DO KOTEB MOR 1 MODOL ARKE- 19015.B"
+  ],
+  "sh_5051494464": [
+   "Switch double pole 2 module ARKE",
+   "MEFSAK DO KOTEBI 2 MODOL ARKE"
+  ],
+  "sh_5050830016": [
+   "Switch double pole 2 module VIMAR LINEA 30016.B",
+   "MEFSAK DO KOTEBI 2 MODOL VIMAR LINEA 30016.B"
+  ],
+  "sh_505060152": [
+   "Black switch boiler wide ARKE-19015.2",
+   "MEFSAK DOD RACHEB SHACHOR ARKE-19015.2"
+  ],
+  "sh_505069115": [
+   "Black switch boiler ARKE-19015",
+   "MEFSAK DOD SHACHOR ARKE-19015"
+  ],
+  "sh_505003373": [
+   "White switch spare wide ARKE",
+   "MEFSAK CHILOF LAVAN RACHEB ARKE"
+  ],
+  "sh_505040401": [
+   "Single switch 1 module White MAT Nisko",
+   "MEFSAK YACHID 1 MODOL LAVAN MAT NISEKO"
+  ],
+  "sh_505003374": [
+   "White single switch wide ARKE",
+   "MEFSAK YACHID LAVAN RACHEB ARKE"
+  ],
+  "sh_5050993000": [
+   "Single switch mechanical VIMAR LINEA 30000.B",
+   "MEFSAK YACHID MAKENI VIMAR LINEA 30000.B"
+  ],
+  "sh_5050990002": [
+   "Single switch wide Plana PLANA-14000.2",
+   "MEFSAK YACHID RACHEB PALENA PLANA-14000.2"
+  ],
+  "sh_5050831004": [
+   "Two-way switch coaxial shaker VIMAR LINEA 30004.B",
+   "MEFSAK MACHLIF AOKASILI MANN VIMAR LINEA 30004.B"
+  ],
+  "sh_505003375": [
+   "White switch cross wide ARKE",
+   "MEFSAK TZALEB LAVAN RACHEB ARKE"
+  ],
+  "sh_5051494465": [
+   "Switch cross illuminated 1 module ARKE White",
+   "MEFSAK TZALEB MOR 1 MODOL ARKE LAVAN"
+  ],
+  "sh_5050991460": [
+   "Switch shutter Plana PLANA-14060",
+   "MEFSAK TARIS PALENA PLANA-14060"
+  ],
+  "sh_506069060": [
+   "Black switch shutter ARKE-19060",
+   "MEFSAK TARIS SHACHOR ARKE-19060"
+  ],
+  "sh_5200401580": [
+   "MATZLEMA TARMIT",
+   "MATZLEMA TARMIT"
+  ],
+  "sh_50509930613": [
+   "Adapter 3-gang VIMAR LINEA 30613",
+   "MATEM 3 MAKOM VIMAR LINEA 30613"
+  ],
+  "sh_50509930614": [
+   "Adapter 4-gang VIMAR LINEA 30614",
+   "MATEM 4 MAKOM VIMAR LINEA 30614"
+  ],
+  "sh_501010241": [
+   "MATKEN LANESHIA VAPRIST Electrical cable",
+   "MATKEN LANESHIA VAPRIST KEVEL CHASHMEL"
+  ],
+  "sh_5050830944": [
+   "Bulb KATENA for Switch Push button 250V",
+   "NORA KATENA LAMPESK LACHTZAN 250V"
+  ],
+  "sh_505069373": [
+   "Bell NASTER 1 module VIMAR ARKE SR.B 19373",
+   "PMON NASTER 1 MODOL VIMAR ARKE SR.B 19373"
+  ],
+  "sh_504079011": [
+   "TZABET current 400A AC/DC+RAB MODD+TDER",
+   "TZABET ZAREM 400A AC/DC+RAB MODD+TDER"
+  ],
+  "sh_505060132": [
+   "Black cross wide ARKE-19013.2",
+   "TZALEB RACHEB SHACHOR ARKE-19013.2"
+  ],
+  "sh_505069013": [
+   "Black cross ARKE-19013",
+   "TZALEB SHACHOR ARKE-19013"
+  ],
+  "sh_505090519": [
+   "Pipe clip omega heavy \"3/4",
+   "SHELA AOMAGA KABEDA \"3/4"
+  ],
+  "sh_50509000046116": [
+   "Pipe clip CHASINT fire 8 mm BODDET",
+   "SHELA CHASINT ASH 8 MM BODDET"
+  ],
+  "sh_50509000001334": [
+   "SHALOT Spacer \"3/4 for electrical",
+   "SHALOT MERCHAK \"3/4 LACHSHEML"
+  ],
+  "sh_505050502": [
+   "SHALETI outlet (ICH)-GOLDIN BALBED",
+   "SHALETI YATZIA (ICH)-GOLDIN BALBED"
+  ],
+  "sh_505000109": [
+   "Socket N2 Nisko White MAT",
+   "SHEKA N2 NISEKO LAVAN MAT"
+  ],
+  "sh_505019318": [
+   "Black socket TV ARKE-19318",
+   "SHEKA TV SHACHOR ARKE-19318"
+  ],
+  "sh_5051494467": [
+   "White socket ARKE USB",
+   "SHEKA ARKE USB LAVAN"
+  ],
+  "sh_5050994292": [
+   "Socket USB Plana PLANA-14292.AC",
+   "SHEKA USB PALENA PLANA-14292.AC"
+  ],
+  "sh_5050990318": [
+   "Socket telephone 1 module VIMAR LINEA 30318.B",
+   "SHEKA TALPON 1 MODOL VIMAR LINEA 30318.B"
+  ],
+  "sh_505061324": [
+   "Socket telephone ARKE-19320.B White",
+   "SHEKA TALPON ARKE-19320.B LAVAN"
+  ],
+  "sh_5050990324": [
+   "Socket telephone Israeli VIMAR LINEA 30324.B",
+   "SHEKA TALPON YASHRLI VIMAR LINEA 30324.B"
+  ],
+  "sh_5050010002": [
+   "Socket telephone Plana PLANA-14000.2",
+   "SHEKA TALPON PALENA PLANA-14000.2"
+  ],
+  "sh_5050990240": [
+   "Socket Israeli 2 module VIMAR LINEA 30240.B",
+   "SHEKA YASHRLI 2 MODOL VIMAR LINEA 30240.B"
+  ],
+  "sh_505069318": [
+   "Socket cables ARKE F-TYPE 19318.B",
+   "SHEKA KABELYM ARKE F-TYPE 19318.B"
+  ],
+  "sh_5051494468": [
+   "White socket cables ARKE KAHEN",
+   "SHEKA KABELYM ARKE LAVAN KAHEN"
+  ],
+  "sh_505063913": [
+   "Black socket computer ARKE-19339.13",
+   "SHEKA MACHSHEB SHACHOR ARKE-19339.13"
+  ],
+  "sh_505090147": [
+   "Socket portable IP67 3-16 protected water",
+   "SHEKA NIID IP67 3-16 MOGEN MIM"
+  ],
+  "sh_505003376": [
+   "Black socket MAT ARKE19240",
+   "SHEKA SHACHOR MAT ARKE19240"
+  ],
+  "sh_505091025": [
+   "Sleeve aluminium 25 for cable electrical",
+   "SHARVEL ALOMINIOM 25 LAKBEL CHASHMEL"
+  ],
+  "sh_505050506": [
+   "TORET CHOTZ (ICH)-GOLDIN BALBED",
+   "TORET CHOTZ (ICH)-GOLDIN BALBED"
+  ],
+  "sh_505050501": [
+   "TORET CHAROM (ICH)-GOLDIN BALBED",
+   "TORET CHAROM (ICH)-GOLDIN BALBED"
+  ],
+  "sh_505050505": [
+   "TORET PANYM DAKORTIBIT (ICH)-GOLDIN BALBED",
+   "TORET PANYM DAKORTIBIT (ICH)-GOLDIN BALBED"
+  ],
+  "sh_505050504": [
+   "TORET PANYM DAKORTIBIT per M\"A (M\"A)-GVLDYN BALBED",
+   "TORET PANYM DAKORTIBIT LAPI M\"A (M\"A)-GVLDYN BALBED"
+  ],
+  "sh_505050503": [
+   "TORET PANYM TAKNIT ( stairs CHANIONYM VAKED ) (ICH)-GOLDIN BALBED",
+   "TORET PANYM TAKNIT ( MADREGOT CHANIONYM VAKED ) (ICH)-GOLDIN BALBED"
+  ],
+  "sh_505091504": [
+   "Plug portable 5-32 protected water IP65",
+   "TEKA NIID 5-32 MOGEN MIM IP65"
+  ],
+  "sh_505090146": [
+   "Plug portable IP67 3-16 protected water",
+   "TEKA NIID IP67 3-16 MOGEN MIM"
+  ]
+ },
+ "imgs": {
+  "sh_50606000005721": "data/img/s255.webp",
+  "sh_5050014041": "data/img/s256.webp",
+  "sh_517030010": "data/img/s261.webp",
+  "sh_517030011": "data/img/s262.webp",
+  "sh_505010551": "data/img/s263.webp",
+  "sh_505010236": "data/img/s264.webp",
+  "sh_50506190081": "data/img/s265.webp",
+  "sh_524030407": "data/img/s269.webp",
+  "sh_50408000001931": "data/img/s270.webp",
+  "sh_713190094": "data/img/s271.webp",
+  "sh_713190076": "data/img/s272.webp",
+  "sh_8.08.06.0160": "data/img/s273.webp",
+  "sh_524030402": "data/img/s276.webp",
+  "sh_5050900070": "data/img/s099.webp",
+  "sh_50509000045005": "data/img/s099.webp",
+  "sh_50509000045013": "data/img/s099.webp",
+  "sh_50509000045006": "data/img/s099.webp",
+  "sh_505090173": "data/img/s099.webp",
+  "sh_505091316": "data/img/s277.webp",
+  "sh_505091325": "data/img/s277.webp",
+  "sh_50601559": "data/img/s278.webp",
+  "sh_50506210": "data/img/s280.webp",
+  "sh_505090520": "data/img/s281.webp",
+  "sh_505090580": "data/img/s281.webp",
+  "sh_505090585": "data/img/s281.webp",
+  "sh_505090584": "data/img/s281.webp",
+  "sh_50509000000141": "data/img/s282.webp",
+  "sh_504057207": "data/img/s284.webp",
+  "sh_50509000428000": "data/img/s285.webp",
+  "sh_610170000000001": "data/img/s287.webp"
+ }
+}
