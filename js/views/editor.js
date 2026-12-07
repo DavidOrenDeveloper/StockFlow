@@ -3,7 +3,7 @@ import { S, nm, unitOf, imgOf, runSearch, saveDoc, siteOf, DOC_STATUS, lastCount
 import { t, msdW } from '../i18n.js';
 import { openModal as openModalU, confirmDlg as confirmDlgU } from '../modal.js';
 import { resizeImage as resizeImageU, blobToDataURL as blobToDataURLU } from '../util.js';
-import { esc, debounce, num, fmtQty, fmtDateTime, toast, bidi } from '../util.js';
+import { esc, debounce, num, fmtQty, fmtDateTime, toast, bidi, dropImages, pasteImages } from '../util.js';
 import { ic, icCam, icGal } from '../icons.js';
 import { zoomImg, promptDlg } from '../modal.js';
 import { editItem } from './itemEditor.js';
@@ -107,7 +107,7 @@ export function render(root, { id }) {
       actions: `<button class="btn" data-no>${esc(t('cancel'))}</button><span class="grow"></span><button class="btn primary" data-ok>${esc(t('save'))}</button>` });
     const addPhotos = async files => { for (const f of files) us.push({ msd: '', img: await blobToDataURLU(await resizeImageU(f, 900)) }); draw(); setTimeout(() => m.$('[data-n]')?.scrollIntoView({ block: 'nearest' }), 30); };
     const draw = () => {
-      m.$('[data-ul]').innerHTML = `<p class="hint">${esc(he_ ? 'צלם או בחר תמונה של כל כלי (אפשר כמה תמונות בבת אחת), ורשום ליד כל תמונה את המס"ד שנראה עליה. כל תמונה והמס"ד שלה הם כלי אחד, וכך הם יוצאים גם בקובץ הספירה.' : `Take or choose a photo of each tool (several photos at once is fine) and type next to each photo the ${msdW()} number visible on it. Each photo with its number is one tool, and that is how they appear in the exported count.`)}</p>
+      m.$('[data-ul]').innerHTML = `<p class="hint">${esc(he_ ? 'צלם או בחר תמונה של כל כלי (אפשר כמה תמונות בבת אחת), ורשום ליד כל תמונה את המס"ד שנראה עליה. כל תמונה והמס"ד שלה הם כלי אחד, וכך הם יוצאים גם בקובץ הספירה.' : `Take or choose a photo of each tool (several photos at once is fine) and type next to each photo the ${msdW()} number visible on it. Each photo with its number is one tool, and that is how they appear in the exported count.`)}<br><span class="drophint">${esc(he_ ? 'במחשב: אפשר גם לגרור תמונות לחלון הזה (או להדביק עם Ctrl+V). גרירה על תמונה של כלי קיים מחליפה אותה.' : 'On a computer: you can also drag photos into this window (or paste with Ctrl+V). Dropping on an existing tool\'s photo replaces it.')}</span></p>
         <div class="btnrow wrap"><button class="btn" type="button" data-cam>${icCam(20)} ${esc(he_ ? 'צלם כלי' : 'Take photo')}</button><button class="btn" type="button" data-gal>${icGal(20)} ${esc(he_ ? 'הוסף תמונות' : 'Add photos')}</button><button class="btn" type="button" data-add>${ic('plus', 16)} ${esc(he_ ? 'כלי בלי תמונה' : 'Tool without photo')}</button>${prevU.length ? `<button class="btn" type="button" data-prev>${esc(he_ ? `העתק מהספירה האחרונה באתר (${prevU.length})` : `Copy from last count at this site (${prevU.length})`)}</button>` : ''}</div>
         ${us.map((u, i) => `<div class="urow"><button class="uimg" type="button" data-zoom="${i}" title="${esc(he_ ? 'הגדלה' : 'Enlarge')}">${u.img ? `<img src="${u.img}" alt="">` : ic('image', 26)}</button><div class="ucol"><label class="fld" style="margin:0"><span>${esc(he_ ? `כלי ${i + 1} – מס"ד` : `Tool ${i + 1} – ${msdW()}`)}</span><input data-n="${i}" dir="ltr" inputmode="numeric" value="${esc(u.msd || '')}" autocomplete="off"></label><div class="uact"><button class="btn sm" type="button" data-rcam="${i}">${icCam(16)} ${esc(u.img ? (he_ ? 'צלם מחדש' : 'Retake') : (he_ ? 'צלם' : 'Take photo'))}</button><button class="btn sm" type="button" data-rgal="${i}">${icGal(16)} ${esc(u.img ? (he_ ? 'החלף מהגלריה' : 'Replace') : (he_ ? 'מהגלריה' : 'From gallery'))}</button>${u.img ? `<button class="btn sm" type="button" data-rimg="${i}">${esc(he_ ? 'הסר תמונה' : 'Remove photo')}</button>` : ''}</div></div><button class="icon-btn" type="button" data-rm="${i}" aria-label="${esc(he_ ? 'מחק כלי' : 'Delete tool')}">${ic('trash', 18)}</button></div>`).join('')}
         <input type="file" accept="image/*" capture="environment" hidden data-fcam><input type="file" accept="image/*" multiple hidden data-fgal><input type="file" accept="image/*" capture="environment" hidden data-frcam><input type="file" accept="image/*" hidden data-frgal>`;
@@ -129,6 +129,13 @@ export function render(root, { id }) {
       const pv = m.$('[data-prev]'); if (pv) pv.onclick = () => { const have = new Set(us.map(u => u.msd)); prevU.forEach(u => { if (!u.msd || !have.has(u.msd)) us.push(structuredClone(u)); }); draw(); };
     };
     draw();
+    // drag & drop: onto a tool row = replace that tool's photo; anywhere else in the dialog = add new tools (one per photo). Paste adds too.
+    dropImages(m.$('.modal'), async (files, e) => {
+      const r = e.target.closest && e.target.closest('.urow'), i = r ? [...m.$$('.urow')].indexOf(r) : -1;
+      if (i >= 0 && us[i]) { us[i].img = await blobToDataURLU(await resizeImageU(files[0], 900)); draw(); if (files.length > 1) addPhotos(files.slice(1)); }
+      else addPhotos(files);
+    });
+    pasteImages(m.$('.modal'), f => addPhotos(f));
     m.$('[data-no]').onclick = () => m.close();
     m.$('[data-ok]').onclick = async () => {
       us = us.filter(u => String(u.msd || '').trim() || u.img).map(u => ({ ...u, msd: String(u.msd || '').trim() }));

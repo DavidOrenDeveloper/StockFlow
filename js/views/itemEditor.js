@@ -2,7 +2,7 @@ import { S, nm, saveItem, deleteItem, setImage, removeImage, imgOf } from '../st
 import { blobToDataURL, dataURLToBlob } from '../util.js';
 import { openModal, confirmDlg, zoomImg } from '../modal.js';
 import { t, msdW } from '../i18n.js';
-import { esc, resizeImage, toast } from '../util.js';
+import { esc, resizeImage, toast, dropImages, pasteImages } from '../util.js';
 import { ic, icCam, icGal } from '../icons.js';
 import { suggestEn, suggestTr, hasHebrew } from '../lexicon.js';
 
@@ -17,6 +17,7 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
     content: `<div class="ie">
       <div class="ie-img"><button class="imgbox" data-zoom type="button">${imgOf(d) ? `<img src="${imgOf(d)}">` : ic('image', 36)}</button>
         <div class="btnrow"><button class="btn sm" data-cam type="button">${icCam(18)} ${esc(S.cfg.lang === 'he' ? 'צלם' : 'Camera')}</button><button class="btn sm" data-pick type="button">${icGal(18)} ${esc(S.cfg.lang === 'he' ? 'גלריה' : 'Gallery')}</button><button class="btn sm danger-o" data-rmimg type="button">${ic('trash', 16)}</button></div>
+        <small class="drophint">${esc(S.cfg.lang === 'he' ? 'אפשר גם לגרור תמונה לכאן או להדביק (Ctrl+V)' : 'You can also drag a photo here or paste it (Ctrl+V)')}</small>
         <input type="file" accept="image/*" hidden data-file><input type="file" accept="image/*" capture="environment" hidden data-file-cam></div>
       <div class="ie-f">
         <label class="fld"><span>${esc(t('name_he'))}</span><input data-f="he" dir="rtl" value="${esc(d.he)}" autocomplete="off"></label>
@@ -46,8 +47,11 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
   const refreshImg = () => { const u = pendUrl || (removeImg ? '' : imgOf(d)); m.$('.imgbox').innerHTML = u ? `<img src="${u}">` : ic('image', 36); return u; };
   m.$('[data-pick]').onclick = () => m.$('[data-file]').click();
   m.$('[data-cam]').onclick = () => m.$('[data-file-cam]').click();
-  const onFile = async e => { const f = e.target.files[0]; if (!f) return; try { pending = await resizeImage(f); pendUrl = URL.createObjectURL(pending); removeImg = false; refreshImg(); } catch { toast(t('error')); } e.target.value = ''; };
+  const useFile = async f => { if (!f) return; try { pending = await resizeImage(f); if (pendUrl) URL.revokeObjectURL(pendUrl); pendUrl = URL.createObjectURL(pending); removeImg = false; refreshImg(); } catch { toast(t('error')); } };
+  const onFile = async e => { const f = e.target.files[0]; e.target.value = ''; await useFile(f); };
   m.$('[data-file]').onchange = onFile; m.$('[data-file-cam]').onchange = onFile;
+  // drag & drop (from the computer, a folder or another tab) onto the photo area or anywhere in the dialog, or paste from the clipboard
+  dropImages(m.$('.ie-img'), f => useFile(f[0])); dropImages(m.$('.ie'), f => useFile(f[0]), { cls: 'dropping-all' }); pasteImages(m.$('.ie'), f => useFile(f[0]));
   m.$('[data-rmimg]').onclick = () => { pending = null; pendUrl = ''; removeImg = true; refreshImg(); };
   m.$('[data-zoom]').onclick = () => zoomImg(refreshImg(), he.value);
   m.$('[data-no]').onclick = () => m.close();

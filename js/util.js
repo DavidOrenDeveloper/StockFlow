@@ -59,3 +59,38 @@ export async function copyText(txt) {
   try { await navigator.clipboard.writeText(txt); return true; } catch (e) { /* fall through */ }
   try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
 }
+
+/** image files from a drop / paste event (also an image dragged from another browser tab, when the site allows fetching it) */
+export function imageFiles(dt) {
+  if (!dt) return [];
+  const files = [...(dt.files || [])].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name || ''));
+  if (files.length) return files;
+  for (const it of [...(dt.items || [])]) if (it.kind === 'file' && /^image\//.test(it.type)) { const f = it.getAsFile(); if (f) files.push(f); }
+  return files;
+}
+export async function imagesFrom(dt) {
+  const files = imageFiles(dt); if (files.length || !dt) return files;
+  const html = dt.getData && dt.getData('text/html'), m = html && html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  const url = (m && m[1]) || ((dt.getData && dt.getData('text/uri-list')) || '').split(/\r?\n/).find(s => s && !s.startsWith('#'));
+  if (url && /^(https?:|data:image\/|blob:)/i.test(url)) { try { const b = await (await fetch(url)).blob(); if (/^image\//.test(b.type)) return [b]; } catch (e) { /* blocked by the other site */ } }
+  return [];
+}
+/** drag & drop images onto el (desktop + tablets). onFiles(files, event). Adds .dropping while an image hovers. Returns an off() function. */
+let innerDrag = false;   // text/images dragged inside the app itself are not "dropped photos"
+if (typeof document !== 'undefined') { document.addEventListener('dragstart', () => { innerDrag = true; }); document.addEventListener('dragend', () => { innerDrag = false; }); }
+export function dropImages(el, onFiles, { cls = 'dropping' } = {}) {
+  if (!el) return () => {};
+  let n = 0;
+  const has = e => !innerDrag && [...(e.dataTransfer?.types || [])].some(t => t === 'Files' || t === 'text/uri-list' || t === 'text/html');
+  const over = e => { if (!has(e)) return; e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'copy'; };
+  const enter = e => { if (!has(e)) return; e.preventDefault(); n++; el.classList.add(cls); };
+  const leave = () => { n = Math.max(0, n - 1); if (!n) el.classList.remove(cls); };
+  const drop = async e => { if (!has(e)) return; e.preventDefault(); e.stopPropagation(); n = 0; el.classList.remove(cls); const f = await imagesFrom(e.dataTransfer); if (f.length) onFiles(f, e); else toast(document.documentElement.lang === 'he' ? 'לא נמצאה תמונה בפריט שנגרר' : 'No image found in what was dropped'); };
+  el.addEventListener('dragover', over); el.addEventListener('dragenter', enter); el.addEventListener('dragleave', leave); el.addEventListener('drop', drop);
+  return () => { el.removeEventListener('dragover', over); el.removeEventListener('dragenter', enter); el.removeEventListener('dragleave', leave); el.removeEventListener('drop', drop); };
+}
+/** paste an image (Ctrl+V / long-press Paste) while the element's dialog is open; ignored when a text field has focus and the clipboard holds text only */
+export function pasteImages(el, onFiles) {
+  const h = e => { if (!el.isConnected) { document.removeEventListener('paste', h); return; } const cd = e.clipboardData, a = document.activeElement; if (a && a.matches('input,textarea,[contenteditable]') && [...(cd?.types || [])].includes('text/plain')) return; const f = imageFiles(cd); if (f.length) { e.preventDefault(); onFiles(f, e); } };
+  document.addEventListener('paste', h); return () => document.removeEventListener('paste', h);
+}

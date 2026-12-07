@@ -72,6 +72,8 @@ function askName() {
 async function boot() {
   try { await init(); } catch (e) { console.error(e); document.getElementById('app').innerHTML = `<div class="boot-error"><h2>⚠️</h2><p>${esc(e.message || e)}</p><button class="btn primary" onclick="location.reload()">Reload</button></div>`; return; }
   applyDir(); shell(); route(); askName(); initBack();
+  // a photo dropped outside a drop area must not make the browser open the file instead of the app
+  for (const ev of ['dragover', 'drop']) window.addEventListener(ev, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
   window.addEventListener('hashchange', route);
   window.addEventListener('sc-rerender', () => { shell(); route(); });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = window.__pwaInstall = e; const b = document.getElementById('instBtn'); if (b) b.hidden = false; });

@@ -173,3 +173,10 @@ label.logrow{display:flex;gap:10px;align-items:center;cursor:pointer}
 .page.editor.incart .stk{border-bottom:3px solid var(--primary)}
 .notcat{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:var(--warn-soft,#fef3c7);color:#92400e;font-size:11px;font-weight:700}
 .localbox{background:var(--primary-soft);border:1px dashed var(--primary);border-radius:12px;padding:10px;margin-top:6px}
+/* drag & drop / paste photos (v1.7.7) */
+.drophint{display:none;color:var(--muted);font-size:12px;text-align:center;line-height:1.35}
+@media(hover:hover) and (pointer:fine){.drophint{display:inline-block}}
+.ie-img.dropping .imgbox,.ie.dropping-all .imgbox{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.ie-img.dropping .imgbox{transform:scale(1.03);transition:transform .12s}
+.modal.dropping{outline:3px dashed var(--primary);outline-offset:-6px}
+.modal.dropping .urow:hover .uimg{box-shadow:0 0 0 4px var(--primary);transform:scale(1.04)}
