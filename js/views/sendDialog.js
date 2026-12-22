@@ -9,8 +9,9 @@ const LL = (he, en) => (S.cfg.lang === 'he' ? he : en);
 async function shareFile(blob, name, title) {
   const tryShare = async (b, n) => { const file = new File([b], n, { type: b.type || 'application/octet-stream' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: title || n }); return true; } return false; };
   try {
-    if (await tryShare(blob, name)) return 'shared';
-    if (/json/.test(blob.type) && await tryShare(new Blob([blob], { type: 'text/plain' }), name.replace(/\.json$/i, '.json.txt'))) return 'shared';   // some phones refuse ".json"
+    // Chrome's canShare() accepts ".json" but share() then refuses it, so JSON always goes out as a text file (same content, name ends with .json.txt)
+    if (/json/.test(blob.type)) { if (await tryShare(new Blob([blob], { type: 'text/plain' }), name.replace(/\.json$/i, '.json.txt'))) return 'shared'; }
+    else if (await tryShare(blob, name)) return 'shared';
   } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
   return 'unsupported';
 }
@@ -28,7 +29,7 @@ export function sendDialog({ blob, name, title, info = '', email = '' }) {
     m.$('[data-no]').onclick = () => m.close();
     m.$('[data-sh]').onclick = async () => {
       const r = await shareFile(blob, name, title);
-      if (r === 'shared') { result = 'shared'; m.close(); } else if (r === 'unsupported') toast(LL('השיתוף לא נתמך בדפדפן הזה. אפשר להוריד את הקובץ.', 'Sharing is not supported in this browser. You can download the file.'), 3800);
+      if (r === 'shared') { result = 'shared'; m.close(); } else if (r === 'unsupported') toast(LL('תפריט השיתוף לא נפתח במכשיר הזה. לוחצים על "הורדה למכשיר" ומצרפים את הקובץ למייל.', 'The share menu did not open on this device. Tap "Download to this device" and attach the file to an email.'), 5000);
     };
     m.$('[data-dl]').onclick = () => { download(blob, name); toast(LL('הקובץ הורד', 'File downloaded')); result = 'downloaded'; m.close(); };
     const cp = m.$('[data-copy]'); if (cp) cp.onclick = async () => { toast((await copyText(email)) ? LL('הכתובת הועתקה', 'Address copied') : email); };

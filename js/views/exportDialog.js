@@ -3,8 +3,9 @@ import { t } from '../i18n.js';
 import { esc, download, toast, shareOrDownload } from '../util.js';
 import { ic } from '../icons.js';
 import { confirmDlg } from '../modal.js';
-import { docTitle, docLines, docXlsx, docXlsxName, docPdf, shareDocJson, skuClipboardText, catalogXlsx, catalogPdf } from '../exporter.js';
+import { docTitle, docLines, docXlsx, docXlsxName, docPdf, docJsonBlob, docJsonName, skuClipboardText, catalogXlsx, catalogPdf } from '../exporter.js';
 import { S, saveDoc, log, nm, unitOf } from '../store.js';
+import { sendDialog } from './sendDialog.js';
 import { shareImages, sharePdf, waText, openWhatsApp } from '../waShare.js';
 
 const chk = (k, label, on) => `<label class="chk"><input type="checkbox" data-o="${k}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`;
@@ -51,7 +52,7 @@ export function exportDialog({ kind, doc, items, name = 'catalog' }) {
       }
       else if (a === 'xshare') { const r = await shareOrDownload(isDoc ? docXlsx(doc, o) : catalogXlsx(items, o), isDoc ? docXlsxName(doc) : `${name}.xlsx`, isDoc ? docTitle(doc) : name); if (r === 'downloaded') toast(t('downloaded')); }
       else if (a === 'pdfshare') { const r = await sharePdf(doc, o); if (r === 'downloaded') toast(t('downloaded')); }
-      else if (a === 'json' || a === 'jsondl') { await saveDoc(doc, { quiet: true }); const r = await shareDocJson(doc, { share: a === 'json' }); await saveDoc(doc, { quiet: true }); await log('export', `${doc.type} json`, doc.id); if (r === 'downloaded') toast(t('downloaded')); }
+      else if (a === 'json') { doc.exportedAt = new Date().toISOString(); await saveDoc(doc, { quiet: true }); const r = await sendDialog({ blob: await docJsonBlob(doc), name: docJsonName(doc), title: docTitle(doc), info: he ? 'המנהל טוען את הקובץ באפליקציה, בכפתור "ייבוא קבצים".' : 'The manager loads the file in the app, with the "Import files" button.' }); if (!r) return; await log('export', `${doc.type} json`, doc.id); if (r === 'downloaded') toast(t('downloaded')); }
       else if (a === 'waimg') { const r = await shareImages(doc, o); if (r === 'downloaded') toast(t('downloaded')); }
       else if (a === 'watxt') openWhatsApp(waText(doc, o));
       else if (a === 'copy') { const txt = isDoc ? skuClipboardText(doc, o) : items.map(i => [i.sku, i.he, ''].join('\t')).join('\n'); await navigator.clipboard.writeText(txt); toast(t('copied')); }

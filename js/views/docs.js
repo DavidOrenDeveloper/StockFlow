@@ -51,7 +51,7 @@ export function render(root, { type = 'all' } = {}) {
       <button class="btn" id="imp">${ic('upload', 18)} <span>${esc(t('import_files'))}</span></button>
       ${type === 'all' ? `<button class="btn" id="fld">${ic('folder', 18)}</button>` : ''}
       <button class="btn" id="fltBtn" type="button">${ic('sliders', 18)} <span>${S.cfg.lang === 'he' ? 'סינון ומיון' : 'Filter & sort'}</span><i class="dot" id="fltDot" hidden></i></button>
-      <input type="file" id="file" accept=".json,application/json" multiple hidden></div>
+      <input type="file" id="file" accept=".json,application/json,.txt,text/plain" multiple hidden></div>
     ${type === 'all' ? `<button class="btn primary bignew" id="nw">${ic('plus', 22)} <span>${S.cfg.lang === 'he' ? 'חדש' : 'New'}</span></button>`
         : `<button class="btn primary bignew" id="new">${ic('plus', 22)} <span>${esc(type === 'count' ? t('new_count') : t('new_order'))}</span></button>`}
     <div class="filters" id="filters" hidden></div><div id="list"></div></div>`;

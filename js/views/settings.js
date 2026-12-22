@@ -1,6 +1,6 @@
 import { S, nm, setCfg, saveList, pendingUpdates, exportUpdatesBlob, markUpdatesSent, itemsFromIds, backupAll, restoreAll, log, exportCatalogBlob, importCatalog, restoreDefaultCatalog } from '../store.js';
 import { t, setLang } from '../i18n.js';
-import { esc, fmtDateTime, download, shareOrDownload, stamp, readFileText, toast, uid, safeName } from '../util.js';
+import { esc, fmtDateTime, download, stamp, readFileText, toast, uid, safeName } from '../util.js';
 import { ic } from '../icons.js';
 import { openModal, confirmDlg, alertDlg } from '../modal.js';
 import { APP_VERSION } from '../config.js';
@@ -15,7 +15,7 @@ const sw = (k, label, on, hint = '') => `<label class="switch"><input type="chec
 const MANAGER_EMAIL = 'davido@shapir.co.il';
 const LL = (he, en) => (S.cfg.lang === 'he' ? he : en);
 const helpItems = () => [
-  ['bk', LL('גיבוי מלא', 'Full backup'), LL('שומר את כל מה שיש באפליקציה בקובץ אחד: הקטלוג עם התמונות, הספירות, ההזמנות, ההגדרות וההיסטוריה. "הורדה" שומרת את הקובץ במכשיר. "שליחה" פותחת את תפריט השיתוף (וואטסאפ, מייל ועוד). מומלץ לפני עדכון גדול או החלפת מכשיר.', 'Saves everything in the app into one file: the catalog with photos, counts, orders, settings and history. "Download" saves the file on the device. "Send" opens the share menu (WhatsApp, email and more). Recommended before a big update or when changing devices.')],
+  ['bk', LL('גיבוי מלא', 'Full backup'), LL('שומר את כל מה שיש באפליקציה בקובץ אחד: הקטלוג עם התמונות, הספירות, ההזמנות, ההגדרות וההיסטוריה. "הורדה" שומרת את הקובץ במכשיר. "שליחה" פותחת חלון שממנו משתפים את הקובץ (וואטסאפ, מייל ועוד). מומלץ לפני עדכון גדול או החלפת מכשיר.', 'Saves everything in the app into one file: the catalog with photos, counts, orders, settings and history. "Download" saves the file on the device. "Send" opens a window for sharing the file (WhatsApp, email and more). Recommended before a big update or when changing devices.')],
   ['rs', LL('שחזור מגיבוי', 'Restore from backup'), LL('טוען קובץ גיבוי חזרה. "החלפה" מוחקת את כל הנתונים הקיימים ומחליפה אותם במה שבקובץ. "מיזוג" מוסיף רק מה שחסר ולא מוחק כלום; על פריטים ומסמכים שקיימים בשני המקומות תבחר: להשאיר את העדכני יותר, להשאיר את שלי, או להחליף בגרסת הקובץ.', 'Loads a backup file back. "Replace" deletes all current data and replaces it with the file. "Merge" only adds what is missing and deletes nothing; for items and documents that exist in both places you choose: keep the newer, keep mine, or take the file\'s version.')],
   ['cs', LL('שלח קטלוג (קובץ)', 'Send catalog (file)'), LL('שולח את כל הקטלוג בקובץ אחד: פריטים, תמונות, שמות, מקטי"ם, יחידות וקטגוריות. בלי ספירות והזמנות. מתאים להעברת הקטלוג למכשיר אחר.', 'Sends the whole catalog as one file: items, photos, names, SKUs, units and categories. No counts or orders. Good for moving the catalog to another device.')],
   ['cg', LL('קבל קטלוג מקובץ', 'Load catalog from file'), LL('טוען קובץ קטלוג שקיבלת. הקטלוג הנוכחי מוחלף בו. ספירות והזמנות לא נפגעות.', 'Loads a catalog file you received. The current catalog is replaced by it. Counts and orders are not affected.')],
@@ -31,7 +31,7 @@ function updatesHelp() {
     content: `<ol style="line-height:1.7;padding-inline-start:20px"><li>${esc(LL('לוחצים על "שלח עדכוני קטלוג למנהל".', 'Tap "Send catalog updates to manager".'))}</li>
       <li>${esc(LL('נפתח חלון עם "שיתוף" ו"הורדה". בלחיצה על "שיתוף" נפתח תפריט השיתוף של המכשיר. בוחרים אפליקציה: Gmail או Outlook (נפתח מייל חדש והקובץ כבר מצורף), וואטסאפ, או כל אפליקציה אחרת.', 'A window opens with "Share" and "Download". Tapping "Share" opens the device share menu. Choose an app: Gmail or Outlook (a new email opens with the file already attached), WhatsApp, or any other app.'))}</li>
       <li>${esc(LL('במייל: מדביקים בשדה "אל" את הכתובת שלמטה ושולחים.', 'In email: paste the address below into the "To" field and send.'))}</li>
-      <li>${esc(LL('במחשב אין תפריט שיתוף: הקובץ יורד למחשב ויש לצרף אותו ידנית להודעה.', 'A computer has no share menu: the file is downloaded and you attach it to your message manually.'))}</li></ol>
+      <li>${esc(LL('אם תפריט השיתוף לא נפתח (למשל במחשב): לוחצים על "הורדה למכשיר", פותחים מייל חדש לכתובת שלמטה ומצרפים את הקובץ מתיקיית ההורדות.', 'If the share menu does not open (for example on a computer): tap "Download to this device", start a new email to the address below and attach the file from the Downloads folder.'))}</li></ol>
     <div class="mail"><b>${MANAGER_EMAIL}</b><button class="btn sm" data-copy>${esc(LL('העתק כתובת', 'Copy address'))}</button></div>
     <p class="hint">${esc(LL('נשלחים רק פריטים ותמונות שהוספת או שינית מאז השליחה האחרונה. אחרי השליחה המונה מתאפס, וכל שליחה נשמרת ב"יומן שליחות" כדי שאפשר יהיה לשלוח אותה שוב או למישהו אחר.', 'Only items and photos you added or changed since the last send are included. After sending, the counter resets and every send is kept in the "Send log" so it can be sent again or to someone else.'))}</p>`,
     actions: `<span class="grow"></span><button class="btn primary" data-ok>${esc(LL('סגור', 'Close'))}</button>` });
@@ -100,7 +100,11 @@ export function render(root, { rerender }) {
     if (!r) return; await markUpdatesSent(items); await log('updates', `sent ${items.length}`); toast(r === 'shared' ? (he ? '✓ העדכונים נשלחו' : '✓ Updates sent') : t('downloaded')); rerender();
   };
   $('#updLog').onclick = updatesLog;
-  $('#bks').onclick = async () => { await shareOrDownload(await stamped(), `backup_${stamp()}.json`, t('backup_full')); await log('backup', 'share'); rerender(); };
+  $('#bks').onclick = async () => {
+    toast(LL('מכין את הקובץ…', 'Preparing the file…'), 6000);
+    const r = await sendDialog({ blob: await stamped(), name: `backup_${stamp()}.json`, title: t('backup_full'), info: LL('המקבל טוען את הקובץ בהגדרות, בכפתור "שחזור מגיבוי".', 'The receiver loads the file in Settings, with the "Restore from backup" button.') });
+    if (!r) return; await log('backup', 'share'); if (r === 'shared') toast(LL('✓ נשלח', '✓ Sent')); rerender();
+  };
   const rs = $('#rs'); if (rs) { rs.onclick = () => $('#rsf').click(); $('#rsf').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     let b; try { b = JSON.parse(await readFileText(f)); if (b.kind !== 'backup') throw 0; } catch { return alertDlg(t('bad_file')); }
@@ -117,7 +121,11 @@ export function render(root, { rerender }) {
   }; }
   const imp = $('#imp'); if (imp) { imp.onclick = () => $('#impf').click(); $('#impf').onchange = e => { importFiles([...e.target.files]); e.target.value = ''; }; }
   { const he = S.cfg.lang === 'he';
-    $('#catSend').onclick = async () => { await shareOrDownload(await exportCatalogBlob(), `catalog_${stamp()}.json`, he ? 'קטלוג' : 'Catalog'); await log('catalog', 'share'); };
+    $('#catSend').onclick = async () => {
+      toast(he ? 'מכין את הקובץ…' : 'Preparing the file…', 6000);
+      const r = await sendDialog({ blob: await exportCatalogBlob(), name: `catalog_${stamp()}.json`, title: he ? 'שליחת קטלוג' : 'Send catalog', info: he ? 'המקבל טוען את הקובץ בהגדרות, בכפתור "קבל קטלוג מקובץ".' : 'The receiver loads the file in Settings, with the "Load catalog from file" button.' });
+      if (!r) return; await log('catalog', 'share'); if (r === 'shared') toast(he ? '✓ נשלח' : '✓ Sent');
+    };
     $('#catGet').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,.txt,text/plain'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return; let b; try { b = JSON.parse(await readFileText(f)); if (b.kind !== 'catalog') throw 0; } catch { return alertDlg(he ? 'זה לא קובץ קטלוג' : 'Not a catalog file'); } if (!(await confirmDlg(he ? `לקבל קטלוג עם ${b.items.length} פריטים? הקטלוג הנוכחי יוחלף. הספירות וההזמנות שלך לא ייפגעו.` : `Load a catalog of ${b.items.length} items? The current catalog is replaced. Your counts and orders are kept.`, { ok: he ? 'קבל' : 'Load' }))) return; await importCatalog(b); toast(he ? 'הקטלוג עודכן' : 'Catalog updated'); rerender(); }; inp.click(); };
     $('#catReset').onclick = () => {
       const m = openModal({ title: he ? 'שחזור קטלוג לברירת מחדל' : 'Restore default catalog', content: `<div style="background:#fdecec;border:1px solid #e5484d;color:#b42318;border-radius:12px;padding:12px;font-weight:600;line-height:1.5">${he ? '⚠️ אזהרה: הפעולה מוחקת לצמיתות את כל הפריטים והתמונות שהוספת או שינית בקטלוג (שמות, מקטי\"ם, יחידות, פריטים חדשים). לא ניתן לבטל.' : '⚠️ Warning: this permanently deletes every item and photo you added or changed in the catalog (names, SKUs, units, new items). It cannot be undone.'}</div><p class="hint" style="margin-top:10px">${he ? 'ספירות והזמנות לא נמחקות. מומלץ קודם לייצא גיבוי של הקטלוג.' : 'Counts and orders are kept. Export a catalog backup first.'}</p>`,

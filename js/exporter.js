@@ -2,7 +2,7 @@
 import { S, nm, catOf, unitOf, siteOf, docItems, docEnvelope, backupAll, imgOf } from './store.js';
 import { t, dir } from './i18n.js';
 import { buildXlsx } from './xlsx.js';
-import { esc, fmtDate, fmtDateTime, safeName, download, shareOrDownload, stamp, fmtQty, toast } from './util.js';
+import { esc, fmtDate, fmtDateTime, safeName, download, stamp, fmtQty, toast } from './util.js';
 
 /** any image address (blob: / same-origin file) -> self-contained data: URL, so printing and sharing never lose a picture */
 export async function toDataUrl(src) {
@@ -106,11 +106,6 @@ export async function catalogPdf(items, o = {}) {
 // ---------- JSON / clipboard ----------
 export const docJsonBlob = async d => new Blob([JSON.stringify(await docEnvelope(d))], { type: 'application/json' });
 export const docJsonName = d => fileBase(d) + '.json';
-export async function shareDocJson(d, { share = true } = {}) {
-  d.exportedAt = new Date().toISOString();
-  const blob = await docJsonBlob(d), name = docJsonName(d);
-  if (share) return shareOrDownload(blob, name, docTitle(d)); download(blob, name); return 'downloaded';
-}
 export const docXlsxName = d => fileBase(d) + '.xlsx';
 export function skuClipboardText(d, o = {}) { // paste-ready for Priority: SKU <tab> qty <tab> description <tab> unit
   return docLines(d, { ...o, onlyQty: true }).map(l => [l.sku, fmtQty(l.qty), l.he, l.unit].join('\t')).join('\n');
