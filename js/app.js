@@ -5,6 +5,7 @@ import { initPWA, applyUpdate } from './pwa.js';
 import { openModal, handlePop, navigate } from './modal.js';
 import { esc, toast } from './util.js';
 import { prepareVision } from './vision.js';
+import { openShared } from './shareIn.js';
 import * as catalog from './views/catalog.js';
 import * as docs from './views/docs.js';
 import * as editor from './views/editor.js';
@@ -80,6 +81,7 @@ async function boot() {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = window.__pwaInstall = e; const b = document.getElementById('instBtn'); if (b) b.hidden = false; });
   window.addEventListener('appinstalled', () => { installEvt = window.__pwaInstall = null; toast(t('installed')); const b = document.getElementById('instBtn'); if (b) b.hidden = true; });
   initPWA(showUpdate);
+  openShared();   // a file shared into the app from WhatsApp / email / My Files
   setTimeout(() => prefetchImages().catch(() => {}).finally(prepareVision), 4000);   // item photos first, then the photo-recognition engine
 }
 boot();

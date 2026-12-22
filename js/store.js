@@ -226,12 +226,35 @@ export const docItems = d => { // rows for a doc: catalog items (ordered) + dele
 export function lastCount(siteId, excludeId) {
   return S.docs.filter(d => d.type === 'count' && d.site === siteId && d.id !== excludeId && Object.keys(d.lines).length).sort((a, b) => (b.date + b.updatedAt).localeCompare(a.date + a.updatedAt))[0] || null;
 }
+// what is different between my document and the received one (same id): used by the import question
+export function compareDocs(ex, inc) {
+  const a = ex.lines || {}, b = inc.lines || {}, ids = Object.keys(b).filter(id => b[id] != null);
+  const added = ids.filter(id => a[id] == null).length, diff = ids.filter(id => a[id] != null && Number(a[id]) !== Number(b[id])).length;
+  const canon = v => (v && typeof v === 'object' ? (Array.isArray(v) ? v.map(canon) : Object.fromEntries(Object.keys(v).filter(k => v[k] != null && v[k] !== '' && !(Array.isArray(v[k]) && !v[k].length)).sort().map(k => [k, canon(v[k])]))) : v);
+  const key = d => JSON.stringify(canon({ l: d.lines || {}, n: d.notes || {}, u: d.units || {}, h: d.hidden || {}, t: d.note || '', s: d.site || '', d: d.date || '', w: d.worker || '', st: d.status || '' }));
+  return { added, diff, same: key(ex) === key(inc) };
+}
+// adds what is missing in my document; deletes nothing and never sums quantities. fileWins = where both have a different value, take the one from the file
+function mergeDoc(ex, inc, fileWins) {
+  const d = structuredClone(ex); d.snap ||= {};
+  for (const [id, s] of Object.entries(inc.snap || {})) d.snap[id] = { ...s, ...(d.snap[id] || {}) };
+  for (const [id, v] of Object.entries(inc.lines || {})) if (v != null && (d.lines[id] == null || fileWins)) { d.lines[id] = v; if (d.hidden) delete d.hidden[id]; }
+  for (const [id, v] of Object.entries(inc.notes || {})) if (v && (!d.notes?.[id] || fileWins)) (d.notes ||= {})[id] = v;
+  for (const [id, us] of Object.entries(inc.units || {})) {   // tools: matched by their MSD number (or by the photo when there is no number)
+    const cur = (d.units ||= {})[id] ||= [];
+    for (const u of us || []) { const m = cur.find(x => (u.msd ? x.msd === u.msd : x.img === u.img)); if (!m) cur.push(u); else if (u.img && (!m.img || fileWins)) m.img = u.img; }
+    if (cur.length && (d.lines[id] ?? 0) < cur.length) d.lines[id] = cur.length;
+  }
+  if (inc.note && (!d.note || fileWins)) d.note = inc.note;
+  return d;
+}
 export async function importDocEnvelope(env, { onConflict } = {}) {
   if (!env || env.app !== APP_ID || env.kind !== 'doc' || !env.doc) throw new Error('not-doc');
   const d = env.doc; d.snap = { ...(d.snap || {}), ...(env.snap || {}) };
   for (const [id, url] of Object.entries(env.images || {})) if (typeof url === 'string' && url.startsWith('data:')) d.snap[id] = { ...(d.snap[id] || {}), img: url };   // photos travel with the file; kept inside this document
   const ex = S.docs.find(x => x.id === d.id);
-  if (ex) { const act = onConflict ? await onConflict(ex, d) : 'replace'; if (act === 'skip') return null; if (act === 'copy') { d.id = uid('d'); } }
+  if (ex) { const act = onConflict ? await onConflict(ex, d) : 'replace'; if (act === 'skip') return null; if (act === 'copy') { d.id = uid('d'); }
+    if (act === 'mergeMine' || act === 'mergeFile') { const md = mergeDoc(ex, d, act === 'mergeFile'); await saveDoc(md); await log('import', `merge ${md.type} ${md.worker} ${md.date}`, md.id); return md; } }
   d.imported = { by: env.exportedBy || d.worker || '', at: new Date().toISOString() };
   if (!d.folder || !S.folders.find(f => f.id === d.folder)) d.folder = defaultFolder(d.type);
   await saveDoc(d); await log('import', `${d.type} ${d.worker} ${d.date}`, d.id); return d;

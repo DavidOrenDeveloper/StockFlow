@@ -1,5 +1,5 @@
 // List of counts / orders / all files (with folders, worker grouping, import of worker JSON files)
-import { S, nm, siteOf, addSite, newDoc, saveDoc, deleteDoc, importDocEnvelope, DOC_STATUS, saveList, log, setStatus } from '../store.js';
+import { S, nm, siteOf, addSite, newDoc, saveDoc, deleteDoc, compareDocs, importDocEnvelope, DOC_STATUS, saveList, log, setStatus } from '../store.js';
 import { t } from '../i18n.js';
 import { esc, fmtDate, readFileText, toast, uid } from '../util.js';
 import { ic } from '../icons.js';
@@ -29,20 +29,33 @@ export function createDocDialog(type, onCreate) {
     await saveDoc(d); await log('doc+', `${type} ${d.date}`, d.id); m.close(); onCreate(d);
   };
 }
+// the received document already exists here: show what is different and let the user choose
+const conflictDlg = (ex, inc) => new Promise(res => {
+  const he = S.cfg.lang === 'he', L = (h, e) => (he ? h : e), c = compareDocs(ex, inc); let act = 'skip';
+  const info = c.same ? L('הקובץ זהה לחלוטין למסמך שכבר נמצא אצלך. אין צורך לייבא אותו שוב.', 'The file is exactly the same as the document you already have. There is no need to import it again.')
+    : c.added || c.diff ? L(`בקובץ יש ${c.added} פריטים שאין אצלך, ו-${c.diff} פריטים עם כמות שונה.`, `The file has ${c.added} items you do not have, and ${c.diff} items with a different quantity.`)
+      : L('אין בקובץ פריטים חדשים או כמויות שונות, אבל יש הבדל אחר (למשל פריט שמופיע רק אצלך, הערה, מס"ד או סטטוס).', 'The file has no new items or different quantities, but something else differs (for example an item only you have, a note, a tool number or the status).');
+  const row = (a, bg, icon, b, sm) => `<button class="exr" type="button" data-a="${a}"><span class="exc" style="background:${bg}">${ic(icon, 18)}</span><span class="ext"><b>${esc(b)}</b><small>${esc(sm)}</small></span></button>`;
+  const keep = L('מוסיף למסמך שלך את מה שחסר בו. שום דבר לא נמחק והכמויות לא מסוכמות.', 'Adds what is missing to your document. Nothing is deleted and quantities are not summed.');
+  const merge = c.same ? '' : c.diff ? row('mergeMine', '#1D7A46', 'plus', L('מיזוג – הכמות שלי קובעת', 'Merge – my quantity wins'), keep + ' ' + L('בכמות שונה נשארת הכמות שלך.', 'Where quantities differ, yours stays.'))
+    + row('mergeFile', '#1D7A46', 'plus', L('מיזוג – הכמות מהקובץ קובעת', 'Merge – the file quantity wins'), keep + ' ' + L('בכמות שונה נכנסת הכמות מהקובץ.', 'Where quantities differ, the file one is used.'))
+    : row('mergeMine', '#1D7A46', 'plus', L('מיזוג', 'Merge'), keep);
+  const m = openModal({ title: t('import_conflict'), onClose: () => res(act), content: `<p class="msg">${esc(t('import_conflict_msg', { w: ex.worker || '-', d: fmtDate(ex.date, S.cfg.lang) }))}</p><p class="hint"><b>${esc(info)}</b></p>
+    <div class="exl">${merge}${row('copy', '#2563eb', 'copy', L('שמירה כעותק נפרד', 'Keep as a separate copy'), L('המסמך שלך נשאר, והקובץ נשמר לידו כמסמך נוסף.', 'Your document stays and the file is saved next to it as another document.'))}
+    ${row('replace', '#E5484D', 'refresh', L('החלפה', 'Replace'), L('המסמך שלך נמחק, ובמקומו נכנס המסמך מהקובץ.', 'Your document is deleted and the one from the file takes its place.'))}</div>`,
+    actions: `<span class="grow"></span><button class="btn ${c.same ? 'primary' : ''}" type="button" data-a="skip">${esc(L('ביטול – לא לייבא', 'Cancel – do not import'))}</button>` });
+  m.$$('[data-a]').forEach(b => b.onclick = () => { act = b.dataset.a; m.close(); });
+});
 export async function importFiles(files, after) {
-  let ok = 0;
+  const got = [];
   for (const f of files) {
     try {
       const env = JSON.parse(await readFileText(f));
-      const d = await importDocEnvelope(env, { onConflict: (ex, inc) => new Promise(res => {
-        const m = openModal({ title: t('import_conflict'), content: `<p class="msg">${esc(t('import_conflict_msg', { w: ex.worker || '-', d: fmtDate(ex.date, S.cfg.lang) }))}</p>`,
-          actions: `<button class="btn" data-a="skip">${esc(t('skip'))}</button><button class="btn" data-a="copy">${esc(t('keep_both'))}</button><button class="btn primary" data-a="replace">${esc(t('replace'))}</button>`, onClose: () => res('skip') });
-        m.$$('[data-a]').forEach(b => b.onclick = () => { res(b.dataset.a); m.close(); });
-      }) });
-      if (d) ok++;
+      const d = await importDocEnvelope(env, { onConflict: conflictDlg });
+      if (d) got.push(d);
     } catch (e) { toast(`${f.name}: ${t('bad_file')}`, 4000); }
   }
-  if (ok) toast(t('imported_n', { n: ok })); after && after();
+  if (got.length) toast(t('imported_n', { n: got.length })); after && after(got);
 }
 export function render(root, { type = 'all' } = {}) {
   const f = { status: '', worker: '', site: '', group: type === 'all' ? 'folder' : 'worker', q: '' };

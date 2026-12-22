@@ -21,7 +21,7 @@ const helpItems = () => [
   ['cg', LL('קבל קטלוג מקובץ', 'Load catalog from file'), LL('טוען קובץ קטלוג שקיבלת. הקטלוג הנוכחי מוחלף בו. ספירות והזמנות לא נפגעות.', 'Loads a catalog file you received. The current catalog is replaced by it. Counts and orders are not affected.')],
   ['cr', LL('שחזור קטלוג לברירת מחדל', 'Restore default catalog'), LL('מוחק את כל מה שהוספת או שינית בקטלוג (פריטים, תמונות, שמות, מקטי"ם) וחוזר לקטלוג המקורי של האפליקציה. ספירות והזמנות נשארות. אי אפשר לבטל.', 'Deletes everything you added or changed in the catalog (items, photos, names, SKUs) and goes back to the app\'s original catalog. Counts and orders stay. Cannot be undone.')],
   ['ec', LL('ייצוא הקטלוג', 'Export catalog'), LL('יוצר רשימת פריטים לקריאה והדפסה (אקסל, PDF או תמונות). זו רשימה לעיון בלבד, לא קובץ שאפשר לטעון חזרה לאפליקציה.', 'Creates an item list for reading and printing (Excel, PDF or pictures). It is for viewing only, not a file you can load back into the app.')],
-  ['im', LL('ייבוא קבצים', 'Import files'), LL('פותח קבצי ספירת מלאי והזמנה שנשלחו אליך מאפליקציה אחרת (מהכפתור של שליחת קובץ ספירה או הזמנה), כדי שתראה אותם אצלך.', 'Opens stock-count and order files that were sent to you from another copy of the app (from the "send count/order file" button) so you can see them on your device.')],
+  ['im', LL('ייבוא קבצים', 'Import files'), LL('פותח קבצי ספירת מלאי והזמנה שנשלחו אליך מאפליקציה אחרת (מהכפתור של שליחת קובץ ספירה או הזמנה), כדי שתראה אותם אצלך. באנדרואיד אפשר גם לשתף את הקובץ מוואטסאפ ישר לאפליקציה. באייפון: פותחים את הקובץ, לוחצים על שיתוף, בוחרים "שמירה בקבצים" ואז מייבאים כאן.', 'Opens stock-count and order files that were sent to you from another copy of the app (from the "send count/order file" button) so you can see them on your device. On Android you can also share the file from WhatsApp straight to the app. On iPhone: open the file, tap share, choose "Save to Files" and then import it here.')],
   ['hi', LL('היסטוריה', 'History'), LL('יומן של הפעולות האחרונות באפליקציה: הוספה ועריכה של פריטים, גיבויים, שליחות ועוד.', 'A log of recent actions in the app: adding and editing items, backups, sends and more.')],
   ['up', LL('שלח עדכוני קטלוג למנהל', 'Send catalog updates to manager'), LL('שולח למנהל רק את הפריטים והתמונות שהוספת או שינית מאז השליחה האחרונה, כדי שיוסיף אותם לקטלוג של כולם. הלחיצה על סימן השאלה לידו מסבירה שלב אחר שלב איך שולחים.', 'Sends the manager only the items and photos you added or changed since the last send, so they can be added to everyone\'s catalog. The question mark next to it explains step by step how to send.')],
   ['rc', LL('ניקוי מטמון האפליקציה', 'Clear app cache'), LL('מוחק רק את קבצי האפליקציה ששמורים כדי שתעבוד בלי אינטרנט, וטוען אותם מחדש. הספירות, ההזמנות, הקטלוג, התמונות וההגדרות שלך לא נמחקים, כי הם נשמרים במקום אחר. כדאי להשתמש בו כשהאפליקציה "תקועה" על גרסה ישנה, ורק כשיש אינטרנט.', 'Deletes only the app files stored so it can work offline, and loads them again. Your counts, orders, catalog, photos and settings are NOT deleted, they are stored elsewhere. Use it when the app seems stuck on an old version, and only while online.')],
@@ -37,6 +37,25 @@ function updatesHelp() {
     actions: `<span class="grow"></span><button class="btn primary" data-ok>${esc(LL('סגור', 'Close'))}</button>` });
   m.$('[data-ok]').onclick = () => m.close();
   m.$('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(MANAGER_EMAIL); toast(LL('הכתובת הועתקה', 'Address copied')); } catch { toast(MANAGER_EMAIL); } };
+}
+// restore dialog (merge / replace); used by the button and by a backup shared into the app
+const rerenderAll = () => window.dispatchEvent(new Event('sc-rerender'));
+export const restoreFlow = (b, after = rerenderAll) => new Promise(done => {
+  const newI = b.items.filter(i => !S.byId.has(i.id)).length, newD = b.docs.filter(d => !S.docs.some(x => x.id === d.id)).length, bothI = b.items.length - newI, bothD = b.docs.length - newD;
+  let picked = false; const m = openModal({ title: t('restore'), onClose: () => { if (!picked) done(); }, content: `<p class="msg">${esc(t('restore_msg', { d: fmtDateTime(b.createdAt, S.cfg.lang), n: b.items.length, k: b.docs.length }))}</p>
+    <div class="card" style="padding:10px;margin:8px 0"><b>${esc(LL('מיזוג – להוסיף מה שחסר', 'Merge – add what is missing'))}</b>
+      <p class="hint">${esc(LL(`יתווספו ${newI} פריטים ו-${newD} מסמכים שלא קיימים אצלך, ושום דבר לא יימחק. ${bothI} פריטים ו-${bothD} מסמכים קיימים גם אצלך. מה לעשות בהם?`, `${newI} items and ${newD} documents you do not have will be added and nothing is deleted. ${bothI} items and ${bothD} documents exist on both sides. What to do with them?`))}</p>
+      <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="newer" checked> ${esc(LL('להשאיר את העדכני יותר (לפי תאריך עדכון)', 'Keep the newer one (by update date)'))}</label>
+      <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="mine"> ${esc(LL('להשאיר את מה שיש לי', 'Keep what I have'))}</label>
+      <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="file"> ${esc(LL('להחליף בגרסה מהקובץ', 'Replace with the file\'s version'))}</label></div>
+    <p class="hint">${esc(LL('"החלפה" מוחקת את כל הנתונים הקיימים ומחליפה אותם במה שבקובץ.', '"Replace" deletes all current data and loads the file instead.'))}</p>`,
+    actions: `<button class="btn" data-a="x">${esc(t('cancel'))}</button><button class="btn primary" data-a="merge">${esc(LL('מיזוג', 'Merge'))}</button><button class="btn danger" data-a="replace">${esc(LL('החלפת הכול', 'Replace everything'))}</button>` });
+  m.$$('[data-a]').forEach(bt => bt.onclick = async () => { const a = bt.dataset.a; if (a === 'x') return m.close(); if (a === 'replace' && !(await confirmDlg(t('restore_replace_confirm'), { danger: true, ok: LL('החלפת הכול', 'Replace everything') }))) return; const pol = m.$('input[name=pol]:checked')?.value || 'newer'; picked = true; m.close(); try { await restoreAll(b, a, pol); toast(t('restored')); after(); } catch (er) { await alertDlg(t('bad_file')); } done(); });
+});
+export async function catalogFlow(b, after = rerenderAll) {
+  const he = S.cfg.lang === 'he';
+  if (!(await confirmDlg(he ? `לקבל קטלוג עם ${b.items.length} פריטים? הקטלוג הנוכחי יוחלף. הספירות וההזמנות שלך לא ייפגעו.` : `Load a catalog of ${b.items.length} items? The current catalog is replaced. Your counts and orders are kept.`, { ok: he ? 'קבל' : 'Load' }))) return;
+  await importCatalog(b); toast(he ? 'הקטלוג עודכן' : 'Catalog updated'); after();
 }
 export function render(root, { rerender }) {
   const c = S.cfg, worker = false;   // the old "worker mode" was removed
@@ -108,16 +127,7 @@ export function render(root, { rerender }) {
   const rs = $('#rs'); if (rs) { rs.onclick = () => $('#rsf').click(); $('#rsf').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     let b; try { b = JSON.parse(await readFileText(f)); if (b.kind !== 'backup') throw 0; } catch { return alertDlg(t('bad_file')); }
-    const newI = b.items.filter(i => !S.byId.has(i.id)).length, newD = b.docs.filter(d => !S.docs.some(x => x.id === d.id)).length, bothI = b.items.length - newI, bothD = b.docs.length - newD;
-    const m = openModal({ title: t('restore'), content: `<p class="msg">${esc(t('restore_msg', { d: fmtDateTime(b.createdAt, S.cfg.lang), n: b.items.length, k: b.docs.length }))}</p>
-      <div class="card" style="padding:10px;margin:8px 0"><b>${esc(LL('מיזוג – להוסיף מה שחסר', 'Merge – add what is missing'))}</b>
-        <p class="hint">${esc(LL(`יתווספו ${newI} פריטים ו-${newD} מסמכים שלא קיימים אצלך, ושום דבר לא יימחק. ${bothI} פריטים ו-${bothD} מסמכים קיימים גם אצלך. מה לעשות בהם?`, `${newI} items and ${newD} documents you do not have will be added and nothing is deleted. ${bothI} items and ${bothD} documents exist on both sides. What to do with them?`))}</p>
-        <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="newer" checked> ${esc(LL('להשאיר את העדכני יותר (לפי תאריך עדכון)', 'Keep the newer one (by update date)'))}</label>
-        <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="mine"> ${esc(LL('להשאיר את מה שיש לי', 'Keep what I have'))}</label>
-        <label style="display:block;margin:4px 0"><input type="radio" name="pol" value="file"> ${esc(LL('להחליף בגרסה מהקובץ', 'Replace with the file\'s version'))}</label></div>
-      <p class="hint">${esc(LL('"החלפה" מוחקת את כל הנתונים הקיימים ומחליפה אותם במה שבקובץ.', '"Replace" deletes all current data and loads the file instead.'))}</p>`,
-      actions: `<button class="btn" data-a="x">${esc(t('cancel'))}</button><button class="btn primary" data-a="merge">${esc(LL('מיזוג', 'Merge'))}</button><button class="btn danger" data-a="replace">${esc(LL('החלפת הכול', 'Replace everything'))}</button>` });
-    m.$$('[data-a]').forEach(bt => bt.onclick = async () => { const a = bt.dataset.a; if (a === 'x') return m.close(); if (a === 'replace' && !(await confirmDlg(t('restore_replace_confirm'), { danger: true, ok: LL('החלפת הכול', 'Replace everything') }))) return; const pol = m.$('input[name=pol]:checked')?.value || 'newer'; m.close(); try { await restoreAll(b, a, pol); toast(t('restored')); rerender(); } catch (er) { alertDlg(t('bad_file')); } });
+    restoreFlow(b, rerender);
   }; }
   const imp = $('#imp'); if (imp) { imp.onclick = () => $('#impf').click(); $('#impf').onchange = e => { importFiles([...e.target.files]); e.target.value = ''; }; }
   { const he = S.cfg.lang === 'he';
@@ -126,7 +136,7 @@ export function render(root, { rerender }) {
       const r = await sendDialog({ blob: await exportCatalogBlob(), name: `catalog_${stamp()}.json`, title: he ? 'שליחת קטלוג' : 'Send catalog', info: he ? 'המקבל טוען את הקובץ בהגדרות, בכפתור "קבל קטלוג מקובץ".' : 'The receiver loads the file in Settings, with the "Load catalog from file" button.' });
       if (!r) return; await log('catalog', 'share'); if (r === 'shared') toast(he ? '✓ נשלח' : '✓ Sent');
     };
-    $('#catGet').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,.txt,text/plain'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return; let b; try { b = JSON.parse(await readFileText(f)); if (b.kind !== 'catalog') throw 0; } catch { return alertDlg(he ? 'זה לא קובץ קטלוג' : 'Not a catalog file'); } if (!(await confirmDlg(he ? `לקבל קטלוג עם ${b.items.length} פריטים? הקטלוג הנוכחי יוחלף. הספירות וההזמנות שלך לא ייפגעו.` : `Load a catalog of ${b.items.length} items? The current catalog is replaced. Your counts and orders are kept.`, { ok: he ? 'קבל' : 'Load' }))) return; await importCatalog(b); toast(he ? 'הקטלוג עודכן' : 'Catalog updated'); rerender(); }; inp.click(); };
+    $('#catGet').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,.txt,text/plain'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return; let b; try { b = JSON.parse(await readFileText(f)); if (b.kind !== 'catalog') throw 0; } catch { return alertDlg(he ? 'זה לא קובץ קטלוג' : 'Not a catalog file'); } await catalogFlow(b, rerender); }; inp.click(); };
     $('#catReset').onclick = () => {
       const m = openModal({ title: he ? 'שחזור קטלוג לברירת מחדל' : 'Restore default catalog', content: `<div style="background:#fdecec;border:1px solid #e5484d;color:#b42318;border-radius:12px;padding:12px;font-weight:600;line-height:1.5">${he ? '⚠️ אזהרה: הפעולה מוחקת לצמיתות את כל הפריטים והתמונות שהוספת או שינית בקטלוג (שמות, מקטי\"ם, יחידות, פריטים חדשים). לא ניתן לבטל.' : '⚠️ Warning: this permanently deletes every item and photo you added or changed in the catalog (names, SKUs, units, new items). It cannot be undone.'}</div><p class="hint" style="margin-top:10px">${he ? 'ספירות והזמנות לא נמחקות. מומלץ קודם לייצא גיבוי של הקטלוג.' : 'Counts and orders are kept. Export a catalog backup first.'}</p>`,
         actions: `<button class="btn" data-a="x">${he ? 'ביטול' : 'Cancel'}</button><button class="btn danger" data-a="go">${he ? 'מחק והחזר לברירת מחדל' : 'Delete & restore'}</button>` });

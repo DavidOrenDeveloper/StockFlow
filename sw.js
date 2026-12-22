@@ -1,13 +1,14 @@
 /* Service worker – scoped to this folder only. Cache names are prefixed with the app id, so it never touches other apps on the same domain. */
 const APP_ID = 'stockcount-7f3a9c';
-const VERSION = '1.8.1';                       // keep equal to js/config.js APP_VERSION and version.json
+const VERSION = '1.8.2';                       // keep equal to js/config.js APP_VERSION and version.json
 const CACHE = `${APP_ID}-cache-${VERSION}`;
 const IMG_CACHE = `${APP_ID}-img-v2`;           // product images: survives app updates; bump the suffix only when image files are replaced
 const VIS_CACHE = `${APP_ID}-vis-v1`;           // photo-recognition engine (vision/*, 8MB): downloaded once in the background, survives app updates; bump only when files in vision/ are replaced
+const SHARE_CACHE = `${APP_ID}-share`;          // files shared into the app (Android share menu) wait here until the app opens and takes them
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'version.json', 'css/app.css', 'data/seed.json', 'data/shapir.json', 'data/extra.json', 'data/remove.json', 'data/update170.json', 'data/update172.json', 'data/update176.json', 'data/update180.json', 'data/vindex.json', 'data/vindex.bin',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
-  'js/app.js', 'js/config.js', 'js/db.js', 'js/exporter.js', 'js/i18n.js', 'js/icons.js', 'js/lexicon.js', 'js/modal.js', 'js/pwa.js', 'js/search.js', 'js/store.js', 'js/util.js', 'js/vision.js', 'js/visionWorker.js', 'js/waShare.js', 'js/xlsx.js',
+  'js/app.js', 'js/config.js', 'js/db.js', 'js/exporter.js', 'js/i18n.js', 'js/icons.js', 'js/lexicon.js', 'js/modal.js', 'js/pwa.js', 'js/search.js', 'js/shareIn.js', 'js/store.js', 'js/util.js', 'js/vision.js', 'js/visionWorker.js', 'js/waShare.js', 'js/xlsx.js',
   'js/views/catalog.js', 'js/views/docs.js', 'js/views/editor.js', 'js/views/exportDialog.js', 'js/views/itemEditor.js', 'js/views/photoFind.js', 'js/views/settings.js', 'js/views/skuTools.js', 'js/views/sendDialog.js'
 ];
 self.addEventListener('install', e => {
@@ -23,6 +24,16 @@ self.addEventListener('activate', e => {
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
+  if (req.method === 'POST' && url.origin === location.origin && url.pathname === new URL('./share-target', self.location).pathname) {
+    e.respondWith((async () => {
+      try {
+        const files = (await req.formData()).getAll('files').filter(f => typeof f !== 'string'); await caches.delete(SHARE_CACHE); const c = await caches.open(SHARE_CACHE);
+        await Promise.all(files.map((f, i) => c.put(`./shared-file/${i}`, new Response(f, { headers: { 'X-Name': encodeURIComponent(f.name) } }))));
+      } catch (err) { /* the app still opens */ }
+      return Response.redirect('./?source=share', 303);
+    })());
+    return;
+  }
   if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(new URL('./', self.location).pathname)) return;
   if (url.pathname.endsWith('/version.json')) { e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req))); return; }
   if (url.pathname.includes('/data/img/') || url.pathname.includes('/vision/')) {
