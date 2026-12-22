@@ -5,6 +5,7 @@ Static app – no build step, no server. Upload this folder to GitHub and serve 
 - `index.html`, `manifest.webmanifest`, `sw.js`, `version.json` – app shell / PWA
 - `js/` – modules (`store.js` data, `search.js` smart search, `lexicon.js` Hebrew→English/Latin, `exporter.js`, `xlsx.js`, `waShare.js`, `views/`)
 - `css/app.css`, `icons/`, `data/seed.json` + `data/img/` – first-run catalog (imported once, then lives in the device)
+- `js/vision.js`, `js/visionWorker.js`, `vision/` – find by photo, on the device (engine ~8 MB, downloaded once). After adding photos to `data/img` run `tools/build-vision-index.mjs` to refresh `data/vindex.*`
 - `tools/build-seed.mjs` – how seed.json was produced from the spreadsheet
 
 **Release a new version:** change the version in 3 places (`js/config.js`, `sw.js`, `version.json`) and push.

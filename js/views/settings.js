@@ -9,6 +9,7 @@ import { importFiles, folderManager } from './docs.js';
 import { exportDialog } from './exportDialog.js';
 import { sendDialog } from './sendDialog.js';
 import { suggestEn, suggestTr } from '../lexicon.js';
+import * as vision from '../vision.js';
 
 const sw = (k, label, on, hint = '') => `<label class="switch"><input type="checkbox" data-sw="${k}" ${on ? 'checked' : ''}><i></i><span>${esc(label)}${hint ? `<small>${esc(hint)}</small>` : ''}</span></label>`;
 const MANAGER_EMAIL = 'davido@shapir.co.il';
@@ -48,6 +49,7 @@ export function render(root, { rerender }) {
       <label class="fld"><span>${esc(t('worker_name'))}</span><input data-in="worker" value="${esc(c.worker)}" placeholder="${esc(t('worker_ph'))}"></label></section>
     <section class="card sec"><h2>${ic('search', 20)} ${esc(t('smart_search'))}</h2>
       ${sw('synOn', t('use_synonyms'), c.synOn, t('use_synonyms_hint'))}${sw('fuzzy', t('use_fuzzy'), c.fuzzy, t('use_fuzzy_hint'))}
+      ${sw('photoFind', LL('חיפוש לפי צילום', 'Find by photo'), c.photoFind !== false, LL('כפתור מצלמה ליד החיפוש בספירה ובהזמנה. הזיהוי נעשה במכשיר, גם בלי אינטרנט.', 'A camera button next to the search in counts and orders. Works on the device, also offline.'))}<div id="visBox"></div>
       ${worker ? '' : `<div class="btnrow wrap"><button class="btn" id="syn">${ic('list', 18)} ${esc(t('manage_synonyms'))}</button></div>`}</section>
     ${worker ? '' : `<section class="card sec"><h2>${ic('sliders', 20)} ${esc(t('lists'))}</h2><div class="btnrow g2">
       <button class="btn" data-list="cats">${esc(t('categories'))}</button><button class="btn" data-list="units">${esc(t('units'))}</button><button class="btn" data-list="sites">${esc(t('sites'))}</button><button class="btn" id="fld">${ic('folder', 16)} ${esc(t('folders'))}</button></div></section>`}
@@ -68,7 +70,18 @@ export function render(root, { rerender }) {
       <p class="hint">${esc(t('update_safe'))}</p></section></div>`;
   const $ = s => root.querySelector(s);
   $('#lang').onclick = async e => { const b = e.target.closest('[data-l]'); if (b) { await setLang(b.dataset.l); } };
-  root.querySelectorAll('[data-sw]').forEach(i => i.onchange = async () => { await setCfg({ [i.dataset.sw]: i.checked }); if (i.dataset.sw === 'workerMode') rerender(); });
+  root.querySelectorAll('[data-sw]').forEach(i => i.onchange = async () => { await setCfg({ [i.dataset.sw]: i.checked }); if (i.dataset.sw === 'workerMode') rerender(); if (i.dataset.sw === 'photoFind') { visBox(); vision.prepareVision().then(visBox); } });
+  // photo search: engine status + learned photos
+  async function visBox() {
+    const box = root.querySelector('#visBox'); if (!box) return;
+    if (!vision.enabled()) { box.innerHTML = vision.supported() ? '' : `<p class="hint">${esc(LL('הדפדפן במכשיר הזה ישן מדי לחיפוש לפי צילום.', 'This browser is too old for photo search.'))}</p>`; return; }
+    const ok = await vision.engineReady(), n = await vision.learnedCount(); if (!box.isConnected) return;
+    box.innerHTML = `<p class="hint">${esc(ok ? LL('מנוע הזיהוי מותקן ומוכן לעבודה בלי אינטרנט.', 'The recognition engine is installed and ready offline.') : LL('מנוע הזיהוי (כ-8MB) עדיין לא הותקן. הוא יורד לבד ברקע כשיש אינטרנט.', 'The recognition engine (about 8MB) is not installed yet. It downloads by itself when online.'))}</p><div class="btnrow wrap">${ok ? '' : `<button class="btn" type="button" data-vdl>${ic('download', 16)} ${esc(LL('הורד עכשיו', 'Download now'))}</button>`}${n ? `<button class="btn" type="button" data-vforget>${ic('trash', 16)} ${esc(LL(`מחק צילומים שנלמדו (${n})`, `Delete learned photos (${n})`))}</button>` : ''}</div>`;
+    const d = box.querySelector('[data-vdl]'), f = box.querySelector('[data-vforget]');
+    if (d) d.onclick = async () => { d.disabled = true; d.textContent = LL('מוריד…', 'Downloading…'); try { await vision.downloadEngine(); } catch (e) { toast(LL('ההורדה נכשלה. בדוק את החיבור לאינטרנט.', 'Download failed. Check the connection.')); } visBox(); };
+    if (f) f.onclick = async () => { if (await confirmDlg(LL('למחוק את כל הצילומים שקושרו לפריטים? התמונות בקטלוג לא נמחקות.', 'Delete all photos linked to items? Catalog photos are not deleted.'), { danger: true, ok: t('delete') })) { await vision.forgetAll(); visBox(); } };
+  }
+  visBox();
   root.querySelector('[data-sel="theme"]').onchange = async e => { await setCfg({ theme: e.target.value }); document.documentElement.dataset.theme = e.target.value; };
   root.querySelector('[data-in="worker"]').onchange = e => setCfg({ worker: e.target.value.trim() });
   const syn = $('#syn'); if (syn) syn.onclick = synonymsManager;

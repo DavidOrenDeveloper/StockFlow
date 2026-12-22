@@ -6,7 +6,7 @@ import { suggestTr } from './lexicon.js';
 import { APP_ID, APP_VERSION } from './config.js';
 
 export const DOC_STATUS = { count: ['draft', 'completed'], order: ['draft', 'submitted', 'partial', 'completed', 'cancelled'] };
-const DEFAULT_CFG = { lang: 'he', worker: '', workerMode: false, synOn: true, fuzzy: true, theme: 'auto', seeded: false, lastBackup: null, lastSite: '', view: 'cards' };
+const DEFAULT_CFG = { lang: 'he', worker: '', workerMode: false, synOn: true, fuzzy: true, theme: 'auto', seeded: false, lastBackup: null, lastSite: '', view: 'cards', photoFind: true };
 export const S = { items: [], byId: new Map(), cats: [], units: [], sites: [], folders: [], groups: [], docs: [], cfg: { ...DEFAULT_CFG }, img: new Map(), index: [], log: [] };
 const subs = new Set();
 export const onChange = fn => { subs.add(fn); return () => subs.delete(fn); };
@@ -58,6 +58,7 @@ export async function init() {
   await applyCats171();
   await applyUpdate172();
   await applyUpdate176();
+  await applyUpdate180();
   await applyRemovals();
 }
 // One-time: cables/wires/conduits etc. were all 'unit'; set them to meters (only where the user did not change the unit).
@@ -90,7 +91,7 @@ async function applyShapirImport() {
   } catch (e) { /* offline: retry next start */ }
 }
 // One-time per device: additions made by the owner after a release (new items + their photos, corrected names/SKUs/categories, photos, English/Latin names, synonym groups).
-// Never overwrites anything the user changed on this device: a field is replaced only if it still has the old default value.
+// Never overwrites anything the user changed on this device: a field is replaced only if it still has the old default value (or one of a list of old values).
 // Used for data/extra.json (flag extra163), update170/172/176.json (flags upd170/upd172/upd176). Optional keys: synAdd {id:[words]} appends synonyms.
 async function applyPack(flag, file) {
   if (S.cfg[flag]) return;
@@ -103,7 +104,7 @@ async function applyPack(flag, file) {
     if (grpChanged) await db.kvSet('groups', S.groups);
     let order = S.items.reduce((m, i) => Math.max(m, i.order || 0), 0);
     for (const it of j.items || []) if (!S.byId.has(it.id) && !(it.sku && S.items.some(x => String(x.sku || '').trim() === it.sku))) { const n = { ...it, order: ++order, imgId: null, createdAt: now, updatedAt: now }; ch.push(n); S.items.push(n); }
-    for (const [id, p] of Object.entries(j.patches || {})) { const it = S.byId.get(id); if (!it) continue; let hit = false; for (const [k, [from, to]] of Object.entries(p)) if ((it[k] || '') === from) { it[k] = to; hit = true; } if (hit) { it.updatedAt = now; ch.push(it); } }
+    for (const [id, p] of Object.entries(j.patches || {})) { const it = S.byId.get(id); if (!it) continue; let hit = false; for (const [k, [from, to]] of Object.entries(p)) if ([].concat(from).includes(it[k] || '') && it[k] !== to) { it[k] = to; hit = true; } if (hit) { it.updatedAt = now; ch.push(it); } }
     for (const [id, add] of Object.entries(j.synAdd || {})) { const it = S.byId.get(id); if (!it) continue; const cur = it.syn || [], nw = add.filter(x => !cur.includes(x)); if (nw.length) { it.syn = [...cur, ...nw]; it.updatedAt = now; ch.push(it); } }
     for (const [id, [en, tr]] of Object.entries(j.fill || {})) { const it = S.byId.get(id); if (!it) continue; let hit = false; if (en && !it.en) { it.en = en; hit = true; } if (tr && !it.tr) { it.tr = tr; hit = true; } if (hit) { it.updatedAt = now; ch.push(it); } }
     for (const [id, url] of Object.entries(j.imgs || {})) { const it = S.byId.get(id); if (it && !it.imgId && !it.imgUrl) { it.imgUrl = url; it.updatedAt = now; ch.push(it); } }
@@ -133,6 +134,7 @@ const applyExtra = () => applyPack('extra163', 'data/extra.json');
 const applyUpdate170 = () => applyPack('upd170', 'data/update170.json');
 const applyUpdate176 = () => applyPack('upd176', 'data/update176.json');   // v1.7.6: new Shapir items (Dec 2026 SKU file), clearer photos, worker edits
 const applyUpdate172 = () => applyPack('upd172', 'data/update172.json');   // SKUs moved onto the clear-photo wire items (their Shapir duplicates are removed by remove.json v2)
+const applyUpdate180 = () => applyPack('upd180', 'data/update180.json');   // v1.8.0: worker edits + new items (22 Dec 2026), new category, corrected English / Latin-letter names
 // Removes catalog items listed in data/remove.json (moving quantities already entered in documents to the replacement item).
 async function applyRemovals() {
   try {
@@ -255,7 +257,7 @@ async function replaceCatalog({ items, images, cats, units, groups, sites, reimp
   const uni = (cur, base) => [...base, ...cur.filter(x => !base.some(b => b.id === x.id))];
   await db.kvSet('cats', uni(S.cats, cats)); await db.kvSet('units', uni(S.units, units)); await db.kvSet('groups', uni(S.groups, groups));
   await db.kvSet('sites', [...S.sites, ...sites.filter(x => !S.sites.some(c => c.id === x.id))]);
-  S.cfg.unitFix140 = true; S.cfg.extra163 = !reimportShapir; S.cfg.upd170 = !reimportShapir; S.cfg.cats171 = !reimportShapir; S.cfg.upd172 = !reimportShapir; S.cfg.upd176 = !reimportShapir; if (reimportShapir) S.cfg.removeV = 0; S.cfg.shapirAll150 = !reimportShapir; S.cfg.imgPre150 = false; await db.kvSet('cfg', S.cfg);
+  S.cfg.unitFix140 = true; S.cfg.extra163 = !reimportShapir; S.cfg.upd170 = !reimportShapir; S.cfg.cats171 = !reimportShapir; S.cfg.upd172 = !reimportShapir; S.cfg.upd176 = !reimportShapir; S.cfg.upd180 = !reimportShapir; if (reimportShapir) S.cfg.removeV = 0; S.cfg.shapirAll150 = !reimportShapir; S.cfg.imgPre150 = false; await db.kvSet('cfg', S.cfg);
   await init(); emit();
 }
 export async function importCatalog(b) {
@@ -278,7 +280,8 @@ export const pendingUpdates = () => S.items.filter(i => i.editedAt && i.editedAt
 export async function exportUpdatesBlob(items = pendingUpdates()) {
   const ids = new Set(items.map(i => i.imgId).filter(Boolean)), images = [];
   for (const r of await db.getAll('images')) if (ids.has(r.id)) images.push({ id: r.id, data: await blobToDataURL(r.blob) });
-  return new Blob([JSON.stringify({ app: APP_ID, kind: 'updates', appVersion: APP_VERSION, createdAt: new Date().toISOString(), by: S.cfg.worker || '', items, images })], { type: 'application/json' });
+  const cats = S.cats.filter(c => items.some(i => i.cat === c.id)), units = S.units.filter(u => items.some(i => i.unit === u.id));   // names of the categories / units in use, so a new one is not lost
+  return new Blob([JSON.stringify({ app: APP_ID, kind: 'updates', appVersion: APP_VERSION, createdAt: new Date().toISOString(), by: S.cfg.worker || '', cats, units, items, images })], { type: 'application/json' });
 }
 export const itemsFromIds = ids => [...new Set(ids)].map(id => S.byId.get(id)).filter(Boolean);
 export async function markUpdatesSent(items = pendingUpdates()) {   // also writes the send log (date, how many, which items) so it can be re-sent later

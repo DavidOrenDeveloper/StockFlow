@@ -1,0 +1,2 @@
+runtime.bin / ort.wasm.min.js : ONNX Runtime Web 1.18.0 (gzip of ort-wasm-simd.wasm), (c) Microsoft Corporation, MIT License - https://github.com/microsoft/onnxruntime
+model.bin : TinyViT-5M (22k distilled), converted to ONNX with 8-bit weights, (c) Microsoft Corporation, MIT License - https://github.com/wkcn/TinyViT
