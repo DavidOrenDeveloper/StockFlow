@@ -18,6 +18,8 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "prefer_related_applications": false,
+  "related_applications": [{ "platform": "webapp", "url": "manifest.webmanifest" }],
   "share_target": {
     "action": "./share-target",
     "method": "POST",

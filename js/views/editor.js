@@ -183,7 +183,7 @@ export function render(root, { id }) {
   // "this is the item in the photo": remembered on this device, so the same item is recognized next time (also items without a catalog photo)
   async function teachItem(id) {
     const it = S.byId.get(id), cur = pic; if (!it || !cur?.vec) return;
-    await vision.teach(id, cur.vec);
+    await vision.teach(id, cur.vec, cur.canvas);
     if (!imgOf(it) && await confirmDlgU(he_ ? 'לפריט הזה אין תמונה. לשמור את הצילום גם כתמונת הפריט בקטלוג?' : 'This item has no photo. Save the picture as its catalog photo too?', { ok: he_ ? 'שמור תמונה' : 'Save photo' })) {
       const o = structuredClone(it); await setImage(o, await resizeImageU(await new Promise(res => cur.canvas.toBlob(res, 'image/webp', .9)))); await saveItem(o);
     }

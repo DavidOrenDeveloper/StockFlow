@@ -86,7 +86,7 @@ async function load() {
   if (!ix) { const [j, b] = await Promise.all([fetch('data/vindex.json').then(r => r.json()), fetch('data/vindex.bin').then(r => r.arrayBuffer())]), a = new Int8Array(b), n = j.dim * ROT; ix = new Map(j.keys.map((k, i) => [k, a.subarray(i * n, (i + 1) * n)])); }
   if (!user) user = new Map(Object.entries(await db.kvGet('visUser', {})).map(([k, v]) => [k, unb64(v)]));
 }
-const loadLearn = async () => (learn ||= await db.kvGet('visLearn', {}));
+const loadLearn = async () => (learn = await db.kvGet('visLearn', {}));   // always read: a restored backup replaces it
 /** photo key -> items that show this photo. Own photos: id + file size, so a replaced photo is computed again */
 async function keyMap() {
   const size = new Map((await db.getAll('images')).map(r => [r.id, r.blob.size])), m = new Map();
@@ -121,6 +121,17 @@ export async function identify(src, { whole = false } = {}) {
 }
 
 // ---------- learning: "this is the item in the photo" ----------
-export async function teach(id, vec) { await loadLearn(); learn[id] = [b64(Int8Array.from(vec, v => Math.round(v * 254))), ...(learn[id] || [])].slice(0, 6); await db.kvSet('visLearn', learn); }
-export const learnedCount = async () => { await loadLearn(); return Object.entries(learn).reduce((n, [id, a]) => n + (S.byId.has(id) ? a.length : 0), 0); };
-export async function forgetAll() { learn = {}; await db.kvSet('visLearn', learn); }
+// visLearn: {itemId: [vector, ...]} (newest first). visPics: small pictures for the list in Settings, {start of the vector: {p, at}}; photos learned before 1.8.3 have none.
+const MAXL = 6, picKey = v => v.slice(0, 48);
+async function saveLearn(add = {}) {
+  for (const id of Object.keys(learn)) if (!learn[id].length) delete learn[id];
+  const used = new Set(Object.values(learn).flat().map(picKey)), pics = { ...await db.kvGet('visPics', {}), ...add };
+  await db.kvSet('visLearn', learn); await db.kvSet('visPics', Object.fromEntries(Object.entries(pics).filter(([k]) => used.has(k))));
+}
+function small(src) { const k = Math.min(1, 480 / Math.max(src.width, src.height)), c = canvas(Math.max(1, Math.round(src.width * k)), Math.max(1, Math.round(src.height * k))), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .75); }
+export async function teach(id, vec, src) { await loadLearn(); const v = b64(Int8Array.from(vec, x => Math.round(x * 254))); learn[id] = [v, ...(learn[id] || [])].slice(0, MAXL); await saveLearn(src ? { [picKey(v)]: { p: small(src), at: new Date().toISOString() } } : {}); }
+/** -> [{id, v, pic, at}] every learned photo, including those of items that were deleted from the catalog */
+export async function learnedList() { await loadLearn(); const pics = await db.kvGet('visPics', {}); return Object.entries(learn).flatMap(([id, a]) => a.map(v => ({ id, v, pic: pics[picKey(v)]?.p || '', at: pics[picKey(v)]?.at || '' }))).sort((x, y) => y.at.localeCompare(x.at)); }
+export async function forgetPhotos(list) { await loadLearn(); for (const { id, v } of list) if (learn[id]) learn[id] = learn[id].filter(x => x !== v); await saveLearn(); }
+export async function movePhoto({ id, v }, to) { await loadLearn(); learn[id] = (learn[id] || []).filter(x => x !== v); learn[to] = [v, ...(learn[to] || []).filter(x => x !== v)].slice(0, MAXL); await saveLearn(); }
+export const learnedCount = async () => { await loadLearn(); return Object.values(learn).reduce((n, a) => n + a.length, 0); };

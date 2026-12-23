@@ -14,7 +14,8 @@
   <meta name="apple-mobile-web-app-title" content="ספירת מלאי">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="css/app.css">
-  <script>try{var l=localStorage.getItem('stockcount-7f3a9c:lang');if(l){var h=document.documentElement;h.lang=l==='he'?'he':'en';h.dir=l==='he'?'rtl':'ltr';}}catch(e){}</script>
+  <script>try{var l=localStorage.getItem('stockcount-7f3a9c:lang');if(l){var h=document.documentElement;h.lang=l==='he'?'he':'en';h.dir=l==='he'?'rtl':'ltr';}}catch(e){}
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaInstall=e;dispatchEvent(new Event('sc-install'));});</script>
 </head>
 <body>
   <div id="app"><div class="boot"><div class="spinner"></div></div></div>

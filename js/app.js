@@ -2,6 +2,7 @@ import { S, init, setCfg, prefetchImages } from './store.js';
 import { t, applyDir, setLang } from './i18n.js';
 import { ic } from './icons.js';
 import { initPWA, applyUpdate } from './pwa.js';
+import { installApp } from './views/install.js';
 import { openModal, handlePop, navigate } from './modal.js';
 import { esc, toast } from './util.js';
 import { prepareVision } from './vision.js';
@@ -12,19 +13,19 @@ import * as editor from './views/editor.js';
 import * as settings from './views/settings.js';
 import * as skuTools from './views/skuTools.js';
 
-let cleanup = null, installEvt = null, backArmedAt = 0;
+let cleanup = null, backArmedAt = 0;
 const NAV = [['catalog', 'box', 'catalog'], ['counts', 'clipboard', 'counts'], ['orders', 'cart', 'orders'], ['files', 'folder', 'files'], ['settings', 'sliders', 'settings']];
 
 function shell() {
   const app = document.getElementById('app');
   app.innerHTML = `<header class="top"><a class="brand" href="#/catalog" style="text-decoration:none;color:inherit"><span class="logo">${ic('box', 20)}</span><span class="bt"><b>${esc(t('brand'))}</b><small class="credit">${S.cfg.lang === 'he' ? 'פותח על ידי דוד אורן' : 'Developed by David Oren'}</small></span></a><span class="grow"></span>
     <a class="btn" href="#/sku" id="skuBtn">${ic('table', 16)} <span>${S.cfg.lang === 'he' ? 'מקטי"ם' : 'SKUs'}</span></a>
-    <button class="btn" id="instBtn" ${installEvt ? '' : 'hidden'}>${ic('download', 16)} <span>${esc(t('install'))}</span></button>
+    <button class="btn" id="instBtn" ${window.__pwaInstall ? '' : 'hidden'}>${ic('download', 16)} <span>${esc(t('install'))}</span></button>
     <div class="seg" role="group" aria-label="language">${[['he', 'עב', 'עברית'], ['en', 'EN', 'English'], ['tr', 'ABC', 'Hebrew in Latin letters']].map(([k, l, ti]) => `<button data-l="${k}" title="${ti}" class="${S.cfg.lang === k ? 'on' : ''}">${l}</button>`).join('')}</div></header>
     <main id="view"></main>
     <nav class="nav">${NAV.map(([k, i, l]) => `<a href="#/${k}" data-n="${k}">${ic(i, 22)}<span>${esc(t(l))}</span></a>`).join('')}</nav>`;
   app.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-l]'); if (b && b.dataset.l !== S.cfg.lang) setLang(b.dataset.l); };
-  document.getElementById('instBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = window.__pwaInstall = null; document.getElementById('instBtn').hidden = true; };
+  document.getElementById('instBtn').onclick = installApp;
 }
 function route() {
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
@@ -78,8 +79,8 @@ async function boot() {
   for (const ev of ['dragover', 'drop']) window.addEventListener(ev, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
   window.addEventListener('hashchange', route);
   window.addEventListener('sc-rerender', () => { shell(); route(); });
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = window.__pwaInstall = e; const b = document.getElementById('instBtn'); if (b) b.hidden = false; });
-  window.addEventListener('appinstalled', () => { installEvt = window.__pwaInstall = null; toast(t('installed')); const b = document.getElementById('instBtn'); if (b) b.hidden = true; });
+  window.addEventListener('sc-install', () => { const b = document.getElementById('instBtn'); if (b) b.hidden = !window.__pwaInstall; });   // sent by index.html when the browser allows installing
+  window.addEventListener('appinstalled', () => { window.__pwaInstall = null; toast(t('installed')); window.dispatchEvent(new Event('sc-install')); });
   initPWA(showUpdate);
   openShared();   // a file shared into the app from WhatsApp / email / My Files
   setTimeout(() => prefetchImages().catch(() => {}).finally(prepareVision), 4000);   // item photos first, then the photo-recognition engine

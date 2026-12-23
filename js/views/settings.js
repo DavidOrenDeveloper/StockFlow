@@ -9,6 +9,8 @@ import { importFiles, folderManager } from './docs.js';
 import { exportDialog } from './exportDialog.js';
 import { sendDialog } from './sendDialog.js';
 import { suggestEn, suggestTr } from '../lexicon.js';
+import { learnedManager } from './learned.js';
+import { installApp } from './install.js';
 import * as vision from '../vision.js';
 
 const sw = (k, label, on, hint = '') => `<label class="switch"><input type="checkbox" data-sw="${k}" ${on ? 'checked' : ''}><i></i><span>${esc(label)}${hint ? `<small>${esc(hint)}</small>` : ''}</span></label>`;
@@ -75,8 +77,8 @@ export function render(root, { rerender }) {
     <section class="card sec"><h2>${ic('download', 20)} ${esc(t('data'))} <button class="qmark" id="helpBtn" type="button" aria-label="${esc(LL('עזרה', 'Help'))}">?</button></h2>
       <div id="helpBox" hidden><p class="hint">${esc(LL('לחיצה על כפתור פותחת הסבר מפורט, ולחיצה נוספת סוגרת.', 'Tap a button to open its detailed explanation, tap again to close.'))}</p>${helpItems().map(([k, label, txt]) => `<button class="btn hbtn" type="button" data-h="${k}"><span>${esc(label)}</span><span>▾</span></button><div class="hbody" hidden>${esc(txt)}</div>`).join('')}</div>
       <p class="hint">${esc(t('last_backup'))}: <b>${c.lastBackup ? esc(fmtDateTime(c.lastBackup, c.lang)) : esc(t('never'))}</b></p>
-      <div class="btnrow g2"><button class="btn" id="bkMenu" type="button">${ic('download', 18)} ${esc(LL('גיבוי מלא', 'Full backup'))} ▾</button><button class="btn" id="rs" type="button">${ic('upload', 18)} ${esc(t('restore'))}</button></div>
-      <div class="btnrow g2" id="bkSub" hidden style="margin-top:8px"><button class="btn" id="bk" type="button">${ic('download', 16)} ${esc(LL('הורדה', 'Download'))}</button><button class="btn" id="bks" type="button">${ic('share', 16)} ${esc(LL('שליחה', 'Send'))}</button></div>
+      <div class="btnrow g2"><button class="btn" id="bkMenu" type="button" aria-expanded="false" aria-controls="bkSub">${ic('download', 18)} ${esc(LL('גיבוי מלא', 'Full backup'))} <span data-arr>▾</span></button><button class="btn" id="rs" type="button">${ic('upload', 18)} ${esc(t('restore'))}</button></div>
+      <div class="subbox" id="bkSub" hidden><p class="hint">${esc(LL('גיבוי מלא: מה לעשות עם הקובץ?', 'Full backup: what to do with the file?'))}</p><div class="btnrow g2"><button class="btn" id="bk" type="button">${ic('download', 16)} ${esc(LL('הורדה', 'Download'))}</button><button class="btn" id="bks" type="button">${ic('share', 16)} ${esc(LL('שליחה', 'Send'))}</button></div></div>
       <input type="file" id="rsf" accept=".json,application/json,.txt,text/plain" hidden><input type="file" id="impf" accept=".json,application/json,.txt,text/plain" multiple hidden>
       <div class="btnrow g2" style="margin-top:10px"><button class="btn" id="catSend">${esc(LL('שלח קטלוג (קובץ)', 'Send catalog (file)'))}</button><button class="btn" id="catGet">${esc(LL('קבל קטלוג מקובץ', 'Load catalog from file'))}</button><button class="btn danger span2" id="catReset">${esc(LL('שחזור קטלוג לברירת מחדל', 'Restore default catalog'))}</button></div>
       <p class="hint">${esc(LL('הקטלוג הוא כל הפריטים כולל התמונות שלהם. ספירות והזמנות לא נשלחות ולא נמחקות.', 'The catalog is all items including their photos. Counts and orders are never sent or deleted.'))}</p>
@@ -95,10 +97,10 @@ export function render(root, { rerender }) {
     const box = root.querySelector('#visBox'); if (!box) return;
     if (!vision.enabled()) { box.innerHTML = vision.supported() ? '' : `<p class="hint">${esc(LL('הדפדפן במכשיר הזה ישן מדי לחיפוש לפי צילום.', 'This browser is too old for photo search.'))}</p>`; return; }
     const ok = await vision.engineReady(), n = await vision.learnedCount(); if (!box.isConnected) return;
-    box.innerHTML = `<p class="hint">${esc(ok ? LL('מנוע הזיהוי מותקן ומוכן לעבודה בלי אינטרנט.', 'The recognition engine is installed and ready offline.') : LL('מנוע הזיהוי (כ-8MB) עדיין לא הותקן. הוא יורד לבד ברקע כשיש אינטרנט.', 'The recognition engine (about 8MB) is not installed yet. It downloads by itself when online.'))}</p><div class="btnrow wrap">${ok ? '' : `<button class="btn" type="button" data-vdl>${ic('download', 16)} ${esc(LL('הורד עכשיו', 'Download now'))}</button>`}${n ? `<button class="btn" type="button" data-vforget>${ic('trash', 16)} ${esc(LL(`מחק צילומים שנלמדו (${n})`, `Delete learned photos (${n})`))}</button>` : ''}</div>`;
-    const d = box.querySelector('[data-vdl]'), f = box.querySelector('[data-vforget]');
+    box.innerHTML = `<p class="hint">${esc(ok ? LL('מנוע הזיהוי מותקן ומוכן לעבודה בלי אינטרנט.', 'The recognition engine is installed and ready offline.') : LL('מנוע הזיהוי (כ-8MB) עדיין לא הותקן. הוא יורד לבד ברקע כשיש אינטרנט.', 'The recognition engine (about 8MB) is not installed yet. It downloads by itself when online.'))}</p><div class="btnrow wrap">${ok ? '' : `<button class="btn" type="button" data-vdl>${ic('download', 16)} ${esc(LL('הורד עכשיו', 'Download now'))}</button>`}${n ? `<button class="btn" type="button" data-vlist>${ic('image', 16)} ${esc(LL(`הצג צילומים שנלמדו (${n})`, `Show learned photos (${n})`))}</button>` : ''}</div>`;
+    const d = box.querySelector('[data-vdl]'), f = box.querySelector('[data-vlist]');
     if (d) d.onclick = async () => { d.disabled = true; d.textContent = LL('מוריד…', 'Downloading…'); try { await vision.downloadEngine(); } catch (e) { toast(LL('ההורדה נכשלה. בדוק את החיבור לאינטרנט.', 'Download failed. Check the connection.')); } visBox(); };
-    if (f) f.onclick = async () => { if (await confirmDlg(LL('למחוק את כל הצילומים שקושרו לפריטים? התמונות בקטלוג לא נמחקות.', 'Delete all photos linked to items? Catalog photos are not deleted.'), { danger: true, ok: t('delete') })) { await vision.forgetAll(); visBox(); } };
+    if (f) f.onclick = () => learnedManager(visBox);
   }
   visBox();
   root.querySelector('[data-sel="theme"]').onchange = async e => { await setCfg({ theme: e.target.value }); document.documentElement.dataset.theme = e.target.value; };
@@ -108,8 +110,8 @@ export function render(root, { rerender }) {
   const fl = $('#fld'); if (fl) fl.onclick = () => folderManager();
   const stamped = async () => { const b = await backupAll(); return new Blob([JSON.stringify(b)], { type: 'application/json' }); };
   $('#helpBtn').onclick = () => { const b = $('#helpBox'); b.hidden = !b.hidden; };
-  $('#helpBox').onclick = e => { const h = e.target.closest('[data-h]'); if (!h) return; const body = h.nextElementSibling; body.hidden = !body.hidden; h.lastElementChild.textContent = body.hidden ? '▾' : '▴'; };
-  $('#bkMenu').onclick = () => { $('#bkSub').hidden = !$('#bkSub').hidden; };
+  $('#helpBox').onclick = e => { const h = e.target.closest('[data-h]'); if (!h) return; const body = h.nextElementSibling; body.hidden = !body.hidden; h.classList.toggle('on', !body.hidden); h.lastElementChild.textContent = body.hidden ? '▾' : '▴'; };
+  $('#bkMenu').onclick = e => { const b = e.currentTarget, s = $('#bkSub'); s.hidden = !s.hidden; b.classList.toggle('on', !s.hidden); b.setAttribute('aria-expanded', !s.hidden); b.querySelector('[data-arr]').textContent = s.hidden ? '▾' : '▴'; };
   $('#updHelp').onclick = updatesHelp;
   $('#bk').onclick = async () => { download(await stamped(), `backup_${stamp()}.json`); await log('backup', 'download'); toast(t('downloaded')); rerender(); };
   $('#updSend').onclick = async () => {
@@ -150,14 +152,7 @@ export function render(root, { rerender }) {
     msg.textContent = r.status === 'ready' ? t('update_ready') : r.status === 'latest' ? t('up_to_date') : r.status === 'offline' ? t('offline') : t('error');
     if (r.status === 'ready' && await confirmDlg(t('update_now_q'), { ok: t('update_now') })) applyUpdate();
   };
-  $('#instApp').onclick = async () => {
-    const he = S.cfg.lang === 'he';
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return toast(he ? 'האפליקציה כבר מותקנת במכשיר הזה' : 'The app is already installed on this device');
-    const ev = window.__pwaInstall; if (ev) { ev.prompt(); await ev.userChoice.catch(() => {}); window.__pwaInstall = null; return; }
-    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    alertDlg(ios ? (he ? 'באייפון: פתח את הקישור ב-Safari, לחץ על כפתור השיתוף (ריבוע עם חץ) ובחר "הוסף למסך הבית".' : 'iPhone: open the link in Safari, tap the Share button (square with an arrow) and choose "Add to Home Screen".')
-      : (he ? 'באנדרואיד: בתפריט הדפדפן (שלוש הנקודות ⋮) בחר "התקנת אפליקציה" או "הוסף למסך הבית". אם האפשרות לא מופיעה, פתח את הקישור ב-Chrome.' : 'Android: in the browser menu (⋮) choose "Install app" or "Add to Home screen". If it is missing, open the link in Chrome.'));
-  };
+  $('#instApp').onclick = installApp;
   $('#rc').onclick = async () => { if (await confirmDlg(t('reset_cache_q'), { ok: t('ok') })) { await resetAppCache(); location.reload(); } };
 }
 // ---- generic editable list (categories / units / sites): three names each ----
