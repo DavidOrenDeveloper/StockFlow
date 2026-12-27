@@ -1,7 +1,7 @@
 import { S, nm, saveItem, deleteItem, setImage, removeImage, imgOf } from '../store.js';
 import { blobToDataURL, dataURLToBlob } from '../util.js';
 import { openModal, confirmDlg, zoomImg } from '../modal.js';
-import { t, msdW } from '../i18n.js';
+import { t, msdW, genTag } from '../i18n.js';
 import { esc, resizeImage, toast, dropImages, pasteImages } from '../util.js';
 import { ic, icCam, icGal } from '../icons.js';
 import { suggestEn, suggestTr, hasHebrew } from '../lexicon.js';
@@ -15,7 +15,7 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
   const m = openModal({
     title: local ? (S.cfg.lang === 'he' ? 'עריכת פריט (רק בספירה/הזמנה)' : 'Edit item (this document only)') : isNew ? t('add_item') : t('edit_item'), wide: true,
     content: `<div class="ie">
-      <div class="ie-img"><button class="imgbox" data-zoom type="button">${imgOf(d) ? `<img src="${imgOf(d)}">` : ic('image', 36)}</button>
+      <div class="ie-img"><button class="imgbox" data-zoom type="button">${imgOf(d) ? `<img src="${imgOf(d)}">` : ic('image', 36)}${genTag(imgOf(d), true)}</button>
         <div class="btnrow"><button class="btn sm" data-cam type="button">${icCam(18)} ${esc(S.cfg.lang === 'he' ? 'צלם' : 'Camera')}</button><button class="btn sm" data-pick type="button">${icGal(18)} ${esc(S.cfg.lang === 'he' ? 'גלריה' : 'Gallery')}</button><button class="btn sm danger-o" data-rmimg type="button">${ic('trash', 16)}</button></div>
         <small class="drophint">${esc(S.cfg.lang === 'he' ? 'אפשר גם לגרור תמונה לכאן או להדביק (Ctrl+V)' : 'You can also drag a photo here or paste it (Ctrl+V)')}</small>
         <input type="file" accept="image/*" hidden data-file><input type="file" accept="image/*" capture="environment" hidden data-file-cam></div>
@@ -44,7 +44,7 @@ export function editItem(item, { isNew = false, onDone, withMsd = false, local =
   he.oninput = () => { if (enAuto) en.value = hasHebrew(he.value) ? suggestEn(he.value) : he.value; if (trAuto) tr.value = hasHebrew(he.value) ? suggestTr(he.value) : he.value.toUpperCase(); };
   en.oninput = () => { enAuto = false; }; tr.oninput = () => { trAuto = false; };
   m.$$('[data-wand]').forEach(b => b.onclick = () => { const k = b.dataset.wand; F(k).value = k === 'en' ? suggestEn(he.value) : suggestTr(he.value); if (k === 'en') enAuto = false; else trAuto = false; });
-  const refreshImg = () => { const u = pendUrl || (removeImg ? '' : imgOf(d)); m.$('.imgbox').innerHTML = u ? `<img src="${u}">` : ic('image', 36); return u; };
+  const refreshImg = () => { const u = pendUrl || (removeImg ? '' : imgOf(d)); m.$('.imgbox').innerHTML = u ? `<img src="${u}">${genTag(u, true)}` : ic('image', 36); return u; };
   m.$('[data-pick]').onclick = () => m.$('[data-file]').click();
   m.$('[data-cam]').onclick = () => m.$('[data-file-cam]').click();
   const useFile = async f => { if (!f) return; try { pending = await resizeImage(f); if (pendUrl) URL.revokeObjectURL(pendUrl); pendUrl = URL.createObjectURL(pending); removeImg = false; refreshImg(); } catch { toast(t('error')); } };

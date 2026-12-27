@@ -1,4 +1,5 @@
 // SKU tools: (1) match catalog items to Shapir SKUs with user approval, (2) add / remove items from the Shapir catalog.
+import { genTag } from '../i18n.js';
 import { S, nm, imgOf, saveItem, newItem, deleteItem, setImage } from '../store.js';
 import { norm } from '../search.js';
 import { esc, toast, debounce } from '../util.js';
@@ -42,7 +43,7 @@ export function render(root) {
     const list = (showAll ? S.items : S.items.filter(i => !String(i.sku || '').trim() || touched.has(i.id))).filter(i => !skipped.has(i.id));
     const cards = list.slice(0, shown).map(it => {
       const has = String(it.sku || '').trim(), u = imgOf(it);
-      return `<div class="card" style="padding:10px;margin:8px 0" data-id="${it.id}"><div style="display:flex;gap:10px;align-items:center">${u ? `<img src="${u}" style="width:52px;height:52px;object-fit:contain">` : ''}
+      return `<div class="card" style="padding:10px;margin:8px 0" data-id="${it.id}"><div style="display:flex;gap:10px;align-items:center">${u ? `<span class="thumb"><img src="${u}" alt="">${genTag(u)}</span>` : ''}
         <div style="flex:1"><b>${esc(nm(it))}</b><br><small>${has ? `${esc(L('מק"ט', 'SKU'))}: <b dir="ltr">${esc(has)}</b>` : esc(L('ללא מק"ט', 'No SKU'))}</small></div></div>
         ${has ? '' : cand(it).map(x => btn(it.id, x.c, x.s)).join('') || `<small>${esc(L('לא נמצאה התאמה אוטומטית', 'No automatic match'))}</small>`}
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><input class="srch" placeholder="${esc(L('חפש בקטלוג שפיר…', 'Search Shapir…'))}" style="flex:1 1 140px;min-width:0"><input class="man" placeholder="${esc(L('מק"ט ידני', 'Manual SKU'))}" dir="ltr" style="width:34%"><button class="btn sm" data-man="${it.id}" title="${esc(L('אשר מק"ט ידני', 'Apply manual SKU'))}">${ic('check', 14)}</button><button class="btn sm" data-edit="${it.id}" title="${esc(L('עריכת הפריט', 'Edit item'))}">${ic('edit', 14)}</button></div>

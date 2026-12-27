@@ -1,6 +1,6 @@
 // Settings > photo search: the photos that were linked to items ("this is the item in the photo"): view, mark, delete, link to another item.
 import { S, nm, imgOf, runSearch } from '../store.js';
-import { t } from '../i18n.js';
+import { t, genTag } from '../i18n.js';
 import { esc, fmtDate, toast, debounce } from '../util.js';
 import { ic } from '../icons.js';
 import { openModal, confirmDlg, zoomImg } from '../modal.js';
@@ -14,7 +14,7 @@ const pickItem = title => new Promise(res => {
   const inp = m.$('input'), box = m.$('.exl');
   const draw = () => {
     const r = inp.value.trim() ? runSearch(inp.value) : null, its = r ? [...r.exact, ...r.approx].slice(0, 30).map(x => x.it) : [];
-    box.innerHTML = its.map(it => `<button class="exr" type="button" data-id="${esc(it.id)}"><span class="thumb">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : ic('image', 22)}</span><span class="ext"><b>${esc(nm(it))}</b><small>${esc(it.sku || '')}</small></span></button>`).join('')
+    box.innerHTML = its.map(it => `<button class="exr" type="button" data-id="${esc(it.id)}"><span class="thumb">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : ic('image', 22)}${genTag(imgOf(it))}</span><span class="ext"><b>${esc(nm(it))}</b><small>${esc(it.sku || '')}</small></span></button>`).join('')
       || `<p class="hint">${esc(r ? LL('לא נמצאו פריטים', 'No items found') : LL('כתוב שם או מק"ט ובחר את הפריט הנכון.', 'Type a name or SKU and choose the right item.'))}</p>`;
   };
   inp.oninput = debounce(draw, 150); draw(); setTimeout(() => inp.focus(), 50);

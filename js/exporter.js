@@ -2,7 +2,7 @@
 import { S, nm, catOf, unitOf, siteOf, docItems, docEnvelope, backupAll, imgOf } from './store.js';
 import { t, dir } from './i18n.js';
 import { buildXlsx } from './xlsx.js';
-import { esc, fmtDate, fmtDateTime, safeName, download, stamp, fmtQty, toast } from './util.js';
+import { esc, fmtDate, fmtDateTime, safeName, download, stamp, fmtQty, toast, isGenImg } from './util.js';
 
 /** any image address (blob: / same-origin file) -> self-contained data: URL, so printing and sharing never lose a picture */
 export async function toDataUrl(src) {
@@ -13,7 +13,7 @@ export async function toDataUrl(src) {
 export async function inlineImgs(lines) {
   const cache = new Map();
   await Promise.all([...new Set(lines.map(l => l.img).filter(Boolean))].map(async u => { try { cache.set(u, await toDataUrl(u)); } catch (e) { cache.set(u, ''); } }));
-  return lines.map(l => ({ ...l, img: cache.get(l.img) || '' }));
+  return lines.map(l => ({ ...l, gen: isGenImg(l.img), img: cache.get(l.img) || '' }));
 }
 const L3 = (it, snap, k) => it ? (k === 'he' ? it.he : k === 'en' ? it.en : it.tr || nm(it, 'tr')) : (snap ? (k === 'he' ? snap.he : k === 'en' ? snap.en : snap.tr) : '');
 const unitName = (it, snap) => it ? nm(unitOf(it.unit), 'he') : (snap?.unit || '');
@@ -76,7 +76,7 @@ export function printHtml(title, metaPairs, head, body, { rtl = dir() === 'rtl',
   h1{font-size:19px;margin:0 0 4px;color:#1f3a5f}.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 12px;font-size:11.5px}.meta b{color:#52607a;font-weight:600}
   table{width:100%;border-collapse:collapse}th{background:#1f5fbf;color:#fff;padding:6px 6px;font-weight:600;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   td{border:1px solid #c9d3e0;padding:4px 6px;vertical-align:middle}tr{page-break-inside:avoid}thead{display:table-header-group}tr:nth-child(even) td{background:#f5f8fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  td{overflow-wrap:anywhere}td.c{text-align:center}td.q{text-align:center;font-weight:700;font-size:13px}td img{height:34px;width:34px;object-fit:contain;display:block;margin:auto}.foot{margin-top:10px;font-size:10px;color:#6b7893}
+  td{overflow-wrap:anywhere}td.c{text-align:center}td.q{text-align:center;font-weight:700;font-size:13px}td img{height:34px;width:34px;object-fit:contain;display:block;margin:auto}small.gen{display:block;text-align:center;font-size:8px;color:#8a5a00}.foot{margin-top:10px;font-size:10px;color:#6b7893}
   </style></head><body><h1>${esc(title)}</h1><div class="meta">${metaPairs.map(m => `<span><b>${esc(m[0])}:</b> ${esc(m[1])}</span>`).join('')}</div>
   <table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table><div class="foot">${esc(t('generated'))} ${esc(fmtDateTime(new Date().toISOString(), 'en'))}</div></body></html>`;
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;inset-inline-end:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -90,17 +90,18 @@ export function printHtml(title, metaPairs, head, body, { rtl = dir() === 'rtl',
       w.focus(); w.print(); setTimeout(() => { f.remove(); document.title = oldTitle; }, 60000); });
   };
 }
+const genNote = l => l.gen ? `<small class="gen">${esc(t('gen'))}</small>` : '';
 export async function docPdf(d, o = {}) {
   let lines = docLines(d, o); const cols = docColumns(d, o, lines);
   if (o.img) lines = await inlineImgs(lines);
   const head = ['#', ...(o.img ? [t('image')] : []), ...cols.map(c => c.h)];
-  const body = lines.map((l, i) => `<tr><td class="c">${i + 1}</td>${o.img ? `<td>${l.img ? `<img src="${l.img}">` : ''}</td>` : ''}${cols.map((c, ci) => { const v = c.f(l); return `<td class="${c.s === 6 ? 'q' : c.s === 3 ? 'c' : ''}">${esc(typeof v === 'number' ? fmtQty(v) : v)}</td>`; }).join('')}</tr>`).join('');
+  const body = lines.map((l, i) => `<tr><td class="c">${i + 1}</td>${o.img ? `<td>${l.img ? `<img src="${l.img}">${genNote(l)}` : ''}</td>` : ''}${cols.map((c, ci) => { const v = c.f(l); return `<td class="${c.s === 6 ? 'q' : c.s === 3 ? 'c' : ''}">${esc(typeof v === 'number' ? fmtQty(v) : v)}</td>`; }).join('')}</tr>`).join('');
   printHtml(docTitle(d), docMeta(d), head, body, { fileName: o.fileName });
 }
 export async function catalogPdf(items, o = {}) {
   const urls = o.img ? await inlineImgs(items.map(i => ({ img: imgOf(i) }))) : [];
   const head = ['#', ...(o.img ? [t('image')] : []), t('sku'), t('name_he'), t('name_en'), t('name_tr'), t('category'), t('unit'), ...(o.qtyCol ? [t('qty_order')] : [])];
-  const body = items.map((i, n) => `<tr><td class="c">${n + 1}</td>${o.img ? `<td>${urls[n]?.img ? `<img src="${urls[n].img}">` : ''}</td>` : ''}<td>${esc(i.sku)}</td><td>${esc(i.he)}</td><td>${esc(i.en)}</td><td>${esc(i.tr)}</td><td>${esc(nm(catOf(i.cat), 'he'))}</td><td class="c">${esc(nm(unitOf(i.unit), 'he'))}</td>${o.qtyCol ? '<td class="q"></td>' : ''}</tr>`).join('');
+  const body = items.map((i, n) => `<tr><td class="c">${n + 1}</td>${o.img ? `<td>${urls[n]?.img ? `<img src="${urls[n].img}">${genNote(urls[n])}` : ''}</td>` : ''}<td>${esc(i.sku)}</td><td>${esc(i.he)}</td><td>${esc(i.en)}</td><td>${esc(i.tr)}</td><td>${esc(nm(catOf(i.cat), 'he'))}</td><td class="c">${esc(nm(unitOf(i.unit), 'he'))}</td>${o.qtyCol ? '<td class="q"></td>' : ''}</tr>`).join('');
   printHtml(t('catalog'), [[t('items'), String(items.length)]], head, body, { fileName: o.fileName });
 }
 // ---------- JSON / clipboard ----------

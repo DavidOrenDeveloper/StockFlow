@@ -3,7 +3,7 @@
 import { S, nm, siteOf } from './store.js';
 import { t, dir } from './i18n.js';
 import { docLines, docTitle, toDataUrl } from './exporter.js';
-import { fmtQty, fmtDate, safeName, download, shareOrDownload } from './util.js';
+import { fmtQty, fmtDate, safeName, download, shareOrDownload, isGenImg } from './util.js';
 
 const W = 1000, ROW = 104, HEAD = 190, PER = 13;
 const loadImg = async src => { if (!src) return null; try { const u = await toDataUrl(src); return await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; }); } catch (e) { return null; } };
@@ -36,7 +36,7 @@ export async function docImages(d, o = {}) {
       const y = HEAD + i * ROW; g.fillStyle = i % 2 ? '#f5f8fc' : '#fff'; g.fillRect(0, y, W, ROW);
       g.strokeStyle = '#dde4ef'; g.beginPath(); g.moveTo(0, y + ROW); g.lineTo(W, y + ROW); g.stroke();
       const im = imgs[p * PER + i];
-      if (im) { const s = Math.min(84 / im.width, 84 / im.height); g.drawImage(im, X(34, 84) + (84 - im.width * s) / 2, y + 10 + (84 - im.height * s) / 2, im.width * s, im.height * s); }
+      if (im) { const s = Math.min(84 / im.width, 84 / im.height); g.drawImage(im, X(34, 84) + (84 - im.width * s) / 2, y + 10 + (84 - im.height * s) / 2, im.width * s, im.height * s); if (isGenImg(l.img)) { g.fillStyle = '#fff3d6'; g.fillRect(X(30, 92), y + 78, 92, 22); g.fillStyle = '#7a4b00'; g.font = 'bold 17px Arial'; g.textAlign = 'center'; g.fillText(t('gen'), X(30, 92) + 46, y + 90); } }
       g.textAlign = rtl ? 'right' : 'left'; g.fillStyle = '#16202e'; g.font = 'bold 30px Arial';
       const tx = rtl ? X(140, 470) + 470 : X(140, 470);
       { const nmx = nm({ he: l.he, en: l.en, tr: l.tr }); const z = fitFont(g, nmx, 460, [30, 26, 22], 'Arial'); g.fillText(z ? nmx : fit(g, nmx, 460), tx, y + 38); }

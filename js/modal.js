@@ -1,5 +1,5 @@
 import { esc } from './util.js';
-import { t } from './i18n.js';
+import { t, genTag } from './i18n.js';
 import { ic } from './icons.js';
 const root = () => document.getElementById('modalRoot');
 // Back-button support: each open dialog owns one history entry. Android Back (popstate) closes the top dialog; closing a dialog by code pops its entry.
@@ -47,7 +47,7 @@ export const promptDlg = (title, value = '', label = '') => new Promise(res => {
 /** zoomable image viewer: double-tap/click toggles zoom, wheel zooms, buttons +/-, pan by scrolling */
 export function zoomImg(src, caption = '') {
   if (!src) return;
-  const m = openModal({ title: caption, cls: 'zoom', wide: true, content: `<div class="zoomwrap"><img src="${src}" alt=""></div><div class="zoombar"><button class="btn" data-z="-">${ic('minus')}</button><span data-pct>100%</span><button class="btn" data-z="+">${ic('plus')}</button></div>` });
+  const m = openModal({ title: caption, cls: 'zoom', wide: true, content: `<div class="zoomwrap"><img src="${src}" alt=""></div>${genTag(src, true)}<div class="zoombar"><button class="btn" data-z="-">${ic('minus')}</button><span data-pct>100%</span><button class="btn" data-z="+">${ic('plus')}</button></div>` });
   const wrap = m.$('.zoomwrap'), img = m.$('img'), pct = m.$('[data-pct]'); let z = 1;
   const set = (v, ax = .5, ay = .5) => { const ow = img.offsetWidth; const cx = (wrap.scrollLeft + wrap.clientWidth * ax) / (ow || 1); const cy = (wrap.scrollTop + wrap.clientHeight * ay) / (img.offsetHeight || 1); z = Math.max(1, Math.min(6, v)); img.style.width = (z * 100) + '%'; img.style.maxWidth = z > 1 ? 'none' : '100%'; pct.textContent = Math.round(z * 100) + '%'; wrap.scrollLeft = cx * img.offsetWidth - wrap.clientWidth * ax; wrap.scrollTop = cy * img.offsetHeight - wrap.clientHeight * ay; };
   m.$$('[data-z]').forEach(b => b.onclick = () => set(z + (b.dataset.z === '+' ? .5 : -.5)));

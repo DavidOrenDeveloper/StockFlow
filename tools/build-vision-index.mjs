@@ -7,7 +7,7 @@ const b = await chromium.launch(), p = await b.newPage(); await p.goto(url); awa
 const { keys, bin } = await p.evaluate(async () => {
   const { S } = await import('./js/store.js'), db = await import('./js/db.js'), v = await import('./js/vision.js');
   const own = new Map((await db.getAll('images')).map(r => [r.id, r.blob])), todo = new Map();
-  for (const it of S.items) { if (it.imgId && own.has(it.imgId)) todo.set(`${it.imgId}:${own.get(it.imgId).size}`, own.get(it.imgId)); else if (it.imgUrl) todo.set(it.imgUrl, null); }
+  for (const it of S.items) { if (it.imgId && own.has(it.imgId)) todo.set(`${it.imgId}:${own.get(it.imgId).size}`, own.get(it.imgId)); else if (it.imgUrl && !it.imgUrl.includes('/g_')) todo.set(it.imgUrl, null); }
   const keys = [], out = [];
   for (const [k, blob] of todo) { out.push(...await v.embedCatalogPhoto(blob || await (await fetch(k)).blob())); keys.push(k); }
   return { keys, bin: out };

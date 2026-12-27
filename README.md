@@ -13,3 +13,6 @@ Users see an "Update now" button; their data is never touched.
 
 **Unique identity:** everything derives from `stockcount-7f3a9c` (manifest `id`, cache names, IndexedDB name, localStorage prefix).
 Other apps on the same github.io domain must keep their own scope (their folder) and ideally their own manifest `id`.
+
+
+תמונות להמחשה (`data/img/g_*`): חלק מהאיורים מבוססים על Fluent Emoji (Microsoft, MIT License, © Microsoft Corporation) ועל Material Design Icons (Pictogrammers, Apache 2.0).

@@ -2,6 +2,7 @@
 // Only item data (names, categories, units) is transliterated; menus & buttons are always real English in 'tr'.
 import { S, setCfg } from './store.js';
 import { LS_PREFIX } from './config.js';
+import { isGenImg } from './util.js';
 const HE = {
   add: 'הוסף', add_item: 'הוספת פריט', all: 'הכל', all_cats: 'כל הקטגוריות', all_counted: 'כל הפריטים נספרו ✓', app: 'האפליקציה', back: 'חזרה', backup_full: 'גיבוי מלא (קובץ)', backup_hint: 'הגיבוי כולל פריטים, תמונות, תרגומים, מילים נרדפות, הגדרות, ספירות, הזמנות והיסטוריה. עדכון גרסה לעולם לא מוחק נתונים.',
   backup_share: 'שלח גיבוי', bad_file: 'הקובץ לא תקין או לא שייך לאפליקציה', cancel: 'ביטול', catalog: 'קטלוג', categories: 'קטגוריות', category: 'קטגוריה',
@@ -11,7 +12,7 @@ const HE = {
   display: 'שפה ותצוגה', downloaded: 'הקובץ הורד', draft_saved: 'הטיוטה נשמרה', dup_sku: 'המק״ט כבר קיים בפריט "{n}". לשמור בכל זאת?', duplicate: 'שכפל', edit: 'עריכה', edit_item: 'עריכת פריט', 
   empty_catalog: 'אין פריטים להצגה', error: 'שגיאה', exact_matches: 'התאמות מדויקות', export: 'ייצוא', export_catalog: 'ייצוא הקטלוג', files: 'קבצים', filter_ph: 'סינון לפי עובד / הערה…',
   finish_count: 'סיום ספירה', folder: 'תיקייה', folder_name: 'שם התיקייה', folders: 'תיקיות', folders_hint: 'תיקיות מאפשרות למיין הזמנות, ספירות וקבצים של עובדים. אפשר להוסיף, לשנות שם ולמחוק בחופשיות.',
-  generated: 'הופק', group_by: 'קיבוץ לפי', g_folder: 'תיקייה', g_worker: 'עובד', g_site: 'אתר / מחסן', g_status: 'סטטוס', g_month: 'חודש', g_none: 'ללא קיבוץ', history: 'היסטוריה', image: 'תמונה',
+  gen: 'להמחשה', gen_full: 'תמונה להמחשה בלבד', generated: 'הופק', group_by: 'קיבוץ לפי', g_folder: 'תיקייה', g_worker: 'עובד', g_site: 'אתר / מחסן', g_status: 'סטטוס', g_month: 'חודש', g_none: 'ללא קיבוץ', history: 'היסטוריה', image: 'תמונה',
   import_conflict: 'המסמך כבר קיים', import_conflict_msg: 'מסמך של {w} מתאריך {d} כבר קיים באפליקציה. מה לעשות?', import_files: 'ייבוא קבצים', imported: 'יובא', imported_n: 'יובאו {n} מסמכים', in_stock: 'במלאי', items: 'פריטים',
   keep_both: 'שמור את שניהם', lang_hint: 'עברית – הכל בעברית. English – תרגום אמיתי. ABC – התפריטים באנגלית ושמות הפריטים בעברית באותיות לטיניות (למשל SHEKA).', last_backup: 'גיבוי אחרון', list_hint: 'שלושה שמות לכל רשומה: עברית, אנגלית, ואותיות לטיניות. הכל ניתן לעריכה.',
   lists: 'רשימות', manage_synonyms: 'ניהול מילים נרדפות', mark_submitted: 'סמן כהוגשה', me: 'העובד', move_folder: 'העבר לתיקייה', n_items: '{n} פריטים', n_lines: '{n} שורות', n_selected: '{n} נבחרו',
@@ -39,7 +40,7 @@ const EN = {
   display: 'Language & display', downloaded: 'File downloaded', draft_saved: 'Draft saved', dup_sku: 'This SKU already exists on "{n}". Save anyway?', duplicate: 'Duplicate', edit: 'Edit', edit_item: 'Edit item', 
   empty_catalog: 'No items to show', error: 'Error', exact_matches: 'Exact matches', export: 'Export', export_catalog: 'Export catalog', files: 'Files', filter_ph: 'Filter by worker / note…',
   finish_count: 'Finish count', folder: 'Folder', folder_name: 'Folder name', folders: 'Folders', folders_hint: 'Folders help you sort orders, counts and files from workers. Add, rename and delete them freely.',
-  generated: 'Generated', group_by: 'Group by', g_folder: 'Folder', g_worker: 'Worker', g_site: 'Site / warehouse', g_status: 'Status', g_month: 'Month', g_none: 'No grouping', history: 'History', image: 'Image',
+  gen: 'Example', gen_full: 'Example picture only', generated: 'Generated', group_by: 'Group by', g_folder: 'Folder', g_worker: 'Worker', g_site: 'Site / warehouse', g_status: 'Status', g_month: 'Month', g_none: 'No grouping', history: 'History', image: 'Image',
   import_conflict: 'Document already exists', import_conflict_msg: 'A document by {w} from {d} already exists in the app. What now?', import_files: 'Import files', imported: 'Imported', imported_n: '{n} documents imported', in_stock: 'In stock', items: 'Items',
   keep_both: 'Keep both', lang_hint: 'Hebrew – everything in Hebrew. English – real translation. ABC – menus in English and item names in Hebrew written with Latin letters (e.g. SHEKA).', last_backup: 'Last backup', list_hint: 'Three names per entry: Hebrew, English and Latin letters. All editable.',
   lists: 'Lists', manage_synonyms: 'Manage synonyms', mark_submitted: 'Mark as submitted', me: 'Worker', move_folder: 'Move to folder', n_items: '{n} items', n_lines: '{n} lines', n_selected: '{n} selected',
@@ -69,5 +70,6 @@ export function t(k, v) {
   if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll('{' + a + '}', b);
   return s;
 }
+export const genTag = (u, full) => isGenImg(u) ? `<em class="gen${full ? ' full' : ''}">${t(full ? 'gen_full' : 'gen')}</em>` : '';   // label on a generic picture
 export function applyDir() { const h = document.documentElement; h.lang = ui(); h.dir = dir(); h.dataset.mode = S.cfg.lang; h.dataset.theme = S.cfg.theme || 'auto'; document.title = t('brand'); try { localStorage.setItem(LS_PREFIX + 'lang', S.cfg.lang); } catch (e) { /* storage may be blocked */ } }
 export async function setLang(l) { await setCfg({ lang: l }); applyDir(); window.dispatchEvent(new Event('sc-rerender')); }

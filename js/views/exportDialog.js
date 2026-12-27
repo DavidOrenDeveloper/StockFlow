@@ -1,6 +1,6 @@
 import { openModal, promptDlg } from '../modal.js';
 import { t } from '../i18n.js';
-import { esc, download, toast, shareOrDownload } from '../util.js';
+import { esc, download, toast, shareOrDownload, isGenImg } from '../util.js';
 import { ic } from '../icons.js';
 import { confirmDlg } from '../modal.js';
 import { docTitle, docLines, docXlsx, docXlsxName, docPdf, docJsonBlob, docJsonName, skuClipboardText, catalogXlsx, catalogPdf } from '../exporter.js';
@@ -34,7 +34,7 @@ export function exportDialog({ kind, doc, items, name = 'catalog' }) {
     const he = S.cfg.lang === 'he';
     const rows = isDoc ? docLines(doc, o).map(l => ({ img: l.img, name: nm({ he: l.he, en: l.en, tr: l.tr }), sku: l.sku, unit: l.unit, qty: l.qty })) : items.map(i => ({ img: i.imgId ? S.img.get(i.imgId) : '', name: nm(i), sku: i.sku, unit: nm(unitOf(i.unit)), qty: null }));
     const miss = rows.filter(r => !r.sku).length;
-    const body = rows.map((r, n) => `<tr style="border-top:1px solid var(--line)"><td style="padding:4px">${r.img ? `<img src="${r.img}" style="width:36px;height:36px;object-fit:contain">` : ''}</td><td style="padding:4px">${esc(r.name)}<br><small>${r.sku ? `${esc(t('sku'))}: <b dir="ltr">${esc(r.sku)}</b>` : `<span style="color:#c0392b">${he ? 'ללא מק"ט' : 'No SKU'}</span>`}</small></td><td style="padding:4px;text-align:center;white-space:nowrap"><b>${r.qty == null ? '—' : esc(String(r.qty))}</b><br><small>${esc(r.unit || '')}</small></td></tr>`).join('');
+    const body = rows.map((r, n) => `<tr style="border-top:1px solid var(--line)"><td style="padding:4px">${r.img ? `<img src="${r.img}" style="width:36px;height:36px;object-fit:contain">${isGenImg(r.img) ? `<br><small>${esc(t('gen'))}</small>` : ''}` : ''}</td><td style="padding:4px">${esc(r.name)}<br><small>${r.sku ? `${esc(t('sku'))}: <b dir="ltr">${esc(r.sku)}</b>` : `<span style="color:#c0392b">${he ? 'ללא מק"ט' : 'No SKU'}</span>`}</small></td><td style="padding:4px;text-align:center;white-space:nowrap"><b>${r.qty == null ? '—' : esc(String(r.qty))}</b><br><small>${esc(r.unit || '')}</small></td></tr>`).join('');
     openModal({ title: he ? 'תצוגה מקדימה' : 'Preview', content: `<p class="hint">${rows.length} ${he ? 'שורות' : 'lines'}${miss ? ` · <span style="color:#c0392b">${miss} ${he ? 'ללא מק"ט' : 'without SKU'}</span>` : ''}</p><div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">${body || `<tr><td>${he ? 'אין שורות לשליחה' : 'Nothing to send'}</td></tr>`}</table></div>` });
   };
   m.$$('[data-a]').forEach(b => b.onclick = async () => {

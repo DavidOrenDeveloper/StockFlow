@@ -1,7 +1,8 @@
 // Search by photo: compares a picture with the photos of all catalog items, fully on the device (no server).
 // The engine (vision/*, about 8MB) is downloaded once and kept offline. Vectors of the built-in photos ship ready in data/vindex.*; photos the user adds are computed on the device.
 import * as db from './db.js';
-import { S } from './store.js';
+import { S, imgOf } from './store.js';
+import { isGenImg } from './util.js';
 import { VIS_CACHE } from './config.js';
 const FILES = ['vision/ort.wasm.min.js', 'vision/runtime.bin', 'vision/model.bin'], SIZE = 224, ROT = 4;
 const MEAN = [.485, .456, .406], STD = [.229, .224, .225];
@@ -90,7 +91,7 @@ const loadLearn = async () => (learn = await db.kvGet('visLearn', {}));   // alw
 /** photo key -> items that show this photo. Own photos: id + file size, so a replaced photo is computed again */
 async function keyMap() {
   const size = new Map((await db.getAll('images')).map(r => [r.id, r.blob.size])), m = new Map();
-  for (const it of S.items) { const k = it.imgId && size.has(it.imgId) ? `${it.imgId}:${size.get(it.imgId)}` : it.imgUrl; if (k) m.has(k) ? m.get(k).push(it) : m.set(k, [it]); }
+  for (const it of S.items) { if (isGenImg(imgOf(it))) continue; const k = it.imgId && size.has(it.imgId) ? `${it.imgId}:${size.get(it.imgId)}` : it.imgUrl; if (k) m.has(k) ? m.get(k).push(it) : m.set(k, [it]); }
   return m;
 }
 async function missing(m) { await load(); return [...(m || await keyMap()).keys()].filter(k => !ix.has(k) && !user.has(k)); }

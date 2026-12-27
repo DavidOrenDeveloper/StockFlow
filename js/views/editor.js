@@ -1,8 +1,8 @@
 // Stock-count / order editor. Empty = not checked yet; 0 = checked, none. Auto-saves as draft after every change.
 import { S, nm, unitOf, imgOf, runSearch, saveDoc, siteOf, DOC_STATUS, lastCount, log, newItem, addSite, orderedCats, saveItem, setImage } from '../store.js';
-import { t, msdW } from '../i18n.js';
+import { t, msdW, genTag } from '../i18n.js';
 import { openModal as openModalU, confirmDlg as confirmDlgU } from '../modal.js';
-import { resizeImage as resizeImageU, blobToDataURL as blobToDataURLU } from '../util.js';
+import { resizeImage as resizeImageU, blobToDataURL as blobToDataURLU, isGenImg } from '../util.js';
 import { esc, debounce, num, fmtQty, fmtDateTime, toast, bidi, dropImages, pasteImages } from '../util.js';
 import { ic, icCam, icGal } from '../icons.js';
 import * as vision from '../vision.js';
@@ -96,7 +96,7 @@ export function render(root, { id }) {
     const v = doc.lines[it.id], u = imgFor(it), pc = prev?.lines[it.id];
     const note = doc.notes?.[it.id] || '';
     return `<div class="row ${v == null ? '' : v === 0 ? 'zero' : 'has'}" data-id="${it.id}">
-      <button class="thumb" data-zoom="${it.id}">${u ? `<img loading="lazy" src="${u}" alt="">` : ic('image', 24)}</button>
+      <button class="thumb" data-zoom="${it.id}">${u ? `<img loading="lazy" src="${u}" alt="">` : ic('image', 24)}${genTag(u)}</button>
       <div class="info"><div class="n1">${bidi(nm(it))} ${it.snapOnly ? `<small class="notcat">${he_ ? 'לא בקטלוג' : 'not in catalog'}</small>` : ''}<button class="rowed" data-edit type="button" aria-label="${he_ ? 'עריכת פריט' : 'Edit item'}" title="${it.snapOnly ? (he_ ? 'עריכה והוספה לקטלוג' : 'Edit and add to catalog') : ''}">${ic('edit', 14)}</button></div>${it.sku ? `<div class="sku${String(it.sku).length > 11 ? ' long' : ''}">${esc(t('sku'))}: <span class="mono">${esc(it.sku)}</span></div>` : ''}<div class="n2">${S.cfg.lang === 'he' ? 'יחידת מידה' : 'Unit'}: <b>${esc(nm(it.unitObj || unitOf(it.unit)))}</b>${!isCount && pc != null ? ` · ${esc(t('in_stock'))} ${fmtQty(pc)}` : ''}</div>
         ${pic?.vec && !it.snapOnly ? `<button class="btn sm lnkb teach" data-teach type="button">${ic('check', 12)} ${he_ ? 'זה הפריט שצילמתי' : 'This is the item'}</button> ` : ''}${hideBtn(it)} <button class="btn sm lnkb" data-note type="button">${note ? (he_ ? 'ערוך הערה' : 'Edit note') : (he_ ? '+ הערה' : '+ Note')}</button>${isCount && it.cat === 'c_etools' ? ` <button class="btn sm lnkb msdb" data-msd type="button">${msdW('pl')}${(doc.units?.[it.id] || []).length ? ` (${doc.units[it.id].length}) ${ic('edit', 12)}` : ''}</button>` : ''}${isCount && (doc.units?.[it.id] || []).length ? `<div class="uchips">${doc.units[it.id].map(u => `<button class="uchip${u.img ? '' : ' noimg'}" data-msd type="button" title="${he_ ? 'עריכה' : 'Edit'}">${u.img ? `<img src="${u.img}" alt="">` : ''}<span class="ul">${msdW()}</span><b dir="ltr">${esc(u.msd || '—')}</b></button>`).join('')}</div>` : ''}</div>
       <div class="qty"><button data-dec aria-label="-">${ic('minus', 18)}</button><input inputmode="decimal" autocomplete="off" value="${v == null ? '' : fmtQty(v)}" placeholder="${isCount ? '—' : '0'}" aria-label="${esc(nm(it))}"><button data-inc aria-label="+">${ic('plus', 18)}</button>${isCount ? `<button class="clr" data-clr style="visibility:${v != null ? 'visible' : 'hidden'}" title="${esc(t('uncount'))}">${ic('x', 14)}</button>` : ''}</div>${note ? noteRow(note) : ''}</div>`;
@@ -184,7 +184,7 @@ export function render(root, { id }) {
   async function teachItem(id) {
     const it = S.byId.get(id), cur = pic; if (!it || !cur?.vec) return;
     await vision.teach(id, cur.vec, cur.canvas);
-    if (!imgOf(it) && await confirmDlgU(he_ ? 'לפריט הזה אין תמונה. לשמור את הצילום גם כתמונת הפריט בקטלוג?' : 'This item has no photo. Save the picture as its catalog photo too?', { ok: he_ ? 'שמור תמונה' : 'Save photo' })) {
+    if ((!imgOf(it) || isGenImg(imgOf(it))) && await confirmDlgU(imgOf(it) ? (he_ ? 'לפריט הזה יש רק תמונה להמחשה. להחליף אותה בצילום?' : 'This item only has an example picture. Replace it with your photo?') : he_ ? 'לפריט הזה אין תמונה. לשמור את הצילום גם כתמונת הפריט בקטלוג?' : 'This item has no photo. Save the picture as its catalog photo too?', { ok: he_ ? 'שמור תמונה' : 'Save photo' })) {
       const o = structuredClone(it); await setImage(o, await resizeImageU(await new Promise(res => cur.canvas.toBlob(res, 'image/webp', .9)))); await saveItem(o);
     }
     pic = { ...cur, vec: null, taught: true, pending: 0, groups: [{ key: 'taught', score: 1, items: [S.byId.get(id)] }] }; q = ''; $('#q').value = ''; $('#qx').hidden = true; draw(); scrollTo(0, 0);

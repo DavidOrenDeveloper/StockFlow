@@ -194,3 +194,6 @@ label.logrow{display:flex;gap:10px;align-items:center;cursor:pointer}
 .subbox:before{content:"";position:absolute;top:-7px;inset-inline-start:calc(25% - 6px);width:12px;height:12px;background:var(--primary-soft);border:1px solid var(--primary);border-bottom:0;border-inline-end:0;transform:rotate(45deg)}
 html[dir=rtl] .subbox:before{transform:rotate(-45deg)}
 .lph .grow{min-width:0;overflow-wrap:anywhere}.lph small{display:block;color:var(--muted)}.lph .thumb:disabled{cursor:default}
+
+/* v1.9.0: label on generic pictures */
+.gen{position:absolute;inset-inline:0;bottom:0;background:#fff3d6;color:#7a4b00;font:700 10px/14px "Segoe UI",system-ui,Arial,sans-serif;text-align:center}.gen.full{font-size:12px;line-height:20px}.imgbox{position:relative}.zoom .gen{position:static;display:block;border-radius:8px;margin-top:6px}

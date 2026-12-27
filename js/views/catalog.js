@@ -1,6 +1,6 @@
 import { S, nm, unitOf, imgOf, runSearch, newItem, bulkItems, deleteItem, orderedCats } from '../store.js';
-import { t } from '../i18n.js';
-import { esc, debounce, toast, bidi, copyText } from '../util.js';
+import { t, genTag } from '../i18n.js';
+import { esc, debounce, toast, bidi, copyText, isGenImg } from '../util.js';
 import { ic } from '../icons.js';
 import { zoomImg, confirmDlg, menu } from '../modal.js';
 import { editItem } from './itemEditor.js';
@@ -13,7 +13,7 @@ export function render(root) {
   const fCount = () => Object.values(flt).filter(Boolean).length;
   const passF = it => {
     if (flt.sku && (flt.sku === 'with') !== !!String(it.sku || '').trim()) return false;
-    if (flt.img && (flt.img === 'with') !== !!imgOf(it)) return false;
+    if (flt.img && flt.img !== (isGenImg(imgOf(it)) ? 'gen' : imgOf(it) ? 'with' : 'without')) return false;
     if (flt.src && (flt.src === 'shapir') !== (it.src === 'shapir')) return false;
     if (flt.unit && it.unit !== flt.unit) return false;
     if (flt.en && (flt.en === 'with') !== !!String(it.en || '').trim()) return false;
@@ -35,7 +35,7 @@ export function render(root) {
   function card(it, badge = '') {
     const u = imgOf(it), on = sel.has(it.id);
     return `<div class="card item ${on ? 'sel' : ''}" data-id="${it.id}">
-      <button class="thumb" data-zoom="${it.id}" aria-label="${esc(t('zoom'))}">${u ? `<img loading="lazy" src="${u}" alt="">` : ic('image', 26)}${u ? `<i>${ic('zoom', 14)}</i>` : ''}</button>
+      <button class="thumb" data-zoom="${it.id}" aria-label="${esc(t('zoom'))}">${u ? `<img loading="lazy" src="${u}" alt="">` : ic('image', 26)}${genTag(u) || (u ? `<i>${ic('zoom', 14)}</i>` : '')}</button>
       <div class="info"><div class="n1">${bidi(nm(it))}</div>${names2(it).map(n => `<div class="n2">${esc(n)}</div>`).join('')}
         <div class="tags">${it.sku ? `<span class="tag mono copyable" data-sku="${esc(it.sku)}" title="${esc(S.cfg.lang === 'he' ? 'לחיצה מעתיקה את המק״ט' : 'Tap to copy the SKU')}">${esc(it.sku)}</span>` : `<span class="tag ghost">${esc(t('no_sku'))}</span>`}<span class="tag">${esc(nm(unitOf(it.unit)))}</span>${badge}</div></div>
       ${selMode ? `<span class="checkmark">${on ? ic('check', 18) : ''}</span>` : (worker() ? '' : `<button class="icon-btn" data-edit="${it.id}" aria-label="${esc(t('edit'))}">${ic('edit', 18)}</button>`)}</div>`;
@@ -69,7 +69,7 @@ export function render(root) {
     const P = $('#fpanel'); P.hidden = !fOpen; if (!fOpen) return;
     const row = (k, label, opts) => `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0"><b style="min-width:74px">${esc(label)}</b>${opts.map(([v, l]) => `<button class="pill ${flt[k] === v ? 'on' : ''}" data-fk="${k}" data-fv="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
     P.innerHTML = row('sku', L('מק״ט', 'SKU'), [['', L('הכל', 'All')], ['with', L('עם מק״ט', 'With SKU')], ['without', L('ללא מק״ט', 'No SKU')]])
-      + row('img', L('תמונה', 'Photo'), [['', L('הכל', 'All')], ['with', L('עם תמונה', 'With photo')], ['without', L('ללא תמונה', 'No photo')]])
+      + row('img', L('תמונה', 'Photo'), [['', L('הכל', 'All')], ['with', L('עם תמונה', 'With photo')], ['gen', L('להמחשה בלבד', 'Example only')], ['without', L('ללא תמונה', 'No photo')]])
       + row('src', L('מקור', 'Source'), [['', L('הכל', 'All')], ['shapir', L('קטלוג שפיר', 'Shapir catalog')], ['mine', L('פריטים שלי', 'My items')]])
       + row('en', L('שם באנגלית', 'English name'), [['', L('הכל', 'All')], ['with', L('קיים', 'Has')], ['without', L('חסר', 'Missing')]])
       + row('unit', L('יחידה', 'Unit'), [['', L('הכל', 'All')], ...S.units.map(u => [u.id, nm(u)])])
