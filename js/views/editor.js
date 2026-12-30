@@ -194,7 +194,7 @@ export function render(root, { id }) {
   function draw() {
     let html = '';
     const pool = poolAll();
-    root.firstElementChild.classList.toggle('picmode', !!pic && !q.trim());
+    root.firstElementChild.classList.toggle('picmode', !!pic && !q.trim()); root.firstElementChild.classList.toggle('searching', !!q.trim());
     if (pic && !q.trim()) { $('#list').innerHTML = visHtml(); return; }
     if (q.trim()) {
       if (pic?.vec) html = visBar(he_ ? 'מצאת את הפריט בכתיבה?' : 'Found it by typing?', he_ ? 'לחיצה על "זה הפריט שצילמתי" תזהה אותו בפעם הבאה' : 'Tap "This is the item" and it will be recognized next time');
@@ -210,6 +210,8 @@ export function render(root, { id }) {
     }
     $('#list').innerHTML = html;
   }
+  // search results start right under the search box, so they are never left behind the keyboard or above the screen
+  const toResults = () => { if (!q.trim()) return; const s = $('.stk'); scrollTo(0, Math.max(0, scrollY + $('#list').getBoundingClientRect().top - parseFloat(getComputedStyle(s).top) - s.offsetHeight - 8)); };
   function setQty(rowEl, v) {
     const id = rowEl.dataset.id; if (v == null) delete doc.lines[id]; else doc.lines[id] = v;
     rowEl.classList.toggle('has', v != null && v !== 0); rowEl.classList.toggle('zero', v === 0);
@@ -223,6 +225,8 @@ export function render(root, { id }) {
   // keep the keyboard / focus while tapping +, -, etc. while the search box is active (no layout jumps)
   $('#list').addEventListener('mousedown', e => { if (document.activeElement === $('#q') && e.target.closest('button')) e.preventDefault(); });
   $('#list').addEventListener('click', async e => {
+    // touch screens: a tap on a button leaves the text field, otherwise the phone opens the keyboard again and moves the page
+    if (e.target.closest('button') && matchMedia('(pointer:coarse)').matches && document.activeElement?.matches('input')) document.activeElement.blur();
     if (e.target.closest('[data-vx]')) { pic = null; draw(); return; }
     if (e.target.closest('[data-vagain]')) { openCam(); return; }
     if (e.target.closest('[data-vtype]')) { typeInstead(); return; }
@@ -255,11 +259,11 @@ export function render(root, { id }) {
   });
   $('#fl').onclick = e => { if (e.target.closest('[data-exitcart]')) { inCart = false; cat = ''; filters(); draw(); saveUi(); return; } const b = e.target.closest('[data-fl]'); if (b) { pic = null; flt = b.dataset.fl; filters(); draw(); saveUi(); } };
   $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { pic = null; cat = b.dataset.c; filters(); draw(); saveUi(); } };
-  $('#q').oninput = debounce(e => { q = e.target.value; $('#qx').hidden = !q; draw(); saveUi(); }, 120);
+  $('#q').oninput = debounce(e => { q = e.target.value; $('#qx').hidden = !q; draw(); toResults(); saveUi(); }, 120);
   $('#qx').onmousedown = e => e.preventDefault();   // clearing must not close the keyboard
   $('#qx').onclick = () => { $('#q').value = ''; q = ''; $('#qx').hidden = true; draw(); saveUi(); $('#q').focus(); };
   // new item that is not in the catalog yet (goes into the catalog and straight into this sheet)
-  $('#newItemBtn').onclick = () => { const it = newItem(); it.he = q.trim(); editItem(it, { isNew: true, withMsd: isCount, onDone: (o, x) => { if (!o) return; if (!isCount) doc.lines[o.id] = 1; if (isCount && x?.msd) { (doc.units ||= {})[o.id] = [{ msd: x.msd, img: '' }]; doc.lines[o.id] = 1; } q = o.he || o.en || ''; $('#q').value = q; $('#qx').hidden = !q; persist(); filters(); draw(); progress(); } }); };
+  $('#newItemBtn').onclick = () => { const it = newItem(); it.he = q.trim(); editItem(it, { isNew: true, withMsd: isCount, onDone: (o, x) => { if (!o) return; if (!isCount) doc.lines[o.id] = 1; if (isCount && x?.msd) { (doc.units ||= {})[o.id] = [{ msd: x.msd, img: '' }]; doc.lines[o.id] = 1; } q = o.he || o.en || ''; $('#q').value = q; $('#qx').hidden = !q; persist(); filters(); draw(); toResults(); progress(); } }); };
   $('#undoBtn').onclick = undoLast;
   $('#cartBtn').onclick = () => { pic = null; inCart = !inCart; cat = ''; filters(); draw(); progress(); saveUi(); scrollTo(0, 0); };
   $('#saveBtn').onclick = async () => { await persist(); toast(t('draft_saved')); location.hash = '#/' + (isCount ? 'counts' : 'orders'); };

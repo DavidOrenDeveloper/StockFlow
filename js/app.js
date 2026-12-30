@@ -72,9 +72,17 @@ function askName() {
     actions: `<button class="btn" data-skip>${esc(t('skip_now'))}</button><button class="btn primary" data-ok>${esc(t('continue'))}</button>`, onClose: () => setCfg({ askedName: true }) });
   m.$('[data-skip]').onclick = () => m.close(); m.$('[data-ok]').onclick = async () => { await setCfg({ worker: m.$('[data-n]').value.trim(), askedName: true }); m.close(); };
 }
+// On-screen keyboard open (the page area shrinks): the bottom bars are hidden, so they do not cover the results above the keyboard.
+function initKeyboard() {
+  let w = innerWidth, full = innerHeight;
+  addEventListener('resize', () => {
+    if (innerWidth !== w) { w = innerWidth; full = innerHeight; } full = Math.max(full, innerHeight);
+    document.body.classList.toggle('kb', matchMedia('(pointer:coarse)').matches && full - innerHeight > 150);
+  });
+}
 async function boot() {
   try { await init(); } catch (e) { console.error(e); document.getElementById('app').innerHTML = `<div class="boot-error"><h2>⚠️</h2><p>${esc(e.message || e)}</p><button class="btn primary" onclick="location.reload()">Reload</button></div>`; return; }
-  applyDir(); shell(); route(); askName(); initBack();
+  applyDir(); shell(); route(); askName(); initBack(); initKeyboard();
   // a photo dropped outside a drop area must not make the browser open the file instead of the app
   for (const ev of ['dragover', 'drop']) window.addEventListener(ev, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
   window.addEventListener('hashchange', route);
